@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { StorefrontLayout } from '../components/StorefrontLayout';
+import { GlassButton } from '../components/ui/GlassButton';
+import { GlassInput, GlassTextarea } from '../components/ui/GlassInput';
 import { useStore } from '../context/StoreContext';
 import { SupportTicket } from '../types/store';
 
@@ -35,10 +37,10 @@ export const ContactPage: React.FC = () => {
 
   return (
     <StorefrontLayout>
-      <main className="flex-1 max-w-[1280px] w-full mx-auto px-gutter-md md:px-gutter-xl py-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
-        <div className="lg:col-span-5 flex flex-col gap-6">
+      <main className="flex-1 max-w-[1280px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+        <div className="lg:col-span-5 flex flex-col gap-6 min-w-0">
           <div>
-            <span className="font-label text-label-sm text-light-primary uppercase">Help Centre</span>
+            <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">Help Centre</span>
             <h1 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface mt-1">
               Contact Our Studio
             </h1>
@@ -46,47 +48,55 @@ export const ContactPage: React.FC = () => {
               Questions about lab certification, order dispatch, or product care? Our team responds within 24 hours.
             </p>
           </div>
-          <div className="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-6 flex flex-col gap-3">
+          <div className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-3">
             <h2 className="font-title text-title-md text-light-on-surface">Astro Logical™ Solutions</h2>
             <p className="font-body text-body-md text-light-on-surface-variant">{settings.supportEmail}</p>
             <p className="font-body text-body-md text-light-on-surface-variant">{settings.dispatchAddress}</p>
+            <p className="font-mono text-mono-sm text-light-primary tabular-nums">{settings.supportPhone}</p>
           </div>
 
           {tickets.length > 0 && (
-            <div className="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-3">
+            <div className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-3">
               <h2 className="font-title text-title-md text-light-on-surface">My Support Tickets</h2>
               {tickets.map((t) => (
-                <div key={t.id} className="rounded-lg bg-light-surface-container-low p-3 flex flex-col gap-2">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-mono-md text-light-primary">{t.id}</span>
-                    <span className="font-label text-label-sm text-success">{t.status}</span>
+                <div key={t.id} className="glass-subtle rounded-xl p-3.5 flex flex-col gap-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-mono-md text-light-primary tabular-nums">{t.id}</span>
+                    <span className="rounded-full bg-success/15 text-success px-2.5 py-0.5 font-label text-xs">
+                      {t.status}
+                    </span>
                   </div>
                   <p className="font-body text-body-md text-light-on-surface-variant">{t.message}</p>
                   {t.replies.map((r, i) => (
-                    <div key={i} className="rounded bg-light-surface px-2.5 py-1.5 text-xs border border-light-outline-variant">
+                    <div
+                      key={i}
+                      className="rounded-lg bg-white/80 px-3 py-2 text-xs border border-light-outline-variant/60"
+                    >
                       <strong>{r.sender}:</strong> {r.message}
                     </div>
                   ))}
-                  <div className="flex gap-2">
-                    <input
+                  <div className="flex flex-col sm:flex-row gap-2 pt-1">
+                    <GlassInput
                       type="text"
                       value={replyDrafts[t.id] ?? ''}
                       onChange={(e) => setReplyDrafts((prev) => ({ ...prev, [t.id]: e.target.value }))}
                       placeholder="Reply to thread..."
-                      className="flex-1 rounded-md border border-light-outline-variant bg-light-surface px-2.5 py-1.5 text-xs"
+                      aria-label={`Reply to ticket ${t.id}`}
+                      containerClassName="flex-1"
                     />
-                    <button
+                    <GlassButton
                       type="button"
+                      size="sm"
+                      variant="primary"
                       onClick={() => {
                         const txt = (replyDrafts[t.id] ?? '').trim();
                         if (!txt) return;
                         customerReplySupportTicket(t.id, txt);
                         setReplyDrafts((prev) => ({ ...prev, [t.id]: '' }));
                       }}
-                      className="rounded-full bg-light-primary text-light-on-primary px-3 py-1 font-label text-xs"
                     >
                       Reply
-                    </button>
+                    </GlassButton>
                   </div>
                 </div>
               ))}
@@ -94,75 +104,62 @@ export const ContactPage: React.FC = () => {
           )}
         </div>
 
-        <div className="lg:col-span-7 rounded-xl bg-light-surface border border-light-outline-variant p-6 md:p-8 flex flex-col gap-4 self-start">
+        <div className="lg:col-span-7 glass-card-elevated rounded-2xl p-5 sm:p-8 flex flex-col gap-4 self-start">
           {!submittedTicket ? (
             <form onSubmit={handleSubmit} className="flex flex-col gap-4">
               <h2 className="font-headline text-headline-md text-light-on-surface">Send a Support Request</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-sm">Your Name</span>
-                  <input
-                    type="text"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    required
-                    className="rounded-md border border-light-outline-variant px-4 py-2.5 font-body text-body-md focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
-                  />
-                </label>
-                <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-sm">Email</span>
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    required
-                    className="rounded-md border border-light-outline-variant px-4 py-2.5 font-body text-body-md focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
-                  />
-                </label>
-              </div>
-              <label className="flex flex-col gap-1.5">
-                <span className="font-label text-label-sm">Order ID (Optional)</span>
-                <input
+                <GlassInput
+                  label="Your Name"
                   type="text"
-                  value={orderId}
-                  onChange={(e) => setOrderId(e.target.value)}
-                  placeholder="#ALS-8942"
-                  className="rounded-md border border-light-outline-variant px-4 py-2.5 font-mono text-mono-md focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
                 />
-              </label>
-              <label className="flex flex-col gap-1.5">
-                <span className="font-label text-label-sm">Message</span>
-                <textarea
-                  rows={4}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="How can we assist you?"
-                  className="rounded-md border border-light-outline-variant px-4 py-2.5 font-body text-body-md focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"
+                <GlassInput
+                  label="Email"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
                 />
-              </label>
-              <button
-                type="submit"
-                className="self-start rounded-full bg-light-primary text-light-on-primary px-7 py-3 font-label text-label-lg hover:bg-light-secondary transition-colors"
-              >
+              </div>
+              <GlassInput
+                label="Order ID (Optional)"
+                type="text"
+                value={orderId}
+                onChange={(e) => setOrderId(e.target.value)}
+                placeholder="#ALS-8942"
+                className="font-mono"
+              />
+              <GlassTextarea
+                label="Message"
+                rows={4}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="How can we assist you?"
+              />
+              <GlassButton type="submit" size="lg" variant="primary" className="self-start">
                 Submit Request
-              </button>
+              </GlassButton>
             </form>
           ) : (
-            <div className="rounded-lg bg-light-primary-container p-6 flex flex-col gap-3">
-              <span className="font-mono text-mono-md text-light-primary">Ticket {submittedTicket.id} Received</span>
-              <h3 className="font-headline text-headline-md text-light-on-primary-container">
-                Thank You for Reaching Out
-              </h3>
-              <p className="font-body text-body-md text-light-on-primary-container">
+            <div className="glass-subtle rounded-xl p-6 flex flex-col gap-3">
+              <span className="font-mono text-mono-md text-light-primary tabular-nums">
+                Ticket {submittedTicket.id} Received
+              </span>
+              <h3 className="font-headline text-headline-md text-light-on-surface">Thank You for Reaching Out</h3>
+              <p className="font-body text-body-md text-light-on-surface-variant">
                 We have sent a confirmation to {submittedTicket.email} and will reply within 1 business day.
               </p>
-              <button
+              <GlassButton
                 type="button"
+                variant="primary"
                 onClick={() => setSubmittedTicket(null)}
-                className="self-start mt-2 rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-label text-label-sm hover:bg-light-secondary"
+                className="self-start mt-2"
               >
                 Submit Another Request
-              </button>
+              </GlassButton>
             </div>
           )}
         </div>

@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { AdminLayout } from '../components/AdminLayout';
+import { GlassButton } from '../components/ui/GlassButton';
+import { GlassInput } from '../components/ui/GlassInput';
 import { useStore } from '../context/StoreContext';
 import { formatINR } from '../data/seedData';
 
@@ -105,8 +107,10 @@ export const AdminReportsPage: React.FC = () => {
       subtitle="PRD Section 13 & 17 KPIs across orders, payments, category inventory, consultations, coupons & CSV exports"
       headerActions={
         <div className="flex flex-wrap gap-2">
-          <button
+          <GlassButton
             type="button"
+            size="sm"
+            variant="primary"
             onClick={() =>
               downloadCsv(`astro-orders-report-${today}.csv`, [
                 ['Order ID', 'Date', 'Customer', 'Phone', 'PIN', 'Payment Method', 'Payment Status', 'Order Status', 'Amount INR'],
@@ -123,12 +127,13 @@ export const AdminReportsPage: React.FC = () => {
                 ]),
               ])
             }
-            className="rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-sm whitespace-nowrap"
           >
             Export Orders CSV
-          </button>
-          <button
+          </GlassButton>
+          <GlassButton
             type="button"
+            size="sm"
+            variant="outline"
             onClick={() =>
               downloadCsv(`astro-inventory-report-${today}.csv`, [
                 ['SKU', 'Name', 'Category', 'MRP', 'Selling Price', 'Stock', 'Status', 'Certificate'],
@@ -144,16 +149,15 @@ export const AdminReportsPage: React.FC = () => {
                 ]),
               ])
             }
-            className="rounded-full border border-light-outline-variant bg-light-surface px-4 py-2 font-label text-label-sm hover:bg-light-surface-container-low whitespace-nowrap"
           >
             Export Products CSV
-          </button>
+          </GlassButton>
         </div>
       }
     >
       {/* Executive KPI Grid */}
-      <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
-        <div className="rounded-xl bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-1.5">
+      <section className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+        <div className="glass-card-elevated rounded-2xl p-5 flex flex-col gap-1.5">
           <span className="font-label text-label-sm text-light-on-surface-variant">Net Merchandise Revenue</span>
           <span className="font-display text-headline-lg text-light-on-surface tabular-nums">
             {formatINR(metrics.grossRevenue)}
@@ -163,8 +167,10 @@ export const AdminReportsPage: React.FC = () => {
           </span>
         </div>
 
-        <div className="rounded-xl bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-1.5">
-          <span className="font-label text-label-sm text-light-on-surface-variant">Repeat Purchase &amp; Satisfaction</span>
+        <div className="glass-card-elevated rounded-2xl p-5 flex flex-col gap-1.5">
+          <span className="font-label text-label-sm text-light-on-surface-variant">
+            Repeat Purchase &amp; Satisfaction
+          </span>
           <span className="font-display text-headline-lg text-light-on-surface tabular-nums">
             {metrics.repeatRate}% Repeat
           </span>
@@ -173,7 +179,7 @@ export const AdminReportsPage: React.FC = () => {
           </span>
         </div>
 
-        <div className="rounded-xl bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-1.5">
+        <div className="glass-card-elevated rounded-2xl p-5 flex flex-col gap-1.5">
           <span className="font-label text-label-sm text-light-on-surface-variant">Gateway Capture &amp; Returns</span>
           <span className="font-display text-headline-lg text-light-on-surface tabular-nums">
             {metrics.paymentSuccessRate}% Captured
@@ -183,7 +189,7 @@ export const AdminReportsPage: React.FC = () => {
           </span>
         </div>
 
-        <div className="rounded-xl bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-1.5">
+        <div className="glass-card-elevated rounded-2xl p-5 flex flex-col gap-1.5">
           <span className="font-label text-label-sm text-light-on-surface-variant">Vaidik Vidhya &amp; Promos</span>
           <span className="font-display text-headline-lg text-light-on-surface tabular-nums">
             {formatINR(metrics.consultationRevenue)}
@@ -195,7 +201,7 @@ export const AdminReportsPage: React.FC = () => {
       </section>
 
       {/* Export Center */}
-      <section className="rounded-xl bg-light-surface border border-light-outline-variant p-5 flex flex-wrap items-center justify-between gap-4">
+      <section className="glass-card rounded-2xl p-5 flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 className="font-title text-title-lg text-light-on-surface">Structured CSV Report Downloads</h2>
           <p className="font-body text-body-md text-light-on-surface-variant">
@@ -203,8 +209,10 @@ export const AdminReportsPage: React.FC = () => {
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button
+          <GlassButton
             type="button"
+            size="xs"
+            variant="secondary"
             onClick={() =>
               downloadCsv(`astro-customers-report-${today}.csv`, [
                 ['ID', 'Name', 'Email', 'Phone', 'City', 'Role', 'Orders', 'Lifetime Value INR', 'Tier'],
@@ -221,12 +229,13 @@ export const AdminReportsPage: React.FC = () => {
                 ]),
               ])
             }
-            className="rounded-full border border-light-outline-variant px-4 py-2 font-label text-label-sm hover:bg-light-surface-container-low"
           >
             Customers CSV
-          </button>
-          <button
+          </GlassButton>
+          <GlassButton
             type="button"
+            size="xs"
+            variant="secondary"
             onClick={() =>
               downloadCsv(`astro-consultations-report-${today}.csv`, [
                 ['Booking ID', 'Service', 'Consultant', 'Customer', 'Date', 'Slot', 'Mode', 'Fee INR', 'Status'],
@@ -243,12 +252,13 @@ export const AdminReportsPage: React.FC = () => {
                 ]),
               ])
             }
-            className="rounded-full border border-light-outline-variant px-4 py-2 font-label text-label-sm hover:bg-light-surface-container-low"
           >
             Consultations CSV
-          </button>
-          <button
+          </GlassButton>
+          <GlassButton
             type="button"
+            size="xs"
+            variant="secondary"
             onClick={() =>
               downloadCsv(`astro-coupons-report-${today}.csv`, [
                 ['Code', 'Type', 'Min Order INR', 'Redemptions', 'Usage Limit', 'Expires', 'Active'],
@@ -263,16 +273,15 @@ export const AdminReportsPage: React.FC = () => {
                 ]),
               ])
             }
-            className="rounded-full border border-light-outline-variant px-4 py-2 font-label text-label-sm hover:bg-light-surface-container-low"
           >
             Coupons CSV
-          </button>
+          </GlassButton>
         </div>
       </section>
 
       {/* All 11 Production Categories Performance Table */}
-      <section className="rounded-xl bg-light-surface border border-light-outline-variant overflow-hidden">
-        <div className="px-6 py-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+      <section className="glass-card rounded-2xl overflow-hidden">
+        <div className="px-4 sm:px-6 py-4 border-b border-light-outline-variant/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 className="font-title text-title-lg text-light-on-surface">
               Catalogue &amp; Inventory Performance Across All {categories.length} Production Categories
@@ -281,19 +290,47 @@ export const AdminReportsPage: React.FC = () => {
               Preserves the complete legacy catalogue alongside homepage discovery categories.
             </p>
           </div>
-          <input
-            type="search"
-            value={catQuery}
-            onChange={(e) => setCatQuery(e.target.value)}
-            placeholder="Filter category..."
-            className="w-full sm:w-60 rounded-full border border-light-outline-variant px-4 py-2 font-body text-body-md"
-          />
+          <div className="w-full sm:w-64">
+            <GlassInput
+              type="search"
+              leadingIcon="search"
+              value={catQuery}
+              onChange={(e) => setCatQuery(e.target.value)}
+              placeholder="Filter category..."
+              className="rounded-full"
+            />
+          </div>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Mobile Category Cards */}
+        <div className="md:hidden p-4 flex flex-col gap-3">
+          {categoryBreakdown.map((row) => (
+            <div key={row.id} className="glass-subtle rounded-xl p-4 flex flex-col gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-title text-title-md text-light-on-surface">{row.label}</span>
+                <span className="font-mono text-xs text-light-primary">
+                  {row.visible ? 'Storefront Live' : 'Hidden'}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 gap-2 font-mono text-xs tabular-nums text-light-on-surface-variant">
+                <span>SKUs: {row.skuCount}</span>
+                <span>Units: {row.totalStock}</span>
+                <span className={row.lowStockCount > 0 ? 'text-error' : ''}>Low Stock: {row.lowStockCount}</span>
+                <span>Order Hits: {row.ordersInCat}</span>
+              </div>
+              <div className="pt-2 border-t border-light-outline-variant/60 flex items-center justify-between font-mono text-mono-sm">
+                <span className="text-light-on-surface-variant">Valuation</span>
+                <span className="font-semibold tabular-nums">{formatINR(row.catalogValue)}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Category Table */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">
+              <tr className="border-b border-light-outline-variant/70 bg-white/50 font-label text-label-sm text-light-on-surface-variant">
                 <th className="py-3 px-5">Category</th>
                 <th className="py-3 px-5">Visibility</th>
                 <th className="py-3 px-5">SKUs</th>
@@ -303,9 +340,9 @@ export const AdminReportsPage: React.FC = () => {
                 <th className="py-3 px-5">Order Hits</th>
               </tr>
             </thead>
-            <tbody className="font-body text-body-md divide-y divide-light-outline-variant">
+            <tbody className="font-body text-body-md divide-y divide-light-outline-variant/60">
               {categoryBreakdown.map((row) => (
-                <tr key={row.id} className="hover:bg-light-surface-container-low/50">
+                <tr key={row.id} className="hover:bg-white/50 transition-colors">
                   <td className="py-3 px-5 font-title text-title-md">{row.label}</td>
                   <td className="py-3 px-5 font-mono text-mono-sm">
                     {row.visible ? 'Storefront Live' : 'Hidden'}
@@ -327,14 +364,36 @@ export const AdminReportsPage: React.FC = () => {
       </section>
 
       {/* Coupon Redemption Ledger */}
-      <section className="rounded-xl bg-light-surface border border-light-outline-variant overflow-hidden">
-        <div className="px-6 py-4 border-b border-light-outline-variant">
+      <section className="glass-card rounded-2xl overflow-hidden">
+        <div className="px-5 sm:px-6 py-4 border-b border-light-outline-variant/60">
           <h2 className="font-title text-title-lg text-light-on-surface">Promo Coupon Performance</h2>
         </div>
-        <div className="overflow-x-auto">
+
+        {/* Mobile Coupon Cards */}
+        <div className="md:hidden p-4 flex flex-col gap-3">
+          {coupons.map((c) => (
+            <div key={c.code} className="glass-subtle rounded-xl p-4 flex flex-col gap-1.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-mono-md text-light-primary font-semibold">{c.code}</span>
+                <span className="font-label text-xs">{c.active ? 'Active' : 'Paused'}</span>
+              </div>
+              <div className="flex items-center justify-between font-mono text-xs tabular-nums text-light-on-surface-variant">
+                <span>
+                  {c.type} · Min {formatINR(c.minOrderValue)}
+                </span>
+                <span>
+                  {c.redemptions}/{c.usageLimit} · Exp {c.expiresAt}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop Coupon Table */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">
+              <tr className="border-b border-light-outline-variant/70 bg-white/50 font-label text-label-sm text-light-on-surface-variant">
                 <th className="py-3 px-5">Code</th>
                 <th className="py-3 px-5">Type</th>
                 <th className="py-3 px-5">Min Order</th>
@@ -343,16 +402,16 @@ export const AdminReportsPage: React.FC = () => {
                 <th className="py-3 px-5">Status</th>
               </tr>
             </thead>
-            <tbody className="font-body text-body-md divide-y divide-light-outline-variant">
+            <tbody className="font-body text-body-md divide-y divide-light-outline-variant/60">
               {coupons.map((c) => (
-                <tr key={c.code}>
+                <tr key={c.code} className="hover:bg-white/50 transition-colors">
                   <td className="py-3 px-5 font-mono text-mono-md text-light-primary">{c.code}</td>
                   <td className="py-3 px-5">{c.type}</td>
                   <td className="py-3 px-5 font-mono tabular-nums">{formatINR(c.minOrderValue)}</td>
                   <td className="py-3 px-5 font-mono tabular-nums">
                     {c.redemptions} / {c.usageLimit}
                   </td>
-                  <td className="py-3 px-5 font-mono text-mono-sm">{c.expiresAt}</td>
+                  <td className="py-3 px-5 font-mono text-mono-sm tabular-nums">{c.expiresAt}</td>
                   <td className="py-3 px-5 font-label text-label-sm">{c.active ? 'Active' : 'Paused'}</td>
                 </tr>
               ))}

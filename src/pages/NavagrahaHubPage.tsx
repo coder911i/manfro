@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { SmartImage } from '../components/SmartImage';
 import { StorefrontLayout } from '../components/StorefrontLayout';
+import { GlassButton } from '../components/ui/GlassButton';
 import { useStore } from '../context/StoreContext';
 import { NAVAGRAHA_DATA } from '../data/seedData';
 
@@ -12,12 +13,20 @@ export const NavagrahaHubPage: React.FC = () => {
 
   return (
     <StorefrontLayout>
-      {/* Cosmic Black & Gold Interactive Navagraha Stage */}
-      <section className="bg-dark-surface text-dark-on-surface py-12 border-b border-dark-outline-variant">
-        <div className="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-8">
+      {/* Cosmic Midnight-Navy & Liquid Glass Dark Interactive Navagraha Stage */}
+      <section className="relative bg-midnight-navy text-dark-on-surface py-10 md:py-14 border-b border-dark-outline-variant overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-aqua/10 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 right-1/4 w-96 h-96 rounded-full bg-solar-gold/10 blur-3xl"
+        />
+        <div className="relative z-10 max-w-[1280px] mx-auto px-3 sm:px-6 lg:px-8 flex flex-col gap-8">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div>
-              <span className="font-label text-label-sm text-solar-gold uppercase">
+              <span className="font-label text-label-sm text-solar-gold uppercase tracking-wider">
                 Lahiri Ayanamsa · Jyotish Shastra
               </span>
               <h1 className="font-display text-display-md-mobile md:text-display-md text-dark-on-surface mt-1">
@@ -28,13 +37,12 @@ export const NavagrahaHubPage: React.FC = () => {
                 Rudraksha.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => navigate('solar-system')}
-              className="self-start rounded-full border border-solar-gold text-solar-gold px-5 py-2.5 font-label text-label-lg hover:bg-dark-primary-container transition-colors whitespace-nowrap shrink-0"
-            >
+            <GlassButton variant="gold" size="md" onClick={() => navigate('solar-system')} className="self-start">
+              <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                3d_rotation
+              </span>
               Launch 3D Solar System
-            </button>
+            </GlassButton>
           </div>
 
           {/* 9 Graha Selector Tabs */}
@@ -48,11 +56,11 @@ export const NavagrahaHubPage: React.FC = () => {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setSelectedKey(graha.key)}
-                  className={
+                  className={`rounded-xl border px-3 py-3 text-center flex flex-col items-center gap-1.5 transition-all cursor-pointer ${
                     isSelected
-                      ? 'rounded-lg border border-solar-gold bg-dark-primary-container px-3 py-3 text-center flex flex-col items-center gap-1 transition-colors'
-                      : 'rounded-lg border border-dark-outline-variant bg-dark-surface-container-low px-3 py-3 text-center flex flex-col items-center gap-1 hover:border-solar-gold transition-colors'
-                  }
+                      ? 'border-solar-gold bg-solar-gold/15 shadow-[0_0_24px_-6px_rgba(245,196,81,0.5)]'
+                      : 'border-white/15 bg-white/5 hover:border-solar-gold/60 hover:bg-white/10'
+                  }`}
                 >
                   <span className={`w-3.5 h-3.5 rounded-full ${graha.dotColorClass}`} />
                   <span
@@ -66,10 +74,10 @@ export const NavagrahaHubPage: React.FC = () => {
           </div>
 
           {/* Active Graha Detail Card */}
-          <div className="rounded-xl bg-dark-surface-container-low border border-dark-outline-variant p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div className="glass-panel-dark rounded-2xl p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             <div className="lg:col-span-7 flex flex-col gap-4">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="rounded-full bg-dark-primary-container text-solar-gold px-3 py-1 font-label text-label-sm">
+                <span className="rounded-full bg-solar-gold/15 border border-solar-gold/30 text-solar-gold px-3 py-1 font-label text-label-sm">
                   {active.tag}
                 </span>
                 <span className="font-mono text-mono-md text-dark-on-surface-variant">{active.metal}</span>
@@ -78,60 +86,57 @@ export const NavagrahaHubPage: React.FC = () => {
                 {active.title}
               </h2>
               <p className="font-body text-body-lg text-dark-on-surface-variant">{active.desc}</p>
-              <div className="rounded-lg bg-dark-surface-container p-4 border border-dark-outline-variant">
-                <span className="font-label text-label-sm text-solar-gold uppercase">Vedic Beej Mantra</span>
+              <div className="rounded-xl bg-white/5 border border-white/15 p-4">
+                <span className="font-label text-label-sm text-solar-gold uppercase tracking-wider">Vedic Beej Mantra</span>
                 <p className="font-mono text-mono-md text-dark-on-surface mt-1">{active.mantra}</p>
               </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-xl bg-light-surface text-light-on-surface p-5 flex items-center gap-4">
+            <div className="lg:col-span-5 glass-card-elevated rounded-2xl text-light-on-surface p-5 flex items-center gap-4">
               <SmartImage
                 imageKey={active.imageKey}
                 alt={active.prodName}
-                className="w-24 h-24 rounded-lg object-cover shrink-0"
+                className="w-24 h-24 rounded-xl object-cover shrink-0 border border-white/80"
               />
               <div className="flex flex-col gap-1.5 min-w-0">
-                <span className="font-label text-label-sm text-light-primary uppercase">Aligned Product</span>
+                <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">Aligned Product</span>
                 <h3 className="font-title text-title-md text-light-on-surface">{active.prodName}</h3>
                 <span className="font-mono text-mono-md text-light-on-surface-variant tabular-nums">
                   {active.prodPrice}
                 </span>
-                <button
-                  type="button"
+                <GlassButton
+                  variant="primary"
+                  size="xs"
                   onClick={() => navigate('product', { productId: active.prodId })}
-                  className="mt-1 inline-flex items-center gap-1 font-label text-label-sm text-light-primary hover:underline self-start"
+                  className="mt-1 self-start"
                 >
                   View Product
                   <span className="material-symbols-outlined text-label-sm" aria-hidden="true">
                     arrow_forward
                   </span>
-                </button>
+                </GlassButton>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* White & Aqua Complementary Remedies Grid */}
-      <main className="flex-1 max-w-[1280px] w-full mx-auto px-gutter-md md:px-gutter-xl py-12 flex flex-col gap-6">
+      {/* Light Liquid Glass Complementary Remedies Grid */}
+      <main className="flex-1 max-w-[1280px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-10 md:py-12 flex flex-col gap-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div>
-            <span className="font-label text-label-sm text-light-primary uppercase">Curated By Graha</span>
+            <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">Curated By Graha</span>
             <h2 className="font-headline text-headline-lg text-light-on-surface mt-1">
               Essential Planetary Artifacts
             </h2>
           </div>
-          <button
-            type="button"
-            onClick={() => navigate('shop')}
-            className="font-label text-label-lg text-light-primary hover:underline self-start sm:self-auto"
-          >
+          <GlassButton variant="secondary" size="sm" onClick={() => navigate('shop')} className="self-start sm:self-auto">
             Browse Full Catalog
-          </button>
+          </GlassButton>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <article className="rounded-xl border border-light-outline-variant bg-light-surface overflow-hidden flex flex-col">
+          <article className="glass-card rounded-2xl overflow-hidden flex flex-col">
             <SmartImage
               imageKey="yellowSapphire"
               alt="Ceylon Yellow Sapphire for Guru"
@@ -143,17 +148,18 @@ export const NavagrahaHubPage: React.FC = () => {
               <p className="font-body text-body-md text-light-on-surface-variant flex-1">
                 Enhances wisdom, dharma, and auspicious fortune.
               </p>
-              <button
-                type="button"
+              <GlassButton
+                variant="outline"
+                size="sm"
                 onClick={() => navigate('product', { productId: 'prod-pukhraj' })}
-                className="mt-2 font-label text-label-lg text-light-primary hover:underline self-start"
+                className="mt-2 self-start"
               >
                 Explore Pukhraj
-              </button>
+              </GlassButton>
             </div>
           </article>
 
-          <article className="rounded-xl border border-light-outline-variant bg-light-surface overflow-hidden flex flex-col">
+          <article className="glass-card rounded-2xl overflow-hidden flex flex-col">
             <SmartImage
               imageKey="blueSapphire"
               alt="Natural Blue Sapphire for Shani"
@@ -165,17 +171,18 @@ export const NavagrahaHubPage: React.FC = () => {
               <p className="font-body text-body-md text-light-on-surface-variant flex-1">
                 Supports discipline, clarity, and karmic balance.
               </p>
-              <button
-                type="button"
+              <GlassButton
+                variant="outline"
+                size="sm"
                 onClick={() => navigate('product', { productId: 'prod-neelam' })}
-                className="mt-2 font-label text-label-lg text-light-primary hover:underline self-start"
+                className="mt-2 self-start"
               >
                 Explore Neelam
-              </button>
+              </GlassButton>
             </div>
           </article>
 
-          <article className="rounded-xl border border-light-outline-variant bg-light-surface overflow-hidden flex flex-col">
+          <article className="glass-card rounded-2xl overflow-hidden flex flex-col">
             <SmartImage
               imageKey="shriYantra"
               alt="Copper Shri Yantra for Shukra"
@@ -187,13 +194,14 @@ export const NavagrahaHubPage: React.FC = () => {
               <p className="font-body text-body-md text-light-on-surface-variant flex-1">
                 Sacred geometry for harmony and abundance.
               </p>
-              <button
-                type="button"
+              <GlassButton
+                variant="outline"
+                size="sm"
                 onClick={() => navigate('product', { productId: 'prod-yantra' })}
-                className="mt-2 font-label text-label-lg text-light-primary hover:underline self-start"
+                className="mt-2 self-start"
               >
                 Explore Yantra
-              </button>
+              </GlassButton>
             </div>
           </article>
         </div>

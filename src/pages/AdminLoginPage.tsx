@@ -1,4 +1,6 @@
 import React, { useRef, useState } from 'react';
+import { GlassButton } from '../components/ui/GlassButton';
+import { GlassInput, GlassSelect } from '../components/ui/GlassInput';
 import { useStore } from '../context/StoreContext';
 
 export const AdminLoginPage: React.FC = () => {
@@ -52,15 +54,19 @@ export const AdminLoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-light-surface-container-low text-light-on-surface flex items-center justify-center p-6">
-      <div className="w-full max-w-4xl rounded-xl border border-light-outline-variant bg-light-surface overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-        <div className="lg:col-span-5 bg-dark-surface text-dark-on-surface p-8 flex flex-col justify-between gap-8">
+    <div className="min-h-screen text-light-on-surface flex items-center justify-center px-3 sm:px-6 py-8">
+      <div className="w-full max-w-4xl glass-card-elevated rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <div className="lg:col-span-5 bg-midnight-navy text-dark-on-surface p-6 sm:p-8 flex flex-col justify-between gap-8 relative overflow-hidden">
+          <div
+            className="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full bg-aqua/15 blur-3xl"
+            aria-hidden="true"
+          />
           <button
             type="button"
             onClick={() => navigate('home')}
-            className="flex items-center gap-2.5 self-start text-left"
+            className="relative flex items-center gap-2.5 self-start text-left"
           >
-            <span className="w-9 h-9 rounded-full bg-dark-primary-container flex items-center justify-center text-solar-gold">
+            <span className="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-solar-gold">
               <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                 wb_sunny
               </span>
@@ -68,8 +74,10 @@ export const AdminLoginPage: React.FC = () => {
             <span className="font-headline text-title-lg text-dark-on-surface">Astro Logical™</span>
           </button>
 
-          <div className="flex flex-col gap-3">
-            <span className="font-label text-label-sm text-solar-gold uppercase">Enterprise Operations</span>
+          <div className="relative flex flex-col gap-3">
+            <span className="font-label text-label-sm text-solar-gold uppercase tracking-wider">
+              Enterprise Operations
+            </span>
             <h1 className="font-display text-display-md-mobile text-dark-on-surface">Studio Control Centre</h1>
             <p className="font-body text-body-md text-dark-on-surface-variant">
               Run products, variants, orders, Shiprocket dispatch, Vaidik Vidhya consultations, coupons, SEO, and
@@ -77,7 +85,7 @@ export const AdminLoginPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-4 flex items-center gap-3">
+          <div className="relative glass-panel-dark rounded-xl p-4 flex items-center gap-3">
             <span className="material-symbols-outlined text-title-md text-solar-gold" aria-hidden="true">
               verified_user
             </span>
@@ -88,70 +96,60 @@ export const AdminLoginPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="lg:col-span-7 p-8 md:p-10 flex flex-col justify-center gap-6">
+        <div className="lg:col-span-7 p-5 sm:p-8 md:p-10 flex flex-col justify-center gap-6">
           {step === 'creds' ? (
             <form onSubmit={handleContinue} className="flex flex-col gap-5">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <span className="font-label text-label-sm text-light-primary uppercase">Admin Access</span>
+                  <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">
+                    Admin Access
+                  </span>
                   <h2 className="font-headline text-headline-md text-light-on-surface mt-1">Sign in to Dashboard</h2>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => navigate('home')}
-                  className="font-label text-label-sm text-light-primary hover:underline whitespace-nowrap"
-                >
+                <GlassButton type="button" size="xs" variant="ghost" onClick={() => navigate('home')}>
                   Back to Storefront
-                </button>
+                </GlassButton>
               </div>
 
-              <label className="flex flex-col gap-1.5">
-                <span className="font-label text-label-sm text-light-on-surface">Select Access Role</span>
-                <select
-                  value={role}
-                  onChange={(e) => {
-                    const r = e.target.value as 'Owner' | 'Support Staff';
-                    setRole(r);
-                    setEmail(r === 'Owner' ? 'maniesh@astrologicalsolutions.in' : 'operations@astrologicalsolutions.in');
-                  }}
-                  className="rounded-md border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md"
-                >
-                  <option value="Owner">Business Owner (Full Access · All 17 Modules)</option>
-                  <option value="Support Staff">Support / Operations Staff (No Settings / Backups)</option>
-                </select>
-              </label>
-
-              <label className="flex flex-col gap-1.5">
-                <span className="font-label text-label-sm text-light-on-surface">Studio Email</span>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="rounded-md border border-light-outline-variant px-4 py-2.5 font-body text-body-md"
-                />
-              </label>
-
-              <label className="flex flex-col gap-1.5">
-                <span className="font-label text-label-sm text-light-on-surface">Password</span>
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="rounded-md border border-light-outline-variant px-4 py-2.5 font-body text-body-md"
-                />
-              </label>
-              {error && <p className="font-body text-body-md text-error">{error}</p>}
-              <button
-                type="submit"
-                className="rounded-full bg-light-primary text-light-on-primary py-3 font-label text-label-lg hover:bg-light-secondary transition-colors"
+              <GlassSelect
+                label="Select Access Role"
+                value={role}
+                onChange={(e) => {
+                  const r = e.target.value as 'Owner' | 'Support Staff';
+                  setRole(r);
+                  setEmail(
+                    r === 'Owner' ? 'maniesh@astrologicalsolutions.in' : 'operations@astrologicalsolutions.in'
+                  );
+                }}
               >
+                <option value="Owner">Business Owner (Full Access · All 17 Modules)</option>
+                <option value="Support Staff">Support / Operations Staff (No Settings / Backups)</option>
+              </GlassSelect>
+
+              <GlassInput
+                label="Studio Email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+
+              <GlassInput
+                label="Password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+              {error && <p className="font-body text-body-md text-error">{error}</p>}
+              <GlassButton type="submit" size="lg" fullWidth variant="primary">
                 Continue to 2FA Verification
-              </button>
+              </GlassButton>
             </form>
           ) : (
             <form onSubmit={handleVerify} className="flex flex-col gap-5">
               <div>
-                <span className="font-label text-label-sm text-light-primary uppercase">Two-Factor Security</span>
+                <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">
+                  Two-Factor Security
+                </span>
                 <h2 className="font-headline text-headline-md text-light-on-surface mt-1">
                   Enter 6-Digit Authenticator Code
                 </h2>
@@ -159,7 +157,7 @@ export const AdminLoginPage: React.FC = () => {
                   Verifying <span className="font-mono">{email}</span> as <strong>{role}</strong>
                 </p>
               </div>
-              <div className="grid grid-cols-6 gap-2">
+              <div className="grid grid-cols-6 gap-1.5 sm:gap-2">
                 {digits.map((digit, idx) => (
                   <input
                     key={idx}
@@ -167,31 +165,30 @@ export const AdminLoginPage: React.FC = () => {
                       inputRefs.current[idx] = el;
                     }}
                     type="text"
+                    inputMode="numeric"
                     maxLength={1}
                     value={digit}
                     onChange={(e) => handleDigitChange(idx, e.target.value)}
                     aria-label={`Digit ${idx + 1}`}
-                    className="text-center rounded-md border border-light-outline-variant py-3 font-mono text-title-lg tabular-nums"
+                    className="glass-input text-center py-3 font-mono text-title-lg tabular-nums min-h-[48px]"
                   />
                 ))}
               </div>
               {error && <p className="font-body text-body-md text-error">{error}</p>}
-              <button
-                type="submit"
-                className="text-center rounded-full bg-light-primary text-light-on-primary py-3 font-label text-label-lg hover:bg-light-secondary transition-colors"
-              >
+              <GlassButton type="submit" size="lg" fullWidth variant="primary">
                 Verify &amp; Open Control Centre
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 type="button"
+                size="sm"
+                variant="ghost"
                 onClick={() => {
                   setStep('creds');
                   setError(null);
                 }}
-                className="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary"
               >
                 Back to Credentials
-              </button>
+              </GlassButton>
             </form>
           )}
         </div>

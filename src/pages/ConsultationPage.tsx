@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { SmartImage } from '../components/SmartImage';
 import { StorefrontLayout } from '../components/StorefrontLayout';
+import { GlassButton } from '../components/ui/GlassButton';
+import { GlassInput, GlassSelect, GlassTextarea } from '../components/ui/GlassInput';
 import { useStore } from '../context/StoreContext';
 import { formatINR } from '../data/seedData';
 import {
@@ -102,11 +104,11 @@ export const ConsultationPage: React.FC = () => {
 
   return (
     <StorefrontLayout>
-      <main className="flex-1 max-w-[1280px] w-full mx-auto px-gutter-md md:px-gutter-xl py-10 flex flex-col gap-10">
+      <main className="flex-1 max-w-[1280px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-8 md:py-10 flex flex-col gap-8 md:gap-10">
         {/* Hero */}
-        <section className="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-6 md:p-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <section className="glass-card-elevated rounded-2xl p-6 md:p-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <span className="font-label text-label-sm text-light-primary uppercase">
+            <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">
               Vaidik Vidhya Advisory
             </span>
             <h1 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface mt-1">
@@ -118,20 +120,12 @@ export const ConsultationPage: React.FC = () => {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => navigate('navagraha')}
-              className="rounded-full border border-light-outline-variant bg-light-surface px-4 py-2 font-label text-label-sm hover:bg-light-primary-container"
-            >
+            <GlassButton variant="secondary" size="sm" onClick={() => navigate('navagraha')}>
               Navagraha Guide
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('solar-system')}
-              className="rounded-full border border-light-outline-variant bg-light-surface px-4 py-2 font-label text-label-sm hover:bg-light-primary-container"
-            >
+            </GlassButton>
+            <GlassButton variant="outline" size="sm" onClick={() => navigate('solar-system')}>
               3D Transit Map
-            </button>
+            </GlassButton>
           </div>
         </section>
 
@@ -147,14 +141,14 @@ export const ConsultationPage: React.FC = () => {
                   setActiveService(svc.id);
                   setMode(svc.modes[0]);
                 }}
-                className={`rounded-xl border p-5 text-left flex flex-col justify-between gap-3 transition-colors ${
+                className={`rounded-2xl border p-5 text-left flex flex-col justify-between gap-3 transition-all cursor-pointer ${
                   active
-                    ? 'border-light-primary bg-light-primary-container shadow-sm'
-                    : 'border-light-outline-variant bg-light-surface hover:border-light-primary'
+                    ? 'border-light-primary bg-light-primary-container/90 shadow-md ring-1 ring-light-primary/30'
+                    : 'glass-card hover:border-light-primary/50'
                 }`}
               >
                 <div>
-                  <span className="font-mono text-mono-sm text-light-primary">{svc.durationMinutes} min · {svc.modes.join(' / ')}</span>
+                  <span className="font-mono text-mono-sm text-light-primary tabular-nums">{svc.durationMinutes} min · {svc.modes.join(' / ')}</span>
                   <h2 className="font-title text-title-lg text-light-on-surface mt-1">{svc.title}</h2>
                   <p className="font-body text-body-md text-light-on-surface-variant mt-1">{svc.description}</p>
                 </div>
@@ -167,7 +161,7 @@ export const ConsultationPage: React.FC = () => {
         </section>
 
         {confirmedBooking ? (
-          <section className="rounded-xl border border-light-primary bg-light-surface p-8 flex flex-col gap-5 max-w-2xl mx-auto w-full text-center">
+          <section className="glass-card-elevated rounded-2xl p-6 sm:p-8 flex flex-col gap-5 max-w-2xl mx-auto w-full text-center">
             <span className="w-14 h-14 mx-auto rounded-full bg-success/15 text-success flex items-center justify-center">
               <span className="material-symbols-outlined text-headline-md">event_available</span>
             </span>
@@ -183,46 +177,38 @@ export const ConsultationPage: React.FC = () => {
                 cancel anytime from My Account &rarr; Consultation History.
               </p>
             </div>
-            <div className="rounded-lg bg-light-surface-container-low p-4 text-left flex flex-col gap-2 font-body text-body-md">
-              <div className="flex justify-between">
+            <div className="glass-subtle rounded-xl p-4 text-left flex flex-col gap-2 font-body text-body-md">
+              <div className="flex justify-between gap-2">
                 <span className="text-light-on-surface-variant">Consultant</span>
                 <span className="font-title text-title-md">{confirmedBooking.consultantName}</span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-2">
                 <span className="text-light-on-surface-variant">Schedule</span>
-                <span className="font-mono text-mono-md">
+                <span className="font-mono text-mono-md tabular-nums">
                   {confirmedBooking.date} · {confirmedBooking.slotLabel} ({confirmedBooking.mode})
                 </span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-2">
                 <span className="text-light-on-surface-variant">Fee &amp; Status</span>
-                <span className="font-mono text-mono-md">
+                <span className="font-mono text-mono-md tabular-nums">
                   {formatINR(confirmedBooking.fee)} · {confirmedBooking.paymentStatus}
                 </span>
               </div>
             </div>
             <div className="flex flex-wrap justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => navigate('profile')}
-                className="rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 font-label text-label-lg"
-              >
+              <GlassButton variant="primary" size="md" onClick={() => navigate('profile')}>
                 View in My Account
-              </button>
-              <button
-                type="button"
-                onClick={() => setConfirmedBooking(null)}
-                className="rounded-full border border-light-outline-variant px-6 py-2.5 font-label text-label-lg"
-              >
+              </GlassButton>
+              <GlassButton variant="secondary" size="md" onClick={() => setConfirmedBooking(null)}>
                 Book Another Session
-              </button>
+              </GlassButton>
             </div>
           </section>
         ) : (
-          <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             {/* Consultant Profiles & Deliverables */}
             <aside className="lg:col-span-5 flex flex-col gap-5">
-              <div className="rounded-xl border border-light-outline-variant bg-light-surface p-6 flex flex-col gap-4">
+              <div className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
                 <h2 className="font-headline text-headline-md text-light-on-surface">
                   Select Your Consultant
                 </h2>
@@ -234,16 +220,16 @@ export const ConsultationPage: React.FC = () => {
                         key={c.id}
                         type="button"
                         onClick={() => setConsultantId(c.id)}
-                        className={`rounded-lg border p-4 text-left flex items-start gap-3 transition-colors ${
+                        className={`rounded-xl border p-4 text-left flex items-start gap-3 transition-all cursor-pointer ${
                           selected
-                            ? 'border-light-primary bg-light-primary-container'
-                            : 'border-light-outline-variant bg-light-surface-container-low'
+                            ? 'border-light-primary bg-light-primary-container/90 shadow-sm'
+                            : 'glass-subtle hover:border-light-primary/45'
                         }`}
                       >
-                        <SmartImage imageKey={c.imageKey} alt={c.name} className="w-14 h-14 rounded-full object-cover shrink-0" />
+                        <SmartImage imageKey={c.imageKey} alt={c.name} className="w-14 h-14 rounded-full object-cover shrink-0 border border-white/80" />
                         <div className="min-w-0">
                           <h3 className="font-title text-title-md text-light-on-surface">{c.name}</h3>
-                          <p className="font-mono text-mono-sm text-light-primary">
+                          <p className="font-mono text-mono-sm text-light-primary tabular-nums">
                             {c.experienceYears} yrs exp · {c.languages.join(', ')}
                           </p>
                           <p className="font-body text-body-md text-light-on-surface-variant mt-1">{c.bio}</p>
@@ -255,8 +241,8 @@ export const ConsultationPage: React.FC = () => {
               </div>
 
               {serviceObj && (
-                <div className="rounded-xl border border-light-outline-variant bg-light-surface-container-low p-6 flex flex-col gap-3">
-                  <span className="font-label text-label-sm text-light-primary uppercase">Session Scope</span>
+                <div className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-3">
+                  <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">Session Scope</span>
                   <h3 className="font-title text-title-lg text-light-on-surface">{serviceObj.title}</h3>
                   <ul className="list-disc pl-5 flex flex-col gap-1.5 font-body text-body-md text-light-on-surface-variant">
                     {serviceObj.deliverables.map((d) => (
@@ -270,9 +256,9 @@ export const ConsultationPage: React.FC = () => {
             {/* Booking & Birth Details Form */}
             <form
               onSubmit={handleSubmit}
-              className="lg:col-span-7 rounded-xl border border-light-outline-variant bg-light-surface p-6 md:p-8 flex flex-col gap-5"
+              className="lg:col-span-7 glass-card-elevated rounded-2xl p-5 sm:p-8 flex flex-col gap-5"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant/60 pb-3">
                 <h2 className="font-headline text-headline-md text-light-on-surface">
                   Schedule &amp; Private Birth Details
                 </h2>
@@ -281,178 +267,144 @@ export const ConsultationPage: React.FC = () => {
                     type="checkbox"
                     checked={isCustomRequest}
                     onChange={(e) => setIsCustomRequest(e.target.checked)}
-                    className="rounded border-light-outline"
+                    className="w-4 h-4 rounded border-light-outline"
                   />
                   <span>Custom Consultation Request</span>
                 </label>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-sm">Consultation Date *</span>
-                  <input
-                    type="date"
-                    value={selectedDate}
-                    onChange={(e) => setSelectedDate(e.target.value)}
-                    className="rounded-md border border-light-outline-variant px-3 py-2.5 font-mono text-mono-md"
-                  />
-                  {isDateBlocked && (
-                    <span className="font-mono text-mono-sm text-error">Holiday / Blocked by Studio</span>
-                  )}
-                </label>
-                <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-sm">Available Time Slot *</span>
-                  <select
-                    value={slotLabel}
-                    onChange={(e) => setSlotLabel(e.target.value)}
-                    className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2.5 font-body text-body-md"
-                  >
-                    {consultationSlots.map((sl) => {
-                      const full = sl.bookedCount >= sl.maxCapacity;
-                      return (
-                        <option key={sl.id} value={sl.timeLabel} disabled={full}>
-                          {sl.timeLabel} ({sl.maxCapacity - sl.bookedCount} left)
-                        </option>
-                      );
-                    })}
-                  </select>
-                </label>
-                <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-sm">Mode *</span>
-                  <select
-                    value={mode}
-                    onChange={(e) => setMode(e.target.value as ConsultationMode)}
-                    className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2.5 font-body text-body-md"
-                  >
-                    {(serviceObj?.modes ?? ['Call', 'Video', 'In Person']).map((m) => (
-                      <option key={m} value={m}>
-                        {m}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-sm">Your Name *</span>
-                  <input
-                    type="text"
-                    required
-                    value={customerName}
-                    onChange={(e) => setCustomerName(e.target.value)}
-                    className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
-                  />
-                </label>
-                <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-sm">Mobile / WhatsApp *</span>
-                  <input
-                    type="tel"
-                    required
-                    value={customerPhone}
-                    onChange={(e) => setCustomerPhone(e.target.value)}
-                    className="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-md"
-                  />
-                </label>
-                <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-sm">Email *</span>
-                  <input
-                    type="email"
-                    required
-                    value={customerEmail}
-                    onChange={(e) => setCustomerEmail(e.target.value)}
-                    className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
-                  />
-                </label>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-sm">Date of Birth</span>
-                  <input
-                    type="date"
-                    value={birthDate}
-                    onChange={(e) => setBirthDate(e.target.value)}
-                    className="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-md"
-                  />
-                </label>
-                <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-sm">Time of Birth</span>
-                  <input
-                    type="time"
-                    value={birthTime}
-                    onChange={(e) => setBirthTime(e.target.value)}
-                    className="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-md"
-                  />
-                </label>
-                <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-sm">Place of Birth</span>
-                  <input
-                    type="text"
-                    value={birthPlace}
-                    onChange={(e) => setBirthPlace(e.target.value)}
-                    placeholder="City, State"
-                    className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
-                  />
-                </label>
-              </div>
-
-              <label className="flex flex-col gap-1.5">
-                <span className="font-label text-label-sm">Key Question / Areas of Focus</span>
-                <textarea
-                  rows={3}
-                  value={question}
-                  onChange={(e) => setQuestion(e.target.value)}
-                  placeholder="e.g. Career alignment, mobile number compatibility, or home NE orientation..."
-                  className="rounded-md border border-light-outline-variant px-3.5 py-2.5 font-body text-body-md"
+                <GlassInput
+                  label="Consultation Date *"
+                  type="date"
+                  value={selectedDate}
+                  onChange={(e) => setSelectedDate(e.target.value)}
+                  errorText={isDateBlocked ? 'Holiday / Blocked by Studio' : undefined}
+                  className="font-mono"
                 />
-              </label>
+                <GlassSelect
+                  label="Available Time Slot *"
+                  value={slotLabel}
+                  onChange={(e) => setSlotLabel(e.target.value)}
+                >
+                  {consultationSlots.map((sl) => {
+                    const full = sl.bookedCount >= sl.maxCapacity;
+                    return (
+                      <option key={sl.id} value={sl.timeLabel} disabled={full}>
+                        {sl.timeLabel} ({sl.maxCapacity - sl.bookedCount} left)
+                      </option>
+                    );
+                  })}
+                </GlassSelect>
+                <GlassSelect
+                  label="Mode *"
+                  value={mode}
+                  onChange={(e) => setMode(e.target.value as ConsultationMode)}
+                >
+                  {(serviceObj?.modes ?? ['Call', 'Video', 'In Person']).map((m) => (
+                    <option key={m} value={m}>
+                      {m}
+                    </option>
+                  ))}
+                </GlassSelect>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <GlassInput
+                  label="Your Name *"
+                  type="text"
+                  required
+                  value={customerName}
+                  onChange={(e) => setCustomerName(e.target.value)}
+                />
+                <GlassInput
+                  label="Mobile / WhatsApp *"
+                  type="tel"
+                  required
+                  value={customerPhone}
+                  onChange={(e) => setCustomerPhone(e.target.value)}
+                  className="font-mono"
+                />
+                <GlassInput
+                  label="Email *"
+                  type="email"
+                  required
+                  value={customerEmail}
+                  onChange={(e) => setCustomerEmail(e.target.value)}
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <GlassInput
+                  label="Date of Birth"
+                  type="date"
+                  value={birthDate}
+                  onChange={(e) => setBirthDate(e.target.value)}
+                  className="font-mono"
+                />
+                <GlassInput
+                  label="Time of Birth"
+                  type="time"
+                  value={birthTime}
+                  onChange={(e) => setBirthTime(e.target.value)}
+                  className="font-mono"
+                />
+                <GlassInput
+                  label="Place of Birth"
+                  type="text"
+                  value={birthPlace}
+                  onChange={(e) => setBirthPlace(e.target.value)}
+                  placeholder="City, State"
+                />
+              </div>
+
+              <GlassTextarea
+                label="Key Question / Areas of Focus"
+                rows={3}
+                value={question}
+                onChange={(e) => setQuestion(e.target.value)}
+                placeholder="e.g. Career alignment, mobile number compatibility, or home NE orientation..."
+              />
 
               {isCustomRequest && (
-                <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-sm">Custom Request Specifications</span>
-                  <textarea
-                    rows={2}
-                    value={customNotes}
-                    onChange={(e) => setCustomNotes(e.target.value)}
-                    placeholder="Describe extended family charts, commercial Vastu blueprints, or preferred timing..."
-                    className="rounded-md border border-light-outline-variant px-3.5 py-2 font-body text-body-md"
-                  />
-                </label>
+                <GlassTextarea
+                  label="Custom Request Specifications"
+                  rows={2}
+                  value={customNotes}
+                  onChange={(e) => setCustomNotes(e.target.value)}
+                  placeholder="Describe extended family charts, commercial Vastu blueprints, or preferred timing..."
+                />
               )}
 
-              <div className="flex flex-wrap gap-3">
+              <div className="flex flex-wrap gap-2.5">
                 {(['Online Gateway', 'Enquiry Only'] as const).map((pm) => (
-                  <button
+                  <GlassButton
                     key={pm}
-                    type="button"
+                    size="sm"
+                    variant={paymentMode === pm ? 'primary' : 'secondary'}
                     onClick={() => setPaymentMode(pm)}
-                    className={`rounded-full border px-4 py-2 font-label text-label-sm ${
-                      paymentMode === pm
-                        ? 'border-light-primary bg-light-primary text-light-on-primary'
-                        : 'border-light-outline-variant text-light-on-surface-variant'
-                    }`}
+                    className="tabular-nums"
                   >
                     {pm === 'Online Gateway'
                       ? `Pay Online Now (${formatINR(serviceObj?.price ?? 1100)})`
-                      : 'Submit Enquiry First (Pay After Admin Review)'}
-                  </button>
+                      : 'Submit Enquiry First (Pay After Review)'}
+                  </GlassButton>
                 ))}
               </div>
 
-              <label className="flex items-start gap-2.5 font-body text-body-md text-light-on-surface-variant">
+              <label className="flex items-start gap-2.5 font-body text-body-md text-light-on-surface-variant cursor-pointer">
                 <input
                   type="checkbox"
                   checked={privacyConsent}
                   onChange={(e) => setPrivacyConsent(e.target.checked)}
-                  className="mt-1 rounded border-light-outline text-light-primary"
+                  className="mt-1 w-4 h-4 rounded border-light-outline text-light-primary"
                 />
                 <span>
                   I consent to Astro Logical™ securely storing my birth &amp; query details under the{' '}
                   <button
                     type="button"
                     onClick={() => navigate('legal', { legalDoc: 'privacy' })}
-                    className="text-light-primary underline"
+                    className="text-light-primary underline cursor-pointer"
                   >
                     India DPDP Act Privacy Policy
                   </button>
@@ -462,14 +414,11 @@ export const ConsultationPage: React.FC = () => {
 
               {errorMsg && <p className="font-body text-body-md text-error">{errorMsg}</p>}
 
-              <button
-                type="submit"
-                className="rounded-full bg-light-primary text-light-on-primary px-6 py-3 font-label text-label-lg hover:bg-light-secondary transition-colors self-start"
-              >
+              <GlassButton type="submit" variant="primary" size="lg" className="self-start tabular-nums">
                 {paymentMode === 'Online Gateway'
                   ? `Confirm & Pay ${formatINR(serviceObj?.price ?? 1100)}`
                   : 'Submit Consultation Request'}
-              </button>
+              </GlassButton>
             </form>
           </section>
         )}

@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
 import { AdminLayout } from '../components/AdminLayout';
 import { SmartImage } from '../components/SmartImage';
+import { GlassButton } from '../components/ui/GlassButton';
+import { GlassInput, GlassSelect, GlassTextarea } from '../components/ui/GlassInput';
 import { useStore } from '../context/StoreContext';
 import { formatINR } from '../data/seedData';
 import { CategoryConfig, ImageKey, Product, ProductCategory, PublishStatus } from '../types/store';
@@ -116,62 +118,57 @@ export const AdminProductsPage: React.FC = () => {
       subtitle="Unlimited categories/subcategories, per-variant SKU stock, authenticity & certificates"
       headerActions={
         <>
-          <button
+          <GlassButton
             type="button"
+            size="sm"
+            variant="secondary"
             onClick={() => {
               setTab('products');
               setShowCsvPanel((v) => !v);
               setCsvFeedback(null);
             }}
-            className="rounded-full border border-light-outline-variant px-4 py-2 font-label text-label-sm hover:bg-light-surface-container-low whitespace-nowrap"
           >
             Bulk Import CSV
-          </button>
-          <button
-            type="button"
-            onClick={handleExportProductsCsv}
-            className="rounded-full border border-light-outline-variant px-4 py-2 font-label text-label-sm hover:bg-light-surface-container-low whitespace-nowrap"
-          >
+          </GlassButton>
+          <GlassButton type="button" size="sm" variant="outline" onClick={handleExportProductsCsv}>
             Export CSV
-          </button>
-          <button
+          </GlassButton>
+          <GlassButton
             type="button"
+            size="sm"
+            variant="primary"
             onClick={() => {
               setTab('products');
               setShowAddPanel((v) => !v);
             }}
-            className="rounded-full bg-light-primary text-light-on-primary px-5 py-2.5 font-label text-label-lg hover:bg-light-secondary whitespace-nowrap"
           >
             + Add Product
-          </button>
+          </GlassButton>
         </>
       }
     >
       {/* Module Switcher */}
-      <div className="flex flex-wrap gap-2 border-b border-light-outline-variant pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-light-outline-variant/70 pb-3">
         {[
           { id: 'products' as const, label: `Product Catalogue (${products.length})` },
           { id: 'inventory' as const, label: 'Variant & SKU Inventory Manager' },
           { id: 'categories' as const, label: `Categories & Subcategories (${categories.length})` },
         ].map((t) => (
-          <button
+          <GlassButton
             key={t.id}
             type="button"
+            size="sm"
+            variant={tab === t.id ? 'primary' : 'secondary'}
             onClick={() => setTab(t.id)}
-            className={`rounded-full px-4 py-2 font-label text-label-sm whitespace-nowrap ${
-              tab === t.id
-                ? 'bg-light-primary text-light-on-primary'
-                : 'border border-light-outline-variant bg-light-surface text-light-on-surface-variant'
-            }`}
           >
             {t.label}
-          </button>
+          </GlassButton>
         ))}
       </div>
 
       {/* Bulk CSV Import Panel */}
       {showCsvPanel && (
-        <section className="rounded-xl bg-light-surface border border-light-primary p-6 flex flex-col gap-3">
+        <section className="glass-card-elevated rounded-2xl p-5 sm:p-6 flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="font-title text-title-lg text-light-on-surface">Bulk Import Products via CSV</h2>
@@ -179,15 +176,15 @@ export const AdminProductsPage: React.FC = () => {
                 Format: SKU, Name, Category, Price, MRP, Stock (one product per line)
               </p>
             </div>
-            <button type="button" onClick={() => setShowCsvPanel(false)} className="font-label text-label-sm text-light-on-surface-variant">
+            <GlassButton type="button" size="xs" variant="ghost" onClick={() => setShowCsvPanel(false)}>
               Close
-            </button>
+            </GlassButton>
           </div>
-          <textarea
+          <GlassTextarea
             rows={4}
             value={csvText}
             onChange={(e) => setCsvText(e.target.value)}
-            className="rounded-md border border-light-outline-variant p-3 font-mono text-mono-sm"
+            className="font-mono text-mono-sm"
           />
           <div className="flex flex-wrap items-center justify-between gap-3">
             <input
@@ -200,16 +197,17 @@ export const AdminProductsPage: React.FC = () => {
               }}
               className="font-body text-body-md"
             />
-            <button
+            <GlassButton
               type="button"
+              size="sm"
+              variant="primary"
               onClick={() => {
                 const count = bulkImportProductsCsv(csvText);
                 setCsvFeedback(count > 0 ? `Imported ${count} catalogue products.` : 'No valid CSV rows detected.');
               }}
-              className="rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-label text-label-sm"
             >
               Run CSV Import
-            </button>
+            </GlassButton>
           </div>
           {csvFeedback && <p className="font-mono text-mono-sm text-success">{csvFeedback}</p>}
         </section>
@@ -217,113 +215,171 @@ export const AdminProductsPage: React.FC = () => {
 
       {/* Add Product Panel */}
       {showAddPanel && (
-        <form onSubmit={handleCreateSku} className="rounded-xl bg-light-surface border border-light-primary p-6 flex flex-col gap-4">
+        <form onSubmit={handleCreateSku} className="glass-card-elevated rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
           <div className="flex items-center justify-between">
             <h2 className="font-title text-title-lg text-light-on-surface">New Catalogue SKU</h2>
-            <button type="button" onClick={() => setShowAddPanel(false)} className="font-label text-label-sm text-light-on-surface-variant">
+            <GlassButton type="button" size="xs" variant="ghost" onClick={() => setShowAddPanel(false)}>
               Close
-            </button>
+            </GlassButton>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-6 gap-3">
-            <input
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+            <GlassInput
               type="text"
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
               placeholder="Product Title"
               required
-              className="md:col-span-2 rounded-md border border-light-outline-variant px-3.5 py-2 font-body text-body-md"
+              containerClassName="lg:col-span-2"
             />
-            <input
+            <GlassInput
               type="text"
               value={newSku}
               onChange={(e) => setNewSku(e.target.value)}
               placeholder="SKU (e.g. ALS-RUD-07)"
-              className="rounded-md border border-light-outline-variant px-3.5 py-2 font-mono text-mono-sm"
+              className="font-mono text-mono-sm"
             />
-            <select
+            <GlassSelect
               value={newCategory}
               onChange={(e) => setNewCategory(e.target.value as ProductCategory)}
-              className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md"
             >
               {categories.map((c) => (
-                <option key={c.id} value={c.id}>{c.label}</option>
+                <option key={c.id} value={c.id}>
+                  {c.label}
+                </option>
               ))}
-            </select>
-            <input
+            </GlassSelect>
+            <GlassInput
               type="number"
               value={newMrp}
               onChange={(e) => setNewMrp(e.target.value)}
               placeholder="MRP INR"
-              className="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-sm"
+              className="font-mono text-mono-sm"
             />
-            <input
+            <GlassInput
               type="number"
               value={newPrice}
               onChange={(e) => setNewPrice(e.target.value)}
               placeholder="Selling Price INR"
               required
-              className="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-sm"
+              className="font-mono text-mono-sm"
             />
           </div>
           <div className="flex flex-wrap items-center gap-4">
-            <label className="flex items-center gap-2 font-body text-body-md">
-              <span>Status:</span>
-              <select
+            <div className="w-48">
+              <GlassSelect
+                label="Authenticity Status"
                 value={newNaturalStatus}
                 onChange={(e) => setNewNaturalStatus(e.target.value as Product['authenticity']['naturalStatus'])}
-                className="rounded-md border border-light-outline-variant bg-light-surface px-2.5 py-1.5 font-body text-body-md"
               >
                 <option value="Natural">Natural</option>
                 <option value="Untreated">Untreated</option>
                 <option value="Lab-Grown">Lab-Grown</option>
                 <option value="Treated">Treated</option>
                 <option value="Handcrafted">Handcrafted</option>
-              </select>
-            </label>
-            <label className="flex items-center gap-2 font-body text-body-md">
-              <input type="checkbox" checked={newCertAvail} onChange={(e) => setNewCertAvail(e.target.checked)} />
+              </GlassSelect>
+            </div>
+            <label className="inline-flex items-center gap-2 font-body text-body-md min-h-[42px] pt-5 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={newCertAvail}
+                onChange={(e) => setNewCertAvail(e.target.checked)}
+                className="w-4 h-4 accent-light-primary"
+              />
               <span>ISO Certificate Issued</span>
             </label>
-            <button type="submit" className="ml-auto rounded-full bg-light-primary text-light-on-primary px-6 py-2 font-label text-label-sm">
+            <GlassButton type="submit" size="sm" variant="primary" className="sm:ml-auto">
               Save SKU
-            </button>
+            </GlassButton>
           </div>
         </form>
       )}
 
-      {/* Tab 1: Products Table with Edit / Duplicate / Delete */}
+      {/* Tab 1: Products Table + Mobile Cards */}
       {tab === 'products' && (
-        <section className="rounded-xl bg-light-surface border border-light-outline-variant overflow-hidden">
-          <div className="px-6 py-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+        <section className="glass-card rounded-2xl overflow-hidden">
+          <div className="px-4 sm:px-6 py-4 border-b border-light-outline-variant/60 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2">
-              {(['All', ...categories.map((c) => c.id), 'Low Stock'] as ('All' | ProductCategory | 'Low Stock')[]).map((f) => (
-                <button
-                  key={f}
-                  type="button"
-                  onClick={() => setFilterCat(f)}
-                  className={
-                    filterCat === f
-                      ? 'rounded-full bg-light-primary text-light-on-primary px-3.5 py-1 font-label text-label-sm whitespace-nowrap'
-                      : 'rounded-full border border-light-outline-variant px-3.5 py-1 font-label text-label-sm text-light-on-surface-variant whitespace-nowrap'
-                  }
-                >
-                  {f}
-                </button>
-              ))}
+              {(['All', ...categories.map((c) => c.id), 'Low Stock'] as ('All' | ProductCategory | 'Low Stock')[]).map(
+                (f) => (
+                  <GlassButton
+                    key={f}
+                    type="button"
+                    size="xs"
+                    variant={filterCat === f ? 'primary' : 'secondary'}
+                    onClick={() => setFilterCat(f)}
+                  >
+                    {f}
+                  </GlassButton>
+                )
+              )}
             </div>
-            <input
-              type="search"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search SKU or name..."
-              className="w-full sm:w-64 rounded-full border border-light-outline-variant px-4 py-2 font-body text-body-md"
-            />
+            <div className="w-full lg:w-68">
+              <GlassInput
+                type="search"
+                leadingIcon="search"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search SKU or name..."
+                className="rounded-full"
+              />
+            </div>
           </div>
 
-          <div className="overflow-x-auto">
+          {/* Mobile Stacked Product Cards */}
+          <div className="md:hidden p-4 flex flex-col gap-3">
+            {filtered.map((prod) => (
+              <div key={prod.id} className="glass-subtle rounded-xl p-4 flex flex-col gap-3">
+                <div className="flex items-start gap-3">
+                  <SmartImage
+                    imageKey={prod.imageKey}
+                    alt={prod.name}
+                    className="w-14 h-14 rounded-xl object-cover shrink-0 border border-white/70"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-xs text-light-primary">{prod.sku}</span>
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 font-label text-xs ${
+                          prod.publishStatus === 'published'
+                            ? 'bg-success/15 text-success'
+                            : 'bg-white/70 border border-light-outline-variant/60'
+                        }`}
+                      >
+                        {prod.publishStatus}
+                      </span>
+                    </div>
+                    <p className="font-title text-title-md text-light-on-surface mt-0.5">{prod.name}</p>
+                    <p className="font-mono text-xs text-light-on-surface-variant">
+                      {prod.category} · {prod.variants.length} variants · {prod.authenticity.naturalStatus}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-center justify-between border-t border-light-outline-variant/60 pt-2.5">
+                  <div className="font-mono text-mono-sm tabular-nums flex items-baseline gap-2">
+                    <span className="font-semibold text-light-on-surface">{formatINR(prod.price)}</span>
+                    <span className="text-xs text-light-on-surface-variant line-through">{formatINR(prod.mrp)}</span>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <GlassButton type="button" size="xs" variant="outline" onClick={() => setEditingProd(prod)}>
+                      Edit
+                    </GlassButton>
+                    <GlassButton type="button" size="xs" variant="secondary" onClick={() => duplicateProduct(prod.id)}>
+                      Copy
+                    </GlassButton>
+                    <GlassButton type="button" size="xs" variant="danger" onClick={() => deleteProduct(prod.id)}>
+                      Delete
+                    </GlassButton>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop Table */}
+          <div className="hidden md:block overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">
+                <tr className="border-b border-light-outline-variant/70 bg-white/50 font-label text-label-sm text-light-on-surface-variant">
                   <th className="py-3 px-5">Product</th>
                   <th className="py-3 px-5">SKU / Variants</th>
                   <th className="py-3 px-5">Category</th>
@@ -332,43 +388,54 @@ export const AdminProductsPage: React.FC = () => {
                   <th className="py-3 px-5">Actions</th>
                 </tr>
               </thead>
-              <tbody className="font-body text-body-md divide-y divide-light-outline-variant">
+              <tbody className="font-body text-body-md divide-y divide-light-outline-variant/60">
                 {filtered.map((prod) => (
-                  <tr key={prod.id} className="hover:bg-light-surface-container-low/50">
+                  <tr key={prod.id} className="hover:bg-white/50 transition-colors">
                     <td className="py-3 px-5 flex items-center gap-3">
-                      <SmartImage imageKey={prod.imageKey} alt={prod.name} className="w-10 h-10 rounded-md object-cover shrink-0" />
+                      <SmartImage
+                        imageKey={prod.imageKey}
+                        alt={prod.name}
+                        className="w-11 h-11 rounded-lg object-cover shrink-0 border border-white/70"
+                      />
                       <div>
                         <span className="font-title text-title-md block">{prod.name}</span>
                         <span className="font-mono text-mono-sm text-light-on-surface-variant">
-                          {prod.authenticity.naturalStatus} · {prod.certificateAvailable ? `Cert #${prod.certNumber}` : 'No Cert'}
+                          {prod.authenticity.naturalStatus} ·{' '}
+                          {prod.certificateAvailable ? `Cert #${prod.certNumber}` : 'No Cert'}
                         </span>
                       </div>
                     </td>
                     <td className="py-3 px-5 font-mono text-mono-sm">
                       <div>{prod.sku}</div>
-                      <div className="text-light-primary">{prod.variants.length} variants</div>
+                      <div className="text-light-primary tabular-nums">{prod.variants.length} variants</div>
                     </td>
                     <td className="py-3 px-5">{prod.category}</td>
                     <td className="py-3 px-5 font-mono text-mono-sm tabular-nums">
-                      <div>{formatINR(prod.price)}</div>
+                      <div className="font-semibold">{formatINR(prod.price)}</div>
                       <div className="text-light-on-surface-variant line-through">{formatINR(prod.mrp)}</div>
                     </td>
                     <td className="py-3 px-5">
-                      <span className={`rounded-full px-2.5 py-0.5 font-label text-label-sm ${prod.publishStatus === 'published' ? 'bg-success/15 text-success' : 'bg-light-surface-container-low border border-light-outline-variant'}`}>
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 font-label text-label-sm ${
+                          prod.publishStatus === 'published'
+                            ? 'bg-success/15 text-success'
+                            : 'glass-subtle'
+                        }`}
+                      >
                         {prod.publishStatus}
                       </span>
                     </td>
                     <td className="py-3 px-5">
                       <div className="flex flex-wrap gap-2">
-                        <button type="button" onClick={() => setEditingProd(prod)} className="font-label text-label-sm text-light-primary hover:underline">
+                        <GlassButton type="button" size="xs" variant="outline" onClick={() => setEditingProd(prod)}>
                           Edit
-                        </button>
-                        <button type="button" onClick={() => duplicateProduct(prod.id)} className="font-label text-label-sm text-light-on-surface-variant hover:underline">
+                        </GlassButton>
+                        <GlassButton type="button" size="xs" variant="secondary" onClick={() => duplicateProduct(prod.id)}>
                           Duplicate
-                        </button>
-                        <button type="button" onClick={() => deleteProduct(prod.id)} className="font-label text-label-sm text-error hover:underline">
+                        </GlassButton>
+                        <GlassButton type="button" size="xs" variant="danger" onClick={() => deleteProduct(prod.id)}>
                           Delete
-                        </button>
+                        </GlassButton>
                       </div>
                     </td>
                   </tr>
@@ -383,45 +450,61 @@ export const AdminProductsPage: React.FC = () => {
       {tab === 'inventory' && (
         <section className="flex flex-col gap-4">
           {products.map((prod) => (
-            <div key={prod.id} className="rounded-xl bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant pb-3">
+            <div key={prod.id} className="glass-card rounded-2xl p-4 sm:p-5 flex flex-col gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant/60 pb-3">
                 <div>
                   <h2 className="font-title text-title-lg text-light-on-surface">{prod.name}</h2>
-                  <span className="font-mono text-mono-sm text-light-on-surface-variant">
+                  <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
                     Base SKU: {prod.sku} · Combined Stock: {prod.stock} units
                   </span>
                 </div>
-                <span className={`rounded-full px-3 py-1 font-label text-label-sm ${prod.stock <= 4 ? 'bg-error/10 text-error' : 'bg-success/15 text-success'}`}>
+                <span
+                  className={`rounded-full px-3 py-1 font-label text-label-sm ${
+                    prod.stock <= 4 ? 'bg-error/10 text-error' : 'bg-success/15 text-success'
+                  }`}
+                >
                   {prod.stockStatus}
                 </span>
               </div>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {prod.variants.map((v) => (
-                  <div key={v.id} className="rounded-lg border border-light-outline-variant bg-light-surface-container-low p-3 flex items-center justify-between gap-2">
+                  <div key={v.id} className="glass-subtle rounded-xl p-3.5 flex items-center justify-between gap-2">
                     <div className="min-w-0">
                       <p className="font-title text-title-md truncate">{v.label}</p>
-                      <p className="font-mono text-mono-sm text-light-on-surface-variant">
+                      <p className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
                         {v.sku} · {formatINR(v.price)}
                       </p>
                     </div>
                     <div className="flex items-center gap-2 shrink-0">
-                      <span className={`font-mono text-mono-sm tabular-nums ${v.stock <= 3 ? 'text-error' : 'text-success'}`}>
+                      <span
+                        className={`font-mono text-mono-sm tabular-nums ${
+                          v.stock <= 3 ? 'text-error font-semibold' : 'text-success font-semibold'
+                        }`}
+                      >
                         {v.stock} qty
                       </span>
-                      <button
+                      <GlassButton
                         type="button"
+                        size="xs"
+                        rounded="lg"
+                        variant="secondary"
                         onClick={() => adjustStock(prod.id, -1, v.id)}
-                        className="w-7 h-7 rounded border border-light-outline-variant bg-light-surface font-mono"
+                        className="min-w-[36px] px-0 font-mono"
+                        aria-label={`Decrease stock for ${v.label}`}
                       >
                         -
-                      </button>
-                      <button
+                      </GlassButton>
+                      <GlassButton
                         type="button"
+                        size="xs"
+                        rounded="lg"
+                        variant="secondary"
                         onClick={() => adjustStock(prod.id, 1, v.id)}
-                        className="w-7 h-7 rounded border border-light-outline-variant bg-light-surface font-mono"
+                        className="min-w-[36px] px-0 font-mono"
+                        aria-label={`Increase stock for ${v.label}`}
                       >
                         +
-                      </button>
+                      </GlassButton>
                     </div>
                   </div>
                 ))}
@@ -438,13 +521,9 @@ export const AdminProductsPage: React.FC = () => {
             <h2 className="font-title text-title-lg text-light-on-surface">
               Storefront &amp; Production Categories ({categories.length})
             </h2>
-            <button
-              type="button"
-              onClick={() => setShowAddCat((v) => !v)}
-              className="rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-sm"
-            >
+            <GlassButton type="button" size="sm" variant="primary" onClick={() => setShowAddCat((v) => !v)}>
               + New Category
-            </button>
+            </GlassButton>
           </div>
 
           {showAddCat && (
@@ -452,13 +531,19 @@ export const AdminProductsPage: React.FC = () => {
               onSubmit={(e) => {
                 e.preventDefault();
                 if (!newCatLabel.trim()) return;
-                const slug = newCatLabel.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                const slug = newCatLabel
+                  .trim()
+                  .toLowerCase()
+                  .replace(/[^a-z0-9]+/g, '-');
                 addCategoryConfig({
                   id: newCatLabel.trim() as ProductCategory,
                   slug,
                   label: newCatLabel.trim(),
                   description: newCatDesc.trim() || 'Vedic studio curated collection',
-                  subcategories: newCatSubs.split(',').map((s) => s.trim()).filter(Boolean),
+                  subcategories: newCatSubs
+                    .split(',')
+                    .map((s) => s.trim())
+                    .filter(Boolean),
                   imageKey: newCatImg,
                   isHomeTile: newCatHomeTile,
                   visible: true,
@@ -469,83 +554,79 @@ export const AdminProductsPage: React.FC = () => {
                 setNewCatSubs('');
                 setShowAddCat(false);
               }}
-              className="rounded-xl bg-light-surface border border-light-primary p-5 grid grid-cols-1 md:grid-cols-3 gap-3"
+              className="glass-card-elevated rounded-2xl p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 items-center"
             >
-              <input
+              <GlassInput
                 type="text"
                 required
                 value={newCatLabel}
                 onChange={(e) => setNewCatLabel(e.target.value)}
                 placeholder="Category Name"
-                className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
               />
-              <input
+              <GlassInput
                 type="text"
                 value={newCatDesc}
                 onChange={(e) => setNewCatDesc(e.target.value)}
                 placeholder="Short category description"
-                className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
               />
-              <input
+              <GlassInput
                 type="text"
                 value={newCatSubs}
                 onChange={(e) => setNewCatSubs(e.target.value)}
                 placeholder="Subcategories (comma-separated)"
-                className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
               />
-              <select
-                value={newCatImg}
-                onChange={(e) => setNewCatImg(e.target.value as ImageKey)}
-                className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md"
-              >
+              <GlassSelect value={newCatImg} onChange={(e) => setNewCatImg(e.target.value as ImageKey)}>
                 <option value="shriYantra">Yantra / Brass Studio Image</option>
                 <option value="rudraksha">Rudraksh Image</option>
                 <option value="yellowSapphire">Gemstone Image</option>
                 <option value="crystalTree">Crystal Image</option>
                 <option value="tulsiMala">Mala / Bracelet Image</option>
                 <option value="shankh">Shankh Image</option>
-              </select>
-              <label className="flex items-center gap-2 font-body text-body-md">
-                <input type="checkbox" checked={newCatHomeTile} onChange={(e) => setNewCatHomeTile(e.target.checked)} />
+              </GlassSelect>
+              <label className="inline-flex items-center gap-2 font-body text-body-md min-h-[42px] cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={newCatHomeTile}
+                  onChange={(e) => setNewCatHomeTile(e.target.checked)}
+                  className="w-4 h-4 accent-light-primary"
+                />
                 <span>Feature as Homepage Tile</span>
               </label>
-              <button type="submit" className="rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-label text-label-sm">
+              <GlassButton type="submit" size="sm" variant="primary" className="justify-self-start">
                 Create Category
-              </button>
+              </GlassButton>
             </form>
           )}
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {categories.map((cat) => (
-              <article key={cat.id} className="rounded-xl bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-3">
+              <article key={cat.id} className="glass-card rounded-2xl p-5 flex flex-col gap-3">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <span className="font-mono text-mono-sm text-light-primary">
-                      Order #{cat.order} · /{cat.slug}{cat.isHomeTile ? ' · Home Tile' : ''}
+                    <span className="font-mono text-mono-sm text-light-primary tabular-nums">
+                      Order #{cat.order} · /{cat.slug}
+                      {cat.isHomeTile ? ' · Home Tile' : ''}
                     </span>
                     <h3 className="font-title text-title-lg text-light-on-surface">{cat.label}</h3>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <button
+                  <div className="flex items-center gap-2 shrink-0">
+                    <GlassButton
                       type="button"
+                      size="xs"
+                      variant={cat.visible ? 'secondary' : 'danger'}
                       onClick={() => toggleCategoryVisibility(cat.id)}
-                      className={`rounded-full px-3 py-1 font-label text-label-sm ${cat.visible ? 'bg-success/15 text-success' : 'bg-error/10 text-error'}`}
                     >
                       {cat.visible ? 'Visible' : 'Hidden'}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setEditingCat(cat)}
-                      className="font-label text-label-sm text-light-primary hover:underline"
-                    >
+                    </GlassButton>
+                    <GlassButton type="button" size="xs" variant="outline" onClick={() => setEditingCat(cat)}>
                       Edit
-                    </button>
+                    </GlassButton>
                   </div>
                 </div>
                 <p className="font-body text-body-md text-light-on-surface-variant">{cat.description}</p>
                 <div className="flex flex-wrap gap-1.5">
                   {cat.subcategories.map((sub) => (
-                    <span key={sub} className="rounded-full bg-light-surface-container-low border border-light-outline-variant px-2.5 py-0.5 font-mono text-mono-sm">
+                    <span key={sub} className="glass-subtle rounded-full px-2.5 py-0.5 font-mono text-mono-sm">
                       {sub}
                     </span>
                   ))}
@@ -556,114 +637,106 @@ export const AdminProductsPage: React.FC = () => {
         </section>
       )}
 
-      {/* Edit Product Modal (Authenticity, Cert, Publish, Specs, Variants) */}
+      {/* Edit Product Modal */}
       {editingProd && (
-        <div className="fixed inset-0 z-50 bg-space-black/60 flex items-center justify-center p-4" role="dialog" aria-modal="true">
-          <div className="w-full max-w-2xl rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between border-b border-light-outline-variant pb-3">
+        <div
+          className="fixed inset-0 z-50 bg-space-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="w-full max-w-2xl glass-modal rounded-2xl p-5 sm:p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between border-b border-light-outline-variant/60 pb-3">
               <h2 className="font-headline text-headline-md">Edit Product — {editingProd.sku}</h2>
-              <button type="button" onClick={() => setEditingProd(null)} className="font-label text-label-sm text-light-on-surface-variant">
+              <GlassButton type="button" size="xs" variant="ghost" onClick={() => setEditingProd(null)}>
                 Close
-              </button>
+              </GlassButton>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <label className="flex flex-col gap-1">
-                <span className="font-label text-label-sm">Product Name</span>
-                <input
-                  type="text"
-                  value={editingProd.name}
-                  onChange={(e) => setEditingProd({ ...editingProd, name: e.target.value })}
-                  className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
-                />
-              </label>
-              <label className="flex flex-col gap-1">
-                <span className="font-label text-label-sm">Publish Status</span>
-                <select
-                  value={editingProd.publishStatus}
-                  onChange={(e) => setEditingProd({ ...editingProd, publishStatus: e.target.value as PublishStatus })}
-                  className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md"
-                >
-                  <option value="published">Published</option>
-                  <option value="draft">Draft</option>
-                  <option value="hidden">Hidden</option>
-                </select>
-              </label>
-              <label className="flex flex-col gap-1">
-                <span className="font-label text-label-sm">MRP (INR)</span>
-                <input
-                  type="number"
-                  value={editingProd.mrp}
-                  onChange={(e) => setEditingProd({ ...editingProd, mrp: Number(e.target.value) || 0 })}
-                  className="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-md"
-                />
-              </label>
-              <label className="flex flex-col gap-1">
-                <span className="font-label text-label-sm">Selling Price (INR)</span>
-                <input
-                  type="number"
-                  value={editingProd.price}
-                  onChange={(e) => setEditingProd({ ...editingProd, price: Number(e.target.value) || 0 })}
-                  className="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-md"
-                />
-              </label>
-              <label className="flex flex-col gap-1">
-                <span className="font-label text-label-sm">Authenticity Status</span>
-                <select
-                  value={editingProd.authenticity.naturalStatus}
-                  onChange={(e) =>
-                    setEditingProd({
-                      ...editingProd,
-                      authenticity: { ...editingProd.authenticity, naturalStatus: e.target.value as Product['authenticity']['naturalStatus'] },
-                    })
-                  }
-                  className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md"
-                >
-                  <option value="Natural">Natural</option>
-                  <option value="Untreated">Untreated</option>
-                  <option value="Lab-Grown">Lab-Grown</option>
-                  <option value="Treated">Treated</option>
-                  <option value="Handcrafted">Handcrafted</option>
-                </select>
-              </label>
-              <label className="flex flex-col gap-1">
-                <span className="font-label text-label-sm">Lab Certificate Number</span>
-                <input
-                  type="text"
-                  value={editingProd.certNumber}
-                  onChange={(e) => setEditingProd({ ...editingProd, certNumber: e.target.value })}
-                  className="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-md"
-                />
-              </label>
+              <GlassInput
+                label="Product Name"
+                type="text"
+                value={editingProd.name}
+                onChange={(e) => setEditingProd({ ...editingProd, name: e.target.value })}
+              />
+              <GlassSelect
+                label="Publish Status"
+                value={editingProd.publishStatus}
+                onChange={(e) => setEditingProd({ ...editingProd, publishStatus: e.target.value as PublishStatus })}
+              >
+                <option value="published">Published</option>
+                <option value="draft">Draft</option>
+                <option value="hidden">Hidden</option>
+              </GlassSelect>
+              <GlassInput
+                label="MRP (INR)"
+                type="number"
+                value={editingProd.mrp}
+                onChange={(e) => setEditingProd({ ...editingProd, mrp: Number(e.target.value) || 0 })}
+                className="font-mono tabular-nums"
+              />
+              <GlassInput
+                label="Selling Price (INR)"
+                type="number"
+                value={editingProd.price}
+                onChange={(e) => setEditingProd({ ...editingProd, price: Number(e.target.value) || 0 })}
+                className="font-mono tabular-nums"
+              />
+              <GlassSelect
+                label="Authenticity Status"
+                value={editingProd.authenticity.naturalStatus}
+                onChange={(e) =>
+                  setEditingProd({
+                    ...editingProd,
+                    authenticity: {
+                      ...editingProd.authenticity,
+                      naturalStatus: e.target.value as Product['authenticity']['naturalStatus'],
+                    },
+                  })
+                }
+              >
+                <option value="Natural">Natural</option>
+                <option value="Untreated">Untreated</option>
+                <option value="Lab-Grown">Lab-Grown</option>
+                <option value="Treated">Treated</option>
+                <option value="Handcrafted">Handcrafted</option>
+              </GlassSelect>
+              <GlassInput
+                label="Lab Certificate Number"
+                type="text"
+                value={editingProd.certNumber}
+                onChange={(e) => setEditingProd({ ...editingProd, certNumber: e.target.value })}
+                className="font-mono"
+              />
             </div>
-            <label className="flex items-center gap-2 font-body text-body-md">
+            <label className="inline-flex items-center gap-2 font-body text-body-md min-h-[38px] cursor-pointer">
               <input
                 type="checkbox"
                 checked={Boolean(editingProd.isNewArrival)}
                 onChange={(e) => setEditingProd({ ...editingProd, isNewArrival: e.target.checked })}
+                className="w-4 h-4 accent-light-primary"
               />
               <span>Mark as New Arrival on Homepage</span>
             </label>
-            <label className="flex flex-col gap-1">
-              <span className="font-label text-label-sm">Origin &amp; Testing Details (Only verifiable facts)</span>
-              <textarea
-                rows={2}
-                value={editingProd.authenticity.testingInfo}
-                onChange={(e) =>
-                  setEditingProd({
-                    ...editingProd,
-                    authenticity: { ...editingProd.authenticity, testingInfo: e.target.value },
-                  })
-                }
-                className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
-              />
-            </label>
+            <GlassTextarea
+              label="Origin & Testing Details (Only verifiable facts)"
+              rows={2}
+              value={editingProd.authenticity.testingInfo}
+              onChange={(e) =>
+                setEditingProd({
+                  ...editingProd,
+                  authenticity: { ...editingProd.authenticity, testingInfo: e.target.value },
+                })
+              }
+            />
 
             {/* Variant Option Editor */}
-            <div className="border-t border-light-outline-variant pt-3 flex flex-col gap-2">
+            <div className="border-t border-light-outline-variant/60 pt-3 flex flex-col gap-2">
               <div className="flex items-center justify-between">
                 <span className="font-title text-title-md">Variant Options ({editingProd.variants.length})</span>
-                <button
+                <GlassButton
                   type="button"
+                  size="xs"
+                  variant="outline"
                   onClick={() =>
                     setEditingProd({
                       ...editingProd,
@@ -682,14 +755,16 @@ export const AdminProductsPage: React.FC = () => {
                       ],
                     })
                   }
-                  className="font-label text-label-sm text-light-primary hover:underline"
                 >
                   + Add Variant
-                </button>
+                </GlassButton>
               </div>
               {editingProd.variants.map((v, idx) => (
-                <div key={v.id} className="rounded-lg bg-light-surface-container-low p-2.5 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
-                  <input
+                <div
+                  key={v.id}
+                  className="glass-subtle rounded-xl p-3 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center"
+                >
+                  <GlassInput
                     type="text"
                     value={v.label}
                     onChange={(e) => {
@@ -698,9 +773,9 @@ export const AdminProductsPage: React.FC = () => {
                       setEditingProd({ ...editingProd, variants: next });
                     }}
                     placeholder="Label"
-                    className="sm:col-span-4 rounded border border-light-outline-variant bg-light-surface px-2 py-1 font-body text-body-md"
+                    containerClassName="sm:col-span-4"
                   />
-                  <input
+                  <GlassInput
                     type="text"
                     value={v.sku}
                     onChange={(e) => {
@@ -709,9 +784,10 @@ export const AdminProductsPage: React.FC = () => {
                       setEditingProd({ ...editingProd, variants: next });
                     }}
                     placeholder="SKU"
-                    className="sm:col-span-3 rounded border border-light-outline-variant bg-light-surface px-2 py-1 font-mono text-mono-sm"
+                    className="font-mono text-mono-sm"
+                    containerClassName="sm:col-span-3"
                   />
-                  <input
+                  <GlassInput
                     type="number"
                     value={v.price}
                     onChange={(e) => {
@@ -720,9 +796,10 @@ export const AdminProductsPage: React.FC = () => {
                       setEditingProd({ ...editingProd, variants: next });
                     }}
                     placeholder="Price"
-                    className="sm:col-span-2 rounded border border-light-outline-variant bg-light-surface px-2 py-1 font-mono text-mono-sm"
+                    className="font-mono text-mono-sm tabular-nums"
+                    containerClassName="sm:col-span-2"
                   />
-                  <input
+                  <GlassInput
                     type="number"
                     value={v.stock}
                     onChange={(e) => {
@@ -732,49 +809,59 @@ export const AdminProductsPage: React.FC = () => {
                       setEditingProd({ ...editingProd, variants: next });
                     }}
                     placeholder="Stock"
-                    className="sm:col-span-2 rounded border border-light-outline-variant bg-light-surface px-2 py-1 font-mono text-mono-sm"
+                    className="font-mono text-mono-sm tabular-nums"
+                    containerClassName="sm:col-span-2"
                   />
-                  <button
+                  <GlassButton
                     type="button"
+                    size="xs"
+                    variant="danger"
                     onClick={() =>
                       setEditingProd({
                         ...editingProd,
                         variants: editingProd.variants.filter((item) => item.id !== v.id),
                       })
                     }
-                    className="sm:col-span-1 font-label text-label-sm text-error text-center"
+                    className="sm:col-span-1"
                     aria-label={`Remove ${v.label}`}
                   >
                     &times;
-                  </button>
+                  </GlassButton>
                 </div>
               ))}
             </div>
 
             {/* Product FAQs Editor */}
-            <div className="border-t border-light-outline-variant pt-3 flex flex-col gap-2">
+            <div className="border-t border-light-outline-variant/60 pt-3 flex flex-col gap-2">
               <div className="flex items-center justify-between">
-                <span className="font-title text-title-md">Product Q&amp;A / Care FAQs ({editingProd.faqs?.length ?? 0})</span>
-                <button
+                <span className="font-title text-title-md">
+                  Product Q&amp;A / Care FAQs ({editingProd.faqs?.length ?? 0})
+                </span>
+                <GlassButton
                   type="button"
+                  size="xs"
+                  variant="outline"
                   onClick={() =>
                     setEditingProd({
                       ...editingProd,
                       faqs: [
                         ...(editingProd.faqs ?? []),
-                        { id: `pfaq-${Date.now()}`, question: 'Care & usage question', answer: 'Factual studio guidance' },
+                        {
+                          id: `pfaq-${Date.now()}`,
+                          question: 'Care & usage question',
+                          answer: 'Factual studio guidance',
+                        },
                       ],
                     })
                   }
-                  className="font-label text-label-sm text-light-primary hover:underline"
                 >
                   + Add Product FAQ
-                </button>
+                </GlassButton>
               </div>
               {(editingProd.faqs ?? []).map((fq, idx) => (
-                <div key={fq.id} className="rounded-lg bg-light-surface-container-low p-2.5 flex flex-col gap-1.5">
-                  <div className="flex gap-2">
-                    <input
+                <div key={fq.id} className="glass-subtle rounded-xl p-3 flex flex-col gap-2">
+                  <div className="flex flex-col sm:flex-row gap-2">
+                    <GlassInput
                       type="text"
                       value={fq.question}
                       onChange={(e) => {
@@ -782,22 +869,23 @@ export const AdminProductsPage: React.FC = () => {
                         next[idx] = { ...fq, question: e.target.value };
                         setEditingProd({ ...editingProd, faqs: next });
                       }}
-                      className="flex-1 rounded border border-light-outline-variant bg-light-surface px-2 py-1 font-body text-body-md"
+                      containerClassName="flex-1"
                     />
-                    <button
+                    <GlassButton
                       type="button"
+                      size="xs"
+                      variant="danger"
                       onClick={() =>
                         setEditingProd({
                           ...editingProd,
                           faqs: (editingProd.faqs ?? []).filter((item) => item.id !== fq.id),
                         })
                       }
-                      className="font-label text-label-sm text-error px-2"
                     >
                       Remove
-                    </button>
+                    </GlassButton>
                   </div>
-                  <input
+                  <GlassInput
                     type="text"
                     value={fq.answer}
                     onChange={(e) => {
@@ -805,18 +893,18 @@ export const AdminProductsPage: React.FC = () => {
                       next[idx] = { ...fq, answer: e.target.value };
                       setEditingProd({ ...editingProd, faqs: next });
                     }}
-                    className="rounded border border-light-outline-variant bg-light-surface px-2 py-1 font-body text-body-md"
                   />
                 </div>
               ))}
             </div>
 
             <div className="flex justify-end gap-3 pt-2">
-              <button type="button" onClick={() => setEditingProd(null)} className="rounded-full border border-light-outline-variant px-5 py-2 font-label text-label-sm">
+              <GlassButton type="button" variant="secondary" onClick={() => setEditingProd(null)}>
                 Cancel
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 type="button"
+                variant="primary"
                 onClick={() => {
                   const totalStock =
                     editingProd.variants.length > 0
@@ -825,14 +913,18 @@ export const AdminProductsPage: React.FC = () => {
                   updateProduct({
                     ...editingProd,
                     stock: totalStock,
-                    stockStatus: totalStock === 0 ? 'out_of_stock' : totalStock <= 4 ? 'limited_stock' : editingProd.stockStatus,
+                    stockStatus:
+                      totalStock === 0
+                        ? 'out_of_stock'
+                        : totalStock <= 4
+                        ? 'limited_stock'
+                        : editingProd.stockStatus,
                   });
                   setEditingProd(null);
                 }}
-                className="rounded-full bg-light-primary text-light-on-primary px-6 py-2 font-label text-label-sm"
               >
                 Save Changes
-              </button>
+              </GlassButton>
             </div>
           </div>
         </div>
@@ -840,46 +932,47 @@ export const AdminProductsPage: React.FC = () => {
 
       {/* Edit Category Modal */}
       {editingCat && (
-        <div className="fixed inset-0 z-50 bg-space-black/60 flex items-center justify-center p-4" role="dialog" aria-modal="true">
-          <div className="w-full max-w-lg rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4">
+        <div
+          className="fixed inset-0 z-50 bg-space-black/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4"
+          role="dialog"
+          aria-modal="true"
+        >
+          <div className="w-full max-w-lg glass-modal rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
             <h2 className="font-headline text-headline-md">Edit Category: {editingCat.label}</h2>
-            <label className="flex flex-col gap-1">
-              <span className="font-label text-label-sm">Description</span>
-              <input
-                type="text"
-                value={editingCat.description}
-                onChange={(e) => setEditingCat({ ...editingCat, description: e.target.value })}
-                className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
-              />
-            </label>
-            <label className="flex flex-col gap-1">
-              <span className="font-label text-label-sm">Subcategories (comma-separated)</span>
-              <input
-                type="text"
-                value={editingCat.subcategories.join(', ')}
-                onChange={(e) =>
-                  setEditingCat({
-                    ...editingCat,
-                    subcategories: e.target.value.split(',').map((s) => s.trim()).filter(Boolean),
-                  })
-                }
-                className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
-              />
-            </label>
+            <GlassInput
+              label="Description"
+              type="text"
+              value={editingCat.description}
+              onChange={(e) => setEditingCat({ ...editingCat, description: e.target.value })}
+            />
+            <GlassInput
+              label="Subcategories (comma-separated)"
+              type="text"
+              value={editingCat.subcategories.join(', ')}
+              onChange={(e) =>
+                setEditingCat({
+                  ...editingCat,
+                  subcategories: e.target.value
+                    .split(',')
+                    .map((s) => s.trim())
+                    .filter(Boolean),
+                })
+              }
+            />
             <div className="flex justify-end gap-2">
-              <button type="button" onClick={() => setEditingCat(null)} className="rounded-full border border-light-outline-variant px-4 py-2 font-label text-label-sm">
+              <GlassButton type="button" variant="secondary" onClick={() => setEditingCat(null)}>
                 Cancel
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 type="button"
+                variant="primary"
                 onClick={() => {
                   updateCategoryConfig(editingCat);
                   setEditingCat(null);
                 }}
-                className="rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-label text-label-sm"
               >
                 Save Category
-              </button>
+              </GlassButton>
             </div>
           </div>
         </div>

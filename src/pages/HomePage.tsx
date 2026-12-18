@@ -2,6 +2,9 @@ import React, { useState } from 'react';
 import { LazyThreeViewer } from '../components/LazyThreeViewer';
 import { SmartImage } from '../components/SmartImage';
 import { StorefrontLayout } from '../components/StorefrontLayout';
+import { GlassButton } from '../components/ui/GlassButton';
+import { GlassInput } from '../components/ui/GlassInput';
+import { ProductCard } from '../components/ui/ProductCard';
 import { useStore } from '../context/StoreContext';
 import { formatINR } from '../data/seedData';
 import { FeaturedGroupName } from '../types/store';
@@ -11,6 +14,7 @@ export const HomePage: React.FC = () => {
     products,
     categories,
     reviews,
+    wishlist,
     heroConfig,
     banners,
     whyChooseUs,
@@ -18,6 +22,7 @@ export const HomePage: React.FC = () => {
     subscribeNewsletter,
     navigate,
     addToCart,
+    toggleWishlist,
   } = useStore();
 
   const [hero3DActive, setHero3DActive] = useState(false);
@@ -55,9 +60,11 @@ export const HomePage: React.FC = () => {
 
   const getProductRating = (productId: string) => {
     const revs = approvedReviews.filter((r) => r.productId === productId);
-    if (revs.length === 0) return null;
-    const avg = revs.reduce((s, r) => s + r.ratingValue, 0) / revs.length;
-    return { avg: avg.toFixed(1), count: revs.length };
+    if (revs.length === 0) return { avg: 0, count: 0 };
+    return {
+      avg: revs.reduce((s, r) => s + r.ratingValue, 0) / revs.length,
+      count: revs.length,
+    };
   };
 
   const handleNewsSubmit = (e: React.FormEvent) => {
@@ -75,63 +82,77 @@ export const HomePage: React.FC = () => {
     <StorefrontLayout>
       {/* R01 Attractive Hero Banner */}
       {heroConfig.visible && (
-        <section className="bg-dark-surface text-dark-on-surface border-b border-dark-outline-variant">
-          <div className="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <section className="relative overflow-hidden bg-midnight-navy text-dark-on-surface border-b border-white/10">
+          <div
+            className="pointer-events-none absolute -top-32 right-0 w-[34rem] h-[34rem] rounded-full bg-aqua/15 blur-3xl"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute -bottom-36 -left-24 w-[28rem] h-[28rem] rounded-full bg-solar-gold/10 blur-3xl"
+            aria-hidden="true"
+          />
+
+          <div className="relative max-w-[1280px] mx-auto px-3 sm:px-6 lg:px-8 py-10 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-6 flex flex-col gap-5">
-              <span className="font-label text-label-sm text-solar-gold uppercase">{heroConfig.badge}</span>
-              <h1 className="font-display text-display-md-mobile md:text-display-lg text-dark-on-surface text-balance">
+              <span className="font-label text-label-sm text-solar-gold uppercase tracking-widest">
+                {heroConfig.badge}
+              </span>
+              <h1 className="font-display text-display-md-mobile md:text-display-lg text-white">
                 {heroConfig.headline}
               </h1>
               <p className="font-body text-body-lg text-dark-on-surface-variant max-w-xl">
                 {heroConfig.description}
               </p>
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => navigate('shop')}
-                  className="rounded-full bg-solar-gold text-dark-on-primary px-7 py-3 font-label text-label-lg hover:bg-antique-gold transition-colors whitespace-nowrap"
-                >
+                <GlassButton variant="gold" size="lg" onClick={() => navigate('shop')}>
                   {heroConfig.primaryCtaLabel}
-                </button>
-                <button
-                  type="button"
+                </GlassButton>
+                <GlassButton
+                  variant="dark-glass"
+                  size="lg"
                   onClick={() => navigate('shop', { categoryFilter: 'Rudraksh' })}
-                  className="rounded-full border border-solar-gold text-solar-gold px-7 py-3 font-label text-label-lg hover:bg-dark-primary-container transition-colors whitespace-nowrap"
                 >
                   {heroConfig.secondaryCtaLabel}
-                </button>
+                </GlassButton>
                 {heroConfig.show3D && (
-                  <button
-                    type="button"
+                  <GlassButton
+                    variant={hero3DActive ? 'aqua' : 'dark-glass'}
+                    size="md"
                     onClick={() => setHero3DActive((v) => !v)}
-                    className="rounded-full border border-dark-outline px-5 py-3 font-label text-label-sm text-aqua hover:border-aqua transition-colors whitespace-nowrap"
                   >
-                    {hero3DActive ? 'Show Studio Photo' : 'Inspect 3D Sacred Scene'}
-                  </button>
+                    <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
+                      {hero3DActive ? 'photo_camera' : '3d_rotation'}
+                    </span>
+                    <span>{hero3DActive ? 'Studio Photo' : 'Inspect 3D Scene'}</span>
+                  </GlassButton>
                 )}
               </div>
             </div>
 
             <div className="lg:col-span-6">
               {heroConfig.show3D && hero3DActive ? (
-                <LazyThreeViewer
-                  kind="yantra"
-                  accentColor="#FFD66B"
-                  heightClass="h-72 md:h-96"
-                  fallback={
-                    <SmartImage
-                      imageKey="heroNavagraha"
-                      alt="Curated Navagraha Sacred Artifacts"
-                      className="w-full h-72 md:h-96 rounded-xl object-cover border border-dark-outline-variant"
-                    />
-                  }
-                />
+                <div className="rounded-2xl overflow-hidden border border-white/15 bg-midnight-navy shadow-2xl">
+                  <LazyThreeViewer
+                    kind="yantra"
+                    accentColor="#FFD66B"
+                    heightClass="h-72 md:h-96"
+                    fallback={
+                      <SmartImage
+                        imageKey="heroNavagraha"
+                        alt="Curated Navagraha Sacred Artifacts"
+                        className="w-full h-72 md:h-96 rounded-2xl object-cover"
+                      />
+                    }
+                  />
+                </div>
               ) : (
-                <SmartImage
-                  imageKey="heroNavagraha"
-                  alt="Curated Navagraha Sacred Artifacts"
-                  className="w-full h-72 md:h-96 rounded-xl object-cover border border-dark-outline-variant"
-                />
+                <div className="glass-panel-dark rounded-2xl p-2 shadow-2xl">
+                  <SmartImage
+                    imageKey="heroNavagraha"
+                    alt="Curated Navagraha Sacred Artifacts"
+                    className="w-full h-72 md:h-96 rounded-xl object-cover"
+                  />
+                </div>
               )}
             </div>
           </div>
@@ -139,31 +160,27 @@ export const HomePage: React.FC = () => {
       )}
 
       {/* R03 Shop by Category — 6 PRD Home Tiles + Link to All 11 Production Collections */}
-      <section className="max-w-[1280px] w-full mx-auto px-gutter-md md:px-gutter-xl py-12 flex flex-col gap-6">
+      <section className="max-w-[1280px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-10 md:py-12 flex flex-col gap-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <span className="font-label text-label-sm text-light-primary uppercase">Explore Six Core Collections</span>
             <h2 className="font-headline text-headline-lg text-light-on-surface mt-1">Shop by Category</h2>
           </div>
-          <div className="flex flex-wrap items-center gap-4 self-start sm:self-auto">
-            <button
-              type="button"
+          <div className="flex flex-wrap items-center gap-3 self-start sm:self-auto">
+            <GlassButton
+              variant="secondary"
+              size="sm"
               onClick={() => navigate('shop', { categoryFilter: 'All', subcategoryFilter: '' })}
-              className="font-label text-label-sm text-light-on-surface hover:text-light-primary underline"
             >
-              View All {visibleCategories.length} Production Categories →
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('product-on-demand')}
-              className="font-label text-label-sm text-light-primary hover:underline"
-            >
+              View All {visibleCategories.length} Categories →
+            </GlassButton>
+            <GlassButton variant="outline" size="sm" onClick={() => navigate('product-on-demand')}>
               Product on Demand →
-            </button>
+            </GlassButton>
           </div>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
           {homeCategoryTiles.map((cat) => {
             const count = publishedProducts.filter((p) => p.category === cat.id).length;
             return (
@@ -171,13 +188,13 @@ export const HomePage: React.FC = () => {
                 key={cat.id}
                 type="button"
                 onClick={() => navigate('shop', { categoryFilter: cat.id, subcategoryFilter: '' })}
-                className="group rounded-xl border border-light-outline-variant bg-light-surface overflow-hidden text-left hover:border-light-primary transition-colors flex flex-col"
+                className="group glass-card rounded-2xl overflow-hidden text-left hover:border-light-primary hover:-translate-y-0.5 transition-all flex flex-col cursor-pointer"
               >
-                <div className="relative overflow-hidden">
+                <div className="relative overflow-hidden aspect-[4/3] w-full">
                   <SmartImage
                     imageKey={cat.imageKey}
                     alt={cat.label}
-                    className="w-full h-36 object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
                 <div className="p-3.5 flex flex-col gap-1">
@@ -194,151 +211,101 @@ export const HomePage: React.FC = () => {
         </div>
 
         {activeBanner && (
-          <div className="rounded-xl bg-light-primary-container border border-light-outline-variant p-5 flex flex-wrap items-center justify-between gap-4">
+          <div className="glass-card-elevated rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex flex-col gap-1">
               <span className="font-label text-label-sm text-light-primary uppercase">Scheduled Studio Spotlight</span>
-              <h3 className="font-title text-title-lg text-light-on-primary-container">{activeBanner.title}</h3>
-              <p className="font-body text-body-md text-light-on-primary-container/90">{activeBanner.subtitle}</p>
+              <h3 className="font-title text-title-lg text-light-on-surface">{activeBanner.title}</h3>
+              <p className="font-body text-body-md text-light-on-surface-variant">{activeBanner.subtitle}</p>
             </div>
-            <button
-              type="button"
-              onClick={() => navigate(activeBanner.ctaRoute)}
-              className="rounded-full bg-light-primary text-light-on-primary px-5 py-2.5 font-label text-label-sm whitespace-nowrap shrink-0"
-            >
+            <GlassButton variant="primary" size="md" onClick={() => navigate(activeBanner.ctaRoute)}>
               {activeBanner.ctaLabel}
-            </button>
+            </GlassButton>
           </div>
         )}
       </section>
 
-      {/* R04 Best Sellers — Ratings ONLY from real approved reviews; variant items link cleanly */}
-      <section className="max-w-[1280px] w-full mx-auto px-gutter-md md:px-gutter-xl pb-12 flex flex-col gap-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-light-outline-variant pb-4">
+      {/* R04 Best Sellers — Unified Liquid Glass ProductCard */}
+      <section className="max-w-[1280px] w-full mx-auto px-3 sm:px-6 lg:px-8 pb-12 flex flex-col gap-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-light-outline-variant/60 pb-4">
           <div>
             <span className="font-label text-label-sm text-light-primary uppercase">Customer Favourites</span>
             <h2 className="font-headline text-headline-lg text-light-on-surface mt-1">Best Sellers</h2>
           </div>
-          <button type="button" onClick={() => navigate('shop')} className="font-label text-label-lg text-light-primary hover:underline">
+          <GlassButton variant="ghost" size="sm" onClick={() => navigate('shop')}>
             Browse Full Catalogue →
-          </button>
+          </GlassButton>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {bestSellers.map((prod) => {
             const rating = getProductRating(prod.id);
-            const hasMultiVariant = prod.variants.length > 1;
-            const outOfStock = prod.stockStatus === 'out_of_stock' || prod.stock <= 0;
-            const discPct = prod.mrp > prod.price ? Math.round(((prod.mrp - prod.price) / prod.mrp) * 100) : 0;
-
             return (
-              <article key={prod.id} className="rounded-xl border border-light-outline-variant bg-light-surface overflow-hidden flex flex-col">
-                <button type="button" onClick={() => navigate('product', { productId: prod.id })} className="block w-full">
-                  <SmartImage imageKey={prod.imageKey} alt={prod.name} className="w-full h-52 object-cover" />
-                </button>
-                <div className="p-5 flex-1 flex flex-col justify-between gap-3">
-                  <div className="flex flex-col gap-1">
-                    <span className="font-label text-label-sm text-light-primary">{prod.category}</span>
-                    <button
-                      type="button"
-                      onClick={() => navigate('product', { productId: prod.id })}
-                      className="text-left font-title text-title-md text-light-on-surface hover:text-light-primary"
-                    >
-                      {prod.name}
-                    </button>
-                    {rating && (
-                      <span className="font-mono text-xs text-antique-gold tabular-nums">
-                        {rating.avg} ★ ({rating.count} {rating.count === 1 ? 'review' : 'reviews'})
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="flex flex-col gap-3 pt-2 border-t border-light-outline-variant">
-                    <div className="flex items-baseline gap-2">
-                      <span className="font-mono text-title-md text-light-on-surface tabular-nums font-semibold">
-                        {formatINR(prod.price)}
-                      </span>
-                      {prod.mrp > prod.price && (
-                        <>
-                          <span className="font-mono text-xs text-light-on-surface-variant line-through tabular-nums">
-                            {formatINR(prod.mrp)}
-                          </span>
-                          <span className="font-label text-xs text-success">{discPct}% off</span>
-                        </>
-                      )}
-                    </div>
-                    {outOfStock ? (
-                      <button
-                        type="button"
-                        disabled
-                        className="w-full rounded-full bg-light-surface-container-high text-light-on-surface-variant py-2 font-label text-label-sm cursor-not-allowed"
-                      >
-                        Out of Stock
-                      </button>
-                    ) : hasMultiVariant ? (
-                      <button
-                        type="button"
-                        onClick={() => navigate('product', { productId: prod.id })}
-                        className="w-full rounded-full border border-light-primary text-light-primary py-2 font-label text-label-sm hover:bg-light-primary-container transition-colors"
-                      >
-                        Select Size / Mukhi
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => addToCart(prod.id)}
-                        className="w-full rounded-full bg-light-primary text-light-on-primary py-2 font-label text-label-sm hover:bg-light-secondary transition-colors"
-                      >
-                        Add to Cart
-                      </button>
-                    )}
-                  </div>
-                </div>
-              </article>
+              <ProductCard
+                key={prod.id}
+                product={prod}
+                isWished={wishlist.includes(prod.id)}
+                ratingAvg={rating.avg}
+                ratingCount={rating.count}
+                onOpen={() => navigate('product', { productId: prod.id })}
+                onToggleWishlist={() => toggleWishlist(prod.id)}
+                onAddToCart={() => addToCart(prod.id)}
+              />
             );
           })}
         </div>
       </section>
 
       {/* R05 New Arrivals */}
-      <section className="max-w-[1280px] w-full mx-auto px-gutter-md md:px-gutter-xl pb-12 flex flex-col gap-6">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-light-outline-variant pb-4">
+      <section className="max-w-[1280px] w-full mx-auto px-3 sm:px-6 lg:px-8 pb-12 flex flex-col gap-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-light-outline-variant/60 pb-4">
           <div>
             <span className="font-label text-label-sm text-light-primary uppercase">Fresh Studio Curations</span>
             <h2 className="font-headline text-headline-lg text-light-on-surface mt-1">New Arrivals</h2>
           </div>
-          <button type="button" onClick={() => navigate('shop')} className="font-label text-label-lg text-light-primary hover:underline">
+          <GlassButton variant="ghost" size="sm" onClick={() => navigate('shop')}>
             Shop New Releases →
-          </button>
+          </GlassButton>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {newArrivals.map((prod) => (
-            <article key={prod.id} className="rounded-xl border border-light-outline-variant bg-light-surface overflow-hidden flex flex-col">
-              <div className="relative">
-                <button type="button" onClick={() => navigate('product', { productId: prod.id })} className="block w-full">
-                  <SmartImage imageKey={prod.imageKey} alt={prod.name} className="w-full h-48 object-cover" />
+            <article
+              key={prod.id}
+              className="glass-card rounded-2xl overflow-hidden flex flex-col hover:-translate-y-0.5 transition-transform duration-200 group"
+            >
+              <div className="relative overflow-hidden aspect-[4/3]">
+                <button
+                  type="button"
+                  onClick={() => navigate('product', { productId: prod.id })}
+                  className="block w-full h-full cursor-pointer"
+                >
+                  <SmartImage
+                    imageKey={prod.imageKey}
+                    alt={prod.name}
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  />
                 </button>
-                <span className="absolute top-3 left-3 rounded-full bg-light-primary text-light-on-primary px-3 py-1 font-label text-[11px]">
+                <span className="absolute top-3 left-3 rounded-lg bg-midnight-navy/80 backdrop-blur-md text-white px-2.5 py-1 font-label text-[11px] border border-white/20">
                   New Arrival
                 </span>
               </div>
-              <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+              <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
                 <div className="flex flex-col gap-1">
                   <span className="font-label text-label-sm text-light-primary">{prod.category}</span>
                   <h3 className="font-title text-title-md text-light-on-surface">{prod.name}</h3>
                   <p className="font-body text-xs text-light-on-surface-variant line-clamp-2">{prod.subtitle}</p>
                 </div>
-                <div className="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+                <div className="flex items-center justify-between pt-3 border-t border-light-outline-variant/60">
                   <span className="font-mono text-title-md text-light-on-surface tabular-nums font-semibold">
                     {formatINR(prod.price)}
                   </span>
-                  <button
-                    type="button"
+                  <GlassButton
+                    variant="secondary"
+                    size="xs"
                     onClick={() => navigate('product', { productId: prod.id })}
-                    className="rounded-full bg-light-primary-container text-light-on-primary-container px-4 py-1.5 font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors"
                   >
                     View Product
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
             </article>
@@ -347,83 +314,94 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* R06 Featured Products — 4 Groups including exact AMMOGH™ + Optional 3D Spotlight */}
-      <section className="bg-light-surface-container-low border-y border-light-outline-variant py-12">
-        <div className="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-8">
+      <section className="glass-subtle border-y border-white/70 py-12">
+        <div className="max-w-[1280px] mx-auto px-3 sm:px-6 lg:px-8 flex flex-col gap-7">
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div>
               <span className="font-label text-label-sm text-light-primary uppercase">Curated Collections</span>
               <h2 className="font-headline text-headline-lg text-light-on-surface mt-1">Featured Collections</h2>
             </div>
-            <div className="flex flex-wrap gap-2">
+            <div className="flex items-center gap-2 overflow-x-auto pb-1">
               {featuredGroups.map((g) => (
-                <button
+                <GlassButton
                   key={g}
-                  type="button"
+                  variant={featuredGroupTab === g ? 'primary' : 'secondary'}
+                  size="sm"
                   onClick={() => {
                     setFeaturedGroupTab(g);
                     setSpotlight3D(false);
                   }}
-                  className={
-                    featuredGroupTab === g
-                      ? 'rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-sm whitespace-nowrap'
-                      : 'rounded-full border border-light-outline-variant bg-light-surface px-4 py-2 font-label text-label-sm hover:bg-light-primary-container whitespace-nowrap'
-                  }
                 >
                   {g}
-                </button>
+                </GlassButton>
               ))}
             </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             {spotlightProd && (
-              <div className="lg:col-span-6 rounded-xl bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-4">
+              <div className="lg:col-span-6 glass-card-elevated rounded-2xl p-5 flex flex-col gap-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-label text-label-sm text-light-primary uppercase">
                     {featuredGroupTab} Spotlight
                   </span>
-                  <button
-                    type="button"
+                  <GlassButton
+                    variant={spotlight3D ? 'primary' : 'secondary'}
+                    size="xs"
                     onClick={() => setSpotlight3D((v) => !v)}
-                    className="rounded-full border border-light-outline-variant px-3 py-1 font-label text-xs hover:bg-light-primary-container"
                   >
-                    {spotlight3D ? 'Show Studio Photo' : 'Rotate in 3D'}
-                  </button>
+                    <span className="material-symbols-outlined text-[16px]" aria-hidden="true">
+                      {spotlight3D ? 'photo_camera' : '3d_rotation'}
+                    </span>
+                    <span>{spotlight3D ? 'Studio Photo' : 'Rotate in 3D'}</span>
+                  </GlassButton>
                 </div>
 
                 {spotlight3D ? (
-                  <LazyThreeViewer
-                    kind={spotlightProd.threeModelKind ?? 'rudraksha'}
-                    accentColor="#D8B45B"
-                    heightClass="h-64 md:h-80"
-                    fallback={
-                      <SmartImage imageKey={spotlightProd.imageKey} alt={spotlightProd.name} className="w-full h-64 md:h-80 rounded-lg object-cover" />
-                    }
-                  />
+                  <div className="rounded-xl overflow-hidden border border-light-outline-variant bg-midnight-navy">
+                    <LazyThreeViewer
+                      kind={spotlightProd.threeModelKind ?? 'rudraksha'}
+                      accentColor="#D8B45B"
+                      heightClass="h-64 md:h-80"
+                      fallback={
+                        <SmartImage
+                          imageKey={spotlightProd.imageKey}
+                          alt={spotlightProd.name}
+                          className="w-full h-64 md:h-80 rounded-xl object-cover"
+                        />
+                      }
+                    />
+                  </div>
                 ) : (
-                  <SmartImage imageKey={spotlightProd.imageKey} alt={spotlightProd.name} className="w-full h-64 md:h-80 rounded-lg object-cover" />
+                  <SmartImage
+                    imageKey={spotlightProd.imageKey}
+                    alt={spotlightProd.name}
+                    className="w-full h-64 md:h-80 rounded-xl object-cover"
+                  />
                 )}
 
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
                     <h3 className="font-title text-title-lg text-light-on-surface">{spotlightProd.name}</h3>
-                    <span className="font-mono text-mono-md text-light-primary tabular-nums">{formatINR(spotlightProd.price)}</span>
+                    <span className="font-mono text-mono-md text-light-primary tabular-nums font-semibold">
+                      {formatINR(spotlightProd.price)}
+                    </span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <button
-                      type="button"
+                    <GlassButton
+                      variant="primary"
+                      size="sm"
                       onClick={() => navigate('product', { productId: spotlightProd.id })}
-                      className="rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-label text-label-sm"
                     >
                       Inspect Item
-                    </button>
-                    <button
-                      type="button"
+                    </GlassButton>
+                    <GlassButton
+                      variant="secondary"
+                      size="sm"
                       onClick={() => navigate('shop', { featuredGroup: featuredGroupTab, categoryFilter: 'All' })}
-                      className="rounded-full border border-light-outline-variant px-4 py-2 font-label text-label-sm"
                     >
                       Collection →
-                    </button>
+                    </GlassButton>
                   </div>
                 </div>
               </div>
@@ -433,23 +411,26 @@ export const HomePage: React.FC = () => {
               {(groupProducts.length > 0 ? groupProducts : publishedProducts.slice(0, 2)).map((item) => (
                 <article
                   key={item.id}
-                  className="rounded-xl bg-light-surface border border-light-outline-variant p-4 flex flex-col justify-between gap-3"
+                  className="glass-card rounded-2xl p-4 flex flex-col justify-between gap-3 hover:-translate-y-0.5 transition-transform"
                 >
                   <div className="flex items-center gap-3">
-                    <SmartImage imageKey={item.imageKey} alt={item.name} className="w-16 h-16 rounded-lg object-cover shrink-0" />
+                    <SmartImage imageKey={item.imageKey} alt={item.name} className="w-16 h-16 rounded-xl object-cover shrink-0" />
                     <div className="min-w-0">
                       <span className="font-label text-[11px] text-light-primary uppercase">{item.brand ?? 'Studio'}</span>
                       <h4 className="font-title text-title-md text-light-on-surface truncate">{item.name}</h4>
-                      <span className="font-mono text-sm text-light-on-surface-variant tabular-nums">{formatINR(item.price)}</span>
+                      <span className="font-mono text-sm text-light-on-surface-variant tabular-nums font-medium">
+                        {formatINR(item.price)}
+                      </span>
                     </div>
                   </div>
-                  <button
-                    type="button"
+                  <GlassButton
+                    variant="secondary"
+                    size="sm"
+                    fullWidth
                     onClick={() => navigate('product', { productId: item.id })}
-                    className="w-full rounded-full border border-light-outline-variant py-2 font-label text-label-sm hover:bg-light-primary-container"
                   >
                     Explore Variant &amp; Specs
-                  </button>
+                  </GlassButton>
                 </article>
               ))}
             </div>
@@ -458,19 +439,20 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* R07 Vaidik Vidhya Consultation Section */}
-      <section className="max-w-[1280px] w-full mx-auto px-gutter-md md:px-gutter-xl py-12 flex flex-col gap-6">
+      <section className="max-w-[1280px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-12 flex flex-col gap-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
             <span className="font-label text-label-sm text-light-primary uppercase">Vaidik Vidhya Practitioners</span>
             <h2 className="font-headline text-headline-lg text-light-on-surface mt-1">1-to-1 Consultations</h2>
           </div>
-          <button
-            type="button"
-            onClick={() => navigate('navagraha')}
-            className="font-label text-label-sm text-light-primary hover:underline"
-          >
-            Explore Navagraha Graha Hub →
-          </button>
+          <div className="flex flex-wrap gap-2">
+            <GlassButton variant="secondary" size="sm" onClick={() => navigate('solar-system')}>
+              3D Solar System Explorer →
+            </GlassButton>
+            <GlassButton variant="ghost" size="sm" onClick={() => navigate('navagraha')}>
+              Navagraha Hub →
+            </GlassButton>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -479,11 +461,13 @@ export const HomePage: React.FC = () => {
             .map((svc) => (
               <article
                 key={svc.id}
-                className="rounded-xl border border-light-outline-variant bg-light-surface p-6 flex flex-col justify-between gap-4"
+                className="glass-card rounded-2xl p-6 flex flex-col justify-between gap-4 hover:-translate-y-0.5 transition-transform"
               >
                 <div className="flex flex-col gap-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-label text-label-sm text-light-primary uppercase">{svc.durationMinutes} Mins</span>
+                    <span className="font-label text-label-sm text-light-primary uppercase tabular-nums">
+                      {svc.durationMinutes} Mins
+                    </span>
                     <span className="font-mono text-title-md text-light-on-surface tabular-nums font-semibold">
                       {formatINR(svc.price)}
                     </span>
@@ -491,13 +475,14 @@ export const HomePage: React.FC = () => {
                   <h3 className="font-title text-title-lg text-light-on-surface">{svc.id}</h3>
                   <p className="font-body text-body-md text-light-on-surface-variant">{svc.description}</p>
                 </div>
-                <button
-                  type="button"
+                <GlassButton
+                  variant="primary"
+                  size="md"
+                  fullWidth
                   onClick={() => navigate('astrology', { consultationService: svc.id })}
-                  className="w-full rounded-full bg-light-primary text-light-on-primary py-2.5 font-label text-label-sm hover:bg-light-secondary transition-colors"
                 >
                   Book Consultation
-                </button>
+                </GlassButton>
               </article>
             ))}
         </div>
@@ -505,14 +490,14 @@ export const HomePage: React.FC = () => {
 
       {/* R08 Genuine Customer Reviews */}
       {approvedReviews.length > 0 && (
-        <section className="max-w-[1280px] w-full mx-auto px-gutter-md md:px-gutter-xl pb-12 flex flex-col gap-6">
+        <section className="max-w-[1280px] w-full mx-auto px-3 sm:px-6 lg:px-8 pb-12 flex flex-col gap-6">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
               <span className="font-label text-label-sm text-light-primary uppercase">Real Customer Feedback</span>
               <h2 className="font-headline text-headline-lg text-light-on-surface mt-1">Customer Reviews</h2>
             </div>
             {avgRating && (
-              <span className="rounded-full bg-light-primary-container text-light-on-primary-container px-4 py-1.5 font-mono text-mono-md tabular-nums">
+              <span className="rounded-xl glass-subtle px-4 py-2 font-mono text-mono-md tabular-nums text-light-primary font-semibold">
                 {avgRating} ★ Average ({approvedReviews.length} approved reviews)
               </span>
             )}
@@ -520,19 +505,19 @@ export const HomePage: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
             {approvedReviews.slice(0, 3).map((rev) => (
-              <article key={rev.id} className="rounded-xl border border-light-outline-variant bg-light-surface p-6 flex flex-col justify-between gap-3">
+              <article key={rev.id} className="glass-card rounded-2xl p-6 flex flex-col justify-between gap-3">
                 <div className="flex flex-col gap-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-mono-md text-antique-gold tabular-nums">{rev.rating}</span>
+                    <span className="font-mono text-mono-md text-antique-gold tabular-nums font-semibold">{rev.rating}</span>
                     {rev.verifiedPurchase && (
-                      <span className="rounded-full bg-success/10 text-success px-2.5 py-0.5 font-label text-[11px]">
+                      <span className="rounded-lg bg-success/10 text-success px-2.5 py-0.5 font-label text-[11px] font-semibold">
                         Verified Purchase
                       </span>
                     )}
                   </div>
                   <p className="font-body text-body-md text-light-on-surface-variant">“{rev.comment}”</p>
                 </div>
-                <div className="flex items-center justify-between text-xs font-mono text-light-on-surface-variant pt-2 border-t border-light-outline-variant">
+                <div className="flex items-center justify-between text-xs font-mono text-light-on-surface-variant pt-3 border-t border-light-outline-variant/60">
                   <span className="font-title text-title-md text-light-on-surface">{rev.customerName}</span>
                   <span>{rev.date}</span>
                 </div>
@@ -543,8 +528,8 @@ export const HomePage: React.FC = () => {
       )}
 
       {/* R09 Why Choose Us — Strictly honest admin-editable trust section */}
-      <section className="bg-light-surface-container-low border-y border-light-outline-variant py-12">
-        <div className="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-6">
+      <section className="glass-subtle border-y border-white/70 py-12">
+        <div className="max-w-[1280px] mx-auto px-3 sm:px-6 lg:px-8 flex flex-col gap-6">
           <div>
             <span className="font-label text-label-sm text-light-primary uppercase">Studio Commitments</span>
             <h2 className="font-headline text-headline-lg text-light-on-surface mt-1">Why Choose Astro Logical™</h2>
@@ -553,8 +538,8 @@ export const HomePage: React.FC = () => {
             {whyChooseUs
               .filter((w) => w.visible)
               .map((w) => (
-                <div key={w.id} className="rounded-xl bg-light-surface border border-light-outline-variant p-5 flex items-start gap-4">
-                  <span className="w-10 h-10 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+                <div key={w.id} className="glass-card rounded-2xl p-5 flex items-start gap-4">
+                  <span className="w-11 h-11 rounded-xl bg-light-primary-container/90 text-light-primary border border-white flex items-center justify-center shrink-0 shadow-sm">
                     <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                       {w.icon}
                     </span>
@@ -570,21 +555,24 @@ export const HomePage: React.FC = () => {
       </section>
 
       {/* R11 Homepage Newsletter + Knowledge Portal Links */}
-      <section className="max-w-[1280px] w-full mx-auto px-gutter-md md:px-gutter-xl py-12 grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <section className="max-w-[1280px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-12 grid grid-cols-1 lg:grid-cols-12 gap-6">
         <form
           onSubmit={handleNewsSubmit}
-          className="lg:col-span-7 rounded-xl bg-light-primary-container p-6 md:p-8 flex flex-col gap-4"
+          className="lg:col-span-7 glass-card-elevated rounded-2xl p-6 md:p-8 flex flex-col gap-4"
         >
-          <span className="font-label text-label-sm text-light-on-primary-container uppercase">Stay Connected</span>
-          <h2 className="font-headline text-headline-md text-light-on-primary-container">
+          <span className="font-label text-label-sm text-light-primary uppercase">Stay Connected</span>
+          <h2 className="font-headline text-headline-md text-light-on-surface">
             Join the ASTROVIDYA Dispatch List
           </h2>
-          <p className="font-body text-body-md text-light-on-primary-container">
+          <p className="font-body text-body-md text-light-on-surface-variant">
             Choose what updates you receive: new lab-verified collections, festive offers, and Vedic guides.
           </p>
-          <div className="flex flex-wrap gap-3 text-xs font-label text-light-on-primary-container">
+          <div className="flex flex-wrap gap-2.5 text-xs font-label text-light-on-surface">
             {['New products', 'Offers', 'New collections', 'Astrology & numerology updates'].map((topic) => (
-              <label key={topic} className="inline-flex items-center gap-1.5 bg-light-surface/80 px-3 py-1.5 rounded-full">
+              <label
+                key={topic}
+                className="inline-flex items-center gap-1.5 glass-subtle px-3 py-1.5 rounded-xl cursor-pointer"
+              >
                 <input
                   type="checkbox"
                   checked={topics.includes(topic)}
@@ -597,23 +585,21 @@ export const HomePage: React.FC = () => {
               </label>
             ))}
           </div>
-          <div className="flex flex-col sm:flex-row gap-2">
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter your email address"
-              required
-              className="flex-1 rounded-full border border-light-outline-variant bg-light-surface px-4 py-2.5 font-body text-body-md focus:border-light-primary focus:outline-none"
-            />
-            <button
-              type="submit"
-              className="rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 font-label text-label-lg hover:bg-light-secondary whitespace-nowrap"
-            >
+          <div className="flex flex-col sm:flex-row gap-2.5">
+            <div className="flex-1 min-w-0">
+              <GlassInput
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your email address"
+                required
+              />
+            </div>
+            <GlassButton type="submit" variant="primary" size="md">
               Subscribe
-            </button>
+            </GlassButton>
           </div>
-          <label className="inline-flex items-center gap-2 text-xs font-body text-light-on-primary-container">
+          <label className="inline-flex items-center gap-2 text-xs font-body text-light-on-surface-variant cursor-pointer">
             <input
               type="checkbox"
               checked={consent}
@@ -627,43 +613,31 @@ export const HomePage: React.FC = () => {
           )}
         </form>
 
-        <div className="lg:col-span-5 rounded-xl bg-light-surface border border-light-outline-variant p-6 md:p-8 flex flex-col justify-between gap-4">
+        <div className="lg:col-span-5 glass-card rounded-2xl p-6 md:p-8 flex flex-col justify-between gap-4">
           <div>
             <span className="font-label text-label-sm text-light-primary uppercase">Knowledge &amp; Custom Orders</span>
             <h2 className="font-headline text-headline-md text-light-on-surface mt-1">Explore Tools &amp; Custom Sourcing</h2>
             <p className="font-body text-body-md text-light-on-surface-variant mt-2">
-              Calculate your Mulank root number, inspect the 3D Navagraha planetary map, or submit a made-to-order specification.
+              Calculate your Mulank root number, inspect the 3D Solar System, or submit a made-to-order specification.
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-2.5">
-            <button
-              type="button"
-              onClick={() => navigate('navagraha')}
-              className="rounded-lg border border-light-outline-variant p-3 text-left font-label text-label-sm hover:border-light-primary"
-            >
-              Navagraha Hub →
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('numerology')}
-              className="rounded-lg border border-light-outline-variant p-3 text-left font-label text-label-sm hover:border-light-primary"
-            >
-              Mulank Calculator →
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('journal')}
-              className="rounded-lg border border-light-outline-variant p-3 text-left font-label text-label-sm hover:border-light-primary"
-            >
-              Vedic Journal →
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('product-on-demand')}
-              className="rounded-lg border border-light-primary bg-light-primary-container/50 p-3 text-left font-label text-label-sm text-light-primary"
-            >
-              Product on Demand →
-            </button>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <GlassButton variant="secondary" size="sm" rounded="xl" onClick={() => navigate('navagraha')} className="justify-between">
+              <span>Navagraha Hub</span>
+              <span>→</span>
+            </GlassButton>
+            <GlassButton variant="secondary" size="sm" rounded="xl" onClick={() => navigate('solar-system')} className="justify-between">
+              <span>3D Solar System</span>
+              <span>→</span>
+            </GlassButton>
+            <GlassButton variant="secondary" size="sm" rounded="xl" onClick={() => navigate('numerology')} className="justify-between">
+              <span>Mulank Calculator</span>
+              <span>→</span>
+            </GlassButton>
+            <GlassButton variant="outline" size="sm" rounded="xl" onClick={() => navigate('product-on-demand')} className="justify-between">
+              <span>Product on Demand</span>
+              <span>→</span>
+            </GlassButton>
           </div>
         </div>
       </section>

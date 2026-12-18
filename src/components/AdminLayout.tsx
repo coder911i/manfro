@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { GlassButton } from './ui/GlassButton';
+import { GlassSelect } from './ui/GlassInput';
 import { useStore } from '../context/StoreContext';
 import { PageRoute } from '../types/store';
 
@@ -29,23 +31,42 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ title, subtitle, heade
   const SidebarContent = (
     <>
       <div className="flex flex-col gap-6">
-        <button
-          type="button"
-          onClick={() => navigate('admin-dashboard')}
-          className="flex items-center gap-2.5 text-left"
-        >
-          <span className="w-9 h-9 rounded-full bg-light-primary-container flex items-center justify-center text-light-primary shrink-0">
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
-              wb_sunny
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              setMobileNavOpen(false);
+              navigate('admin-dashboard');
+            }}
+            className="flex items-center gap-2.5 text-left"
+          >
+            <span className="w-10 h-10 rounded-full bg-gradient-to-br from-solar-gold/30 to-aqua/25 border border-white/80 flex items-center justify-center text-light-primary shrink-0 shadow-sm">
+              <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+                wb_sunny
+              </span>
             </span>
-          </span>
-          <div className="flex flex-col">
-            <span className="font-headline text-title-md text-light-on-surface whitespace-nowrap">Astro Logical™</span>
-            <span className="font-label text-label-sm text-light-primary whitespace-nowrap">Studio Admin (17 Modules)</span>
-          </div>
-        </button>
+            <div className="flex flex-col">
+              <span className="font-headline text-title-md text-light-on-surface whitespace-nowrap">
+                Astro Logical™
+              </span>
+              <span className="font-label text-label-sm text-light-primary whitespace-nowrap">
+                Studio Admin (17 Modules)
+              </span>
+            </div>
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileNavOpen(false)}
+            aria-label="Close Admin Menu"
+            className="lg:hidden min-w-[40px] min-h-[40px] inline-flex items-center justify-center rounded-xl text-light-on-surface-variant hover:bg-white/80"
+          >
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">
+              close
+            </span>
+          </button>
+        </div>
 
-        <nav className="flex flex-col gap-1" aria-label="Admin Navigation">
+        <nav className="flex flex-col gap-1.5" aria-label="Admin Navigation">
           {visibleNav.map((item) => {
             const active = route === item.route;
             return (
@@ -56,10 +77,10 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ title, subtitle, heade
                   setMobileNavOpen(false);
                   navigate(item.route);
                 }}
-                className={`flex items-center gap-3 rounded-lg px-3.5 py-2.5 font-label text-label-lg text-left transition-colors whitespace-nowrap ${
+                className={`flex items-center gap-3 rounded-xl px-3.5 min-h-[44px] py-2 font-label text-label-lg text-left transition-all whitespace-nowrap ${
                   active
-                    ? 'bg-light-primary-container text-light-on-primary-container'
-                    : 'text-light-on-surface-variant hover:bg-light-surface-container-low'
+                    ? 'btn-glass-primary text-white shadow-sm'
+                    : 'text-light-on-surface-variant hover:bg-white/80 hover:text-light-primary'
                 }`}
               >
                 <span className="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">
@@ -72,10 +93,10 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ title, subtitle, heade
         </nav>
       </div>
 
-      <div className="flex flex-col gap-2">
-        <div className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3 flex flex-col gap-1.5">
-          <span className="font-label text-label-sm text-light-on-surface-variant">Active Access Role</span>
-          <select
+      <div className="flex flex-col gap-2.5">
+        <div className="glass-subtle rounded-xl p-3 flex flex-col gap-1.5">
+          <GlassSelect
+            label="Active Access Role"
             value={adminRole}
             onChange={(e) => {
               const nextRole = e.target.value as 'Owner' | 'Support Staff';
@@ -85,78 +106,86 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ title, subtitle, heade
               }
             }}
             aria-label="Switch Admin Role"
-            className="rounded-md border border-light-outline-variant bg-light-surface px-2.5 py-1.5 font-label text-label-sm"
           >
             <option value="Owner">Owner (Full Access)</option>
             <option value="Support Staff">Support Staff (Restricted)</option>
-          </select>
+          </GlassSelect>
         </div>
 
-        <button
+        <GlassButton
           type="button"
+          fullWidth
+          size="sm"
+          variant="secondary"
+          rounded="xl"
           onClick={() => navigate('home')}
-          className="rounded-lg border border-light-outline-variant px-3.5 py-2 font-label text-label-sm text-light-on-surface hover:bg-light-surface-container-low text-center"
         >
           View Storefront
-        </button>
+        </GlassButton>
 
-        <div className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5 flex items-center justify-between gap-2">
-          <div className="flex flex-col">
-            <span className="font-label text-label-sm text-light-on-surface">
+        <div className="glass-subtle rounded-xl p-3.5 flex items-center justify-between gap-2">
+          <div className="flex flex-col min-w-0">
+            <span className="font-label text-label-sm text-light-on-surface truncate">
               {adminRole === 'Owner' ? 'Maniesh RK' : 'Operations Desk'}
             </span>
             <span className="font-mono text-mono-sm text-light-on-surface-variant">{adminRole}</span>
           </div>
-          <button
+          <GlassButton
             type="button"
+            size="icon"
+            variant="danger"
             onClick={logoutAdmin}
             aria-label="Sign out"
-            className="text-light-on-surface-variant hover:text-error"
           >
             <span className="material-symbols-outlined text-title-md" aria-hidden="true">
               logout
             </span>
-          </button>
+          </GlassButton>
         </div>
       </div>
     </>
   );
 
   return (
-    <div className="min-h-screen flex bg-light-surface-container-low text-light-on-surface">
-      <aside className="hidden lg:flex w-68 shrink-0 min-h-screen bg-light-surface border-r border-light-outline-variant p-5 flex-col justify-between gap-6">
+    <div className="min-h-screen flex text-light-on-surface">
+      <aside className="hidden lg:flex w-72 shrink-0 min-h-screen glass-card border-y-0 border-l-0 rounded-none p-5 flex-col justify-between gap-6 sticky top-0 h-screen overflow-y-auto">
         {SidebarContent}
       </aside>
 
       {mobileNavOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
-          <div className="fixed inset-0 bg-space-black/50" onClick={() => setMobileNavOpen(false)} />
-          <aside className="relative z-10 w-68 bg-light-surface h-full p-5 flex flex-col justify-between gap-6 border-r border-light-outline-variant overflow-y-auto">
+          <div
+            className="fixed inset-0 bg-space-black/60 backdrop-blur-xs"
+            onClick={() => setMobileNavOpen(false)}
+          />
+          <aside className="relative z-10 w-72 max-w-[85vw] glass-modal h-full p-5 flex flex-col justify-between gap-6 overflow-y-auto">
             {SidebarContent}
           </aside>
         </div>
       )}
 
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="min-h-20 py-3 bg-light-surface border-b border-light-outline-variant px-4 md:px-8 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+        <header className="sticky top-0 z-30 glass-header min-h-20 py-3 px-3 sm:px-6 lg:px-8 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
+          <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileNavOpen(true)}
               aria-label="Open Admin Menu"
-              className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-lg border border-light-outline-variant text-light-on-surface"
+              className="lg:hidden inline-flex items-center justify-center min-w-[42px] min-h-[42px] rounded-xl glass-card text-light-on-surface shrink-0"
             >
               <span className="material-symbols-outlined text-title-md">menu</span>
             </button>
-            <div>
-              <h1 className="font-headline text-headline-md text-light-on-surface">{title}</h1>
-              <p className="font-body text-body-md text-light-on-surface-variant">{subtitle}</p>
+            <div className="min-w-0">
+              <h1 className="font-headline text-title-lg sm:text-headline-md text-light-on-surface truncate">
+                {title}
+              </h1>
+              <p className="font-body text-xs sm:text-body-md text-light-on-surface-variant truncate">{subtitle}</p>
             </div>
           </div>
-          {headerActions && <div className="flex flex-wrap items-center gap-3 shrink-0">{headerActions}</div>}
+          {headerActions && <div className="flex flex-wrap items-center gap-2 sm:gap-3 shrink-0">{headerActions}</div>}
         </header>
 
-        <main className="p-4 md:p-8 flex flex-col gap-6">{children}</main>
+        <main className="px-3 sm:px-6 lg:px-8 py-5 sm:py-8 flex flex-col gap-6">{children}</main>
       </div>
     </div>
   );

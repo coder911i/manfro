@@ -1,6 +1,7 @@
 import React from 'react';
 import { SmartImage } from '../components/SmartImage';
 import { StorefrontLayout } from '../components/StorefrontLayout';
+import { GlassButton } from '../components/ui/GlassButton';
 import { useStore } from '../context/StoreContext';
 import { formatINR } from '../data/seedData';
 
@@ -11,41 +12,45 @@ export const ArticleDetailPage: React.FC = () => {
 
   return (
     <StorefrontLayout>
-      <main className="flex-1 max-w-[1280px] w-full mx-auto px-gutter-md md:px-gutter-xl py-10 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <main className="flex-1 max-w-[1280px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10">
         {/* Article Body */}
-        <article className="lg:col-span-8 flex flex-col gap-6">
-          <button
+        <article className="lg:col-span-8 flex flex-col gap-6 min-w-0">
+          <GlassButton
             type="button"
+            size="sm"
+            variant="ghost"
             onClick={() => navigate('journal')}
-            className="inline-flex items-center gap-1.5 font-label text-label-sm text-light-primary hover:underline self-start"
+            className="self-start px-3"
           >
             <span className="material-symbols-outlined text-label-sm" aria-hidden="true">
               arrow_back
             </span>
             Back to Vedic Journal
-          </button>
+          </GlassButton>
 
           <header className="flex flex-col gap-3">
-            <span className="font-label text-label-sm text-light-primary uppercase">
+            <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">
               {article.categoryLabel} · {article.readTime}
             </span>
             <h1 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface">
               {article.title}
             </h1>
-            <div className="flex flex-wrap items-center gap-4 font-mono text-mono-md text-light-on-surface-variant">
+            <div className="flex flex-wrap items-center gap-3 font-mono text-mono-md text-light-on-surface-variant">
               <span>By {article.author}</span>
               <span>·</span>
               <span>ISO 9001 Lab Standard</span>
             </div>
           </header>
 
-          <SmartImage
-            imageKey={article.imageKey}
-            alt={article.title}
-            className="w-full h-72 md:h-96 rounded-xl object-cover border border-light-outline-variant"
-          />
+          <div className="glass-card rounded-2xl p-1.5 sm:p-2">
+            <SmartImage
+              imageKey={article.imageKey}
+              alt={article.title}
+              className="w-full h-64 sm:h-72 md:h-96 rounded-xl object-cover"
+            />
+          </div>
 
-          <div className="flex flex-col gap-5 font-body text-body-lg text-light-on-surface">
+          <div className="glass-card rounded-2xl p-5 sm:p-7 flex flex-col gap-5 font-body text-body-lg text-light-on-surface">
             <p className="text-light-on-surface-variant">{article.excerpt}</p>
 
             {article.sections.map((sec) => (
@@ -55,34 +60,39 @@ export const ArticleDetailPage: React.FC = () => {
               </div>
             ))}
 
-            <div className="rounded-xl bg-light-primary-container p-6 flex flex-col gap-2 my-2">
-              <span className="font-label text-label-sm text-light-on-primary-container uppercase">Lab Assurance</span>
-              <p className="font-body text-body-md text-light-on-primary-container">{article.callout}</p>
+            <div className="glass-subtle rounded-xl p-5 sm:p-6 flex flex-col gap-2 my-1">
+              <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">
+                Lab Assurance
+              </span>
+              <p className="font-body text-body-md text-light-on-surface">{article.callout}</p>
             </div>
           </div>
         </article>
 
         {/* Sidebar: Related Product */}
         <aside className="lg:col-span-4 flex flex-col gap-6">
-          <div className="sticky top-28 rounded-xl border border-light-outline-variant bg-light-surface-container-low p-6 flex flex-col gap-4">
-            <span className="font-label text-label-sm text-light-primary uppercase">Featured in This Guide</span>
+          <div className="lg:sticky lg:top-28 glass-card-elevated rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+            <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">
+              Featured in This Guide
+            </span>
             <SmartImage
               imageKey={relatedProduct.imageKey}
               alt={relatedProduct.name}
-              className="w-full h-48 rounded-lg object-cover"
+              className="w-full h-48 rounded-xl object-cover"
             />
             <h2 className="font-title text-title-lg text-light-on-surface">{relatedProduct.name}</h2>
             <p className="font-body text-body-md text-light-on-surface-variant">{relatedProduct.description}</p>
-            <span className="font-mono text-mono-md text-light-on-surface tabular-nums">
+            <span className="font-mono text-title-md text-light-on-surface tabular-nums font-semibold">
               {formatINR(relatedProduct.price)}
             </span>
-            <button
+            <GlassButton
               type="button"
+              fullWidth
+              variant="primary"
               onClick={() => navigate('product', { productId: relatedProduct.id })}
-              className="w-full text-center rounded-full bg-light-primary text-light-on-primary py-3 font-label text-label-lg hover:bg-light-secondary transition-colors"
             >
               View Product &amp; Lab Report
-            </button>
+            </GlassButton>
           </div>
         </aside>
       </main>

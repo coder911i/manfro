@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { AdminLayout } from '../components/AdminLayout';
+import { GlassButton } from '../components/ui/GlassButton';
+import { GlassInput, GlassSelect } from '../components/ui/GlassInput';
 import { useStore } from '../context/StoreContext';
 import { StudioSettings } from '../types/store';
 
@@ -29,19 +31,20 @@ export const AdminSettingsPage: React.FC = () => {
         title="Access Restricted — Owner Only"
         subtitle="Role-based access control (PRD Section 02 & 14)"
       >
-        <section className="rounded-xl bg-light-surface border border-error/40 p-8 max-w-xl flex flex-col gap-4">
+        <section className="glass-card-elevated rounded-2xl border border-error/40 p-6 sm:p-8 max-w-xl flex flex-col gap-4">
           <h2 className="font-headline text-headline-md text-error">Website Settings &amp; Backups Restricted</h2>
           <p className="font-body text-body-md text-light-on-surface-variant">
             Support / Operations Staff accounts can process orders, tickets, and consultation bookings, and do not have
             access to statutory GST configuration, notification credentials, or JSON database backups.
           </p>
-          <button
+          <GlassButton
             type="button"
+            variant="primary"
             onClick={() => navigate('admin-dashboard')}
-            className="rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 font-label text-label-sm self-start"
+            className="self-start"
           >
             Return to Dashboard
-          </button>
+          </GlassButton>
         </section>
       </AdminLayout>
     );
@@ -77,199 +80,166 @@ export const AdminSettingsPage: React.FC = () => {
       title="Website Settings, Notification Templates & Backups"
       subtitle="General GST/legal config, DLT/WhatsApp message templates, JSON backup/restore & security audit trail"
       headerActions={
-        <button
-          type="button"
-          onClick={handleSave}
-          className="rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 font-label text-label-lg hover:bg-light-secondary whitespace-nowrap"
-        >
+        <GlassButton type="button" size="sm" variant="primary" onClick={handleSave}>
           Save Settings
-        </button>
+        </GlassButton>
       }
     >
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
         <div className="xl:col-span-7 flex flex-col gap-6">
-          <section className="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4">
+          <section className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
             <h2 className="font-title text-title-lg text-light-on-surface">Business, GST &amp; Fulfillment Config</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <label className="flex flex-col gap-1">
-                <span className="font-label text-label-sm">Legal Business Name (GST Invoices)</span>
-                <input
-                  type="text"
-                  value={draft.businessLegalName}
-                  onChange={(e) => setDraft({ ...draft, businessLegalName: e.target.value })}
-                  className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
-                />
-              </label>
-              <label className="flex flex-col gap-1">
-                <span className="font-label text-label-sm">GSTIN</span>
-                <input
-                  type="text"
-                  value={draft.gstin}
-                  onChange={(e) => setDraft({ ...draft, gstin: e.target.value.toUpperCase() })}
-                  className="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-sm"
-                />
-              </label>
-              <label className="flex flex-col gap-1">
-                <span className="font-label text-label-sm">Default GST %</span>
-                <input
-                  type="number"
-                  value={draft.defaultGstPercent}
-                  onChange={(e) => setDraft({ ...draft, defaultGstPercent: Number(e.target.value) || 3 })}
-                  className="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-sm"
-                />
-              </label>
-              <label className="flex flex-col gap-1">
-                <span className="font-label text-label-sm">India Shipping SLA</span>
-                <input
-                  type="text"
-                  value={draft.shippingSla}
-                  onChange={(e) => setDraft({ ...draft, shippingSla: e.target.value })}
-                  className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
-                />
-              </label>
-              <label className="flex flex-col gap-1">
-                <span className="font-label text-label-sm">Support Email</span>
-                <input
-                  type="email"
-                  value={draft.supportEmail}
-                  onChange={(e) => setDraft({ ...draft, supportEmail: e.target.value })}
-                  className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
-                />
-              </label>
-              <label className="flex flex-col gap-1">
-                <span className="font-label text-label-sm">Support Phone</span>
-                <input
-                  type="tel"
-                  value={draft.supportPhone}
-                  onChange={(e) => setDraft({ ...draft, supportPhone: e.target.value })}
-                  className="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-sm"
-                />
-              </label>
-            </div>
-            <label className="flex flex-col gap-1">
-              <span className="font-label text-label-sm">Studio Dispatch &amp; Office Address</span>
-              <input
+              <GlassInput
+                label="Legal Business Name (GST Invoices)"
                 type="text"
-                value={draft.dispatchAddress}
-                onChange={(e) => setDraft({ ...draft, dispatchAddress: e.target.value })}
-                className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
+                value={draft.businessLegalName}
+                onChange={(e) => setDraft({ ...draft, businessLegalName: e.target.value })}
               />
-            </label>
+              <GlassInput
+                label="GSTIN"
+                type="text"
+                value={draft.gstin}
+                onChange={(e) => setDraft({ ...draft, gstin: e.target.value.toUpperCase() })}
+                className="font-mono text-mono-sm"
+              />
+              <GlassInput
+                label="Default GST %"
+                type="number"
+                value={draft.defaultGstPercent}
+                onChange={(e) => setDraft({ ...draft, defaultGstPercent: Number(e.target.value) || 3 })}
+                className="font-mono text-mono-sm tabular-nums"
+              />
+              <GlassInput
+                label="India Shipping SLA"
+                type="text"
+                value={draft.shippingSla}
+                onChange={(e) => setDraft({ ...draft, shippingSla: e.target.value })}
+              />
+              <GlassInput
+                label="Support Email"
+                type="email"
+                value={draft.supportEmail}
+                onChange={(e) => setDraft({ ...draft, supportEmail: e.target.value })}
+              />
+              <GlassInput
+                label="Support Phone"
+                type="tel"
+                value={draft.supportPhone}
+                onChange={(e) => setDraft({ ...draft, supportPhone: e.target.value })}
+                className="font-mono text-mono-sm tabular-nums"
+              />
+            </div>
+            <GlassInput
+              label="Studio Dispatch & Office Address"
+              type="text"
+              value={draft.dispatchAddress}
+              onChange={(e) => setDraft({ ...draft, dispatchAddress: e.target.value })}
+            />
           </section>
 
-          <section className="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4">
+          <section className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
             <h2 className="font-title text-title-lg text-light-on-surface">
               Customer Notification Templates (Email / DLT SMS / Pre-approved WhatsApp)
             </h2>
-            <label className="flex flex-col gap-1">
-              <span className="font-label text-label-sm">Order Confirmation SMS (India DLT)</span>
-              <input
-                type="text"
-                value={draft.notificationTemplates.orderConfirmSms}
-                onChange={(e) =>
-                  setDraft({
-                    ...draft,
-                    notificationTemplates: { ...draft.notificationTemplates, orderConfirmSms: e.target.value },
-                  })
-                }
-                className="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-sm"
-              />
-            </label>
-            <label className="flex flex-col gap-1">
-              <span className="font-label text-label-sm">WhatsApp Shipped &amp; Tracking Alert</span>
-              <input
-                type="text"
-                value={draft.notificationTemplates.whatsappDispatch}
-                onChange={(e) =>
-                  setDraft({
-                    ...draft,
-                    notificationTemplates: { ...draft.notificationTemplates, whatsappDispatch: e.target.value },
-                  })
-                }
-                className="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-sm"
-              />
-            </label>
-            <label className="flex flex-col gap-1">
-              <span className="font-label text-label-sm">Consultation Booking Reminder</span>
-              <input
-                type="text"
-                value={draft.notificationTemplates.consultationReminder}
-                onChange={(e) =>
-                  setDraft({
-                    ...draft,
-                    notificationTemplates: { ...draft.notificationTemplates, consultationReminder: e.target.value },
-                  })
-                }
-                className="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-sm"
-              />
-            </label>
+            <GlassInput
+              label="Order Confirmation SMS (India DLT)"
+              type="text"
+              value={draft.notificationTemplates.orderConfirmSms}
+              onChange={(e) =>
+                setDraft({
+                  ...draft,
+                  notificationTemplates: { ...draft.notificationTemplates, orderConfirmSms: e.target.value },
+                })
+              }
+              className="font-mono text-mono-sm"
+            />
+            <GlassInput
+              label="WhatsApp Shipped & Tracking Alert"
+              type="text"
+              value={draft.notificationTemplates.whatsappDispatch}
+              onChange={(e) =>
+                setDraft({
+                  ...draft,
+                  notificationTemplates: { ...draft.notificationTemplates, whatsappDispatch: e.target.value },
+                })
+              }
+              className="font-mono text-mono-sm"
+            />
+            <GlassInput
+              label="Consultation Booking Reminder"
+              type="text"
+              value={draft.notificationTemplates.consultationReminder}
+              onChange={(e) =>
+                setDraft({
+                  ...draft,
+                  notificationTemplates: { ...draft.notificationTemplates, consultationReminder: e.target.value },
+                })
+              }
+              className="font-mono text-mono-sm"
+            />
             {savedNotice && <p className="font-mono text-mono-sm text-success">{savedNotice}</p>}
           </section>
 
-          <section className="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
+          <section className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="font-title text-title-lg text-light-on-surface">Security, Backup &amp; Restore Procedure</h2>
-                <span className="font-mono text-mono-sm text-light-on-surface-variant">
+                <h2 className="font-title text-title-lg text-light-on-surface">
+                  Security, Backup &amp; Restore Procedure
+                </h2>
+                <span className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
                   Last backup recorded: {lastBackupAt} · Schedule: {backupSchedule}
                 </span>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <select
+                <GlassSelect
                   value={backupSchedule}
-                  onChange={(e) => setBackupSchedule(e.target.value as 'Manual' | 'Daily 02:00 IST' | 'Weekly Sunday')}
+                  onChange={(e) =>
+                    setBackupSchedule(e.target.value as 'Manual' | 'Daily 02:00 IST' | 'Weekly Sunday')
+                  }
                   aria-label="Automated Backup Frequency"
-                  className="rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm"
                 >
                   <option value="Manual">Manual Only</option>
                   <option value="Daily 02:00 IST">Daily 02:00 IST</option>
                   <option value="Weekly Sunday">Weekly Sunday</option>
-                </select>
-                <button
-                  type="button"
-                  onClick={handleDownloadBackup}
-                  className="rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-sm"
-                >
+                </GlassSelect>
+                <GlassButton type="button" size="sm" variant="primary" onClick={handleDownloadBackup}>
                   Download Backup JSON
-                </button>
-                <button
-                  type="button"
-                  onClick={resetDemoData}
-                  className="rounded-full border border-light-outline-variant px-4 py-2 font-label text-label-sm"
-                >
+                </GlassButton>
+                <GlassButton type="button" size="sm" variant="secondary" onClick={resetDemoData}>
                   Reset Studio Seed
-                </button>
+                </GlassButton>
               </div>
             </div>
-            <div className="flex gap-2">
-              <input
+            <div className="flex flex-col sm:flex-row gap-2">
+              <GlassInput
                 type="text"
                 value={restoreJsonText}
                 onChange={(e) => setRestoreJsonText(e.target.value)}
                 placeholder="Paste exported JSON backup string to verify restore..."
-                className="flex-1 rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-sm"
+                className="font-mono text-mono-sm"
+                containerClassName="flex-1"
               />
-              <button
-                type="button"
-                onClick={handleRestore}
-                className="rounded-full border border-light-primary text-light-primary px-4 py-2 font-label text-label-sm"
-              >
+              <GlassButton type="button" size="sm" variant="outline" onClick={handleRestore}>
                 Restore JSON
-              </button>
+              </GlassButton>
             </div>
           </section>
         </div>
 
-        <section className="xl:col-span-5 rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4">
+        <section className="xl:col-span-5 glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-title text-title-lg text-light-on-surface">Security &amp; Operations Audit Trail</h2>
-            <input
-              type="search"
-              value={auditQuery}
-              onChange={(e) => setAuditQuery(e.target.value)}
-              placeholder="Filter actor or action..."
-              className="rounded-full border border-light-outline-variant px-3.5 py-1.5 font-body text-body-md w-48"
-            />
+            <div className="w-full sm:w-56">
+              <GlassInput
+                type="search"
+                leadingIcon="search"
+                value={auditQuery}
+                onChange={(e) => setAuditQuery(e.target.value)}
+                placeholder="Filter actor or action..."
+                className="rounded-full"
+              />
+            </div>
           </div>
           <div className="flex flex-col gap-3 font-body text-body-md max-h-[600px] overflow-y-auto">
             {auditLog
@@ -278,8 +248,8 @@ export const AdminSettingsPage: React.FC = () => {
                 return !q || entry.action.toLowerCase().includes(q) || entry.timestamp.toLowerCase().includes(q);
               })
               .map((entry) => (
-                <div key={entry.id} className="rounded-lg bg-light-surface-container-low p-3.5 flex flex-col gap-1">
-                  <span className="font-mono text-mono-sm text-light-primary">{entry.timestamp}</span>
+                <div key={entry.id} className="glass-subtle rounded-xl p-3.5 flex flex-col gap-1">
+                  <span className="font-mono text-mono-sm text-light-primary tabular-nums">{entry.timestamp}</span>
                   <span className="text-light-on-surface-variant">{entry.action}</span>
                 </div>
               ))}

@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { StorefrontLayout } from '../components/StorefrontLayout';
+import { GlassButton } from '../components/ui/GlassButton';
+import { GlassInput } from '../components/ui/GlassInput';
 import { useStore } from '../context/StoreContext';
 
 export const FaqPage: React.FC = () => {
@@ -25,11 +27,13 @@ export const FaqPage: React.FC = () => {
 
   return (
     <StorefrontLayout>
-      <main className="flex-1 max-w-[1280px] w-full mx-auto px-gutter-md md:px-gutter-xl py-10 flex flex-col gap-10">
+      <main className="flex-1 max-w-[1280px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-10 flex flex-col gap-8 sm:gap-10">
         {/* Hero & Search */}
-        <section className="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-6 md:p-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <section className="glass-card-elevated rounded-2xl p-5 sm:p-8 md:p-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div className="max-w-2xl">
-            <span className="font-label text-label-sm text-light-primary uppercase">Customer Assurance</span>
+            <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">
+              Customer Assurance
+            </span>
             <h1 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface mt-1">
               Frequently Asked Questions &amp; Policies
             </h1>
@@ -39,60 +43,48 @@ export const FaqPage: React.FC = () => {
             </p>
           </div>
           <div className="w-full md:w-80">
-            <label htmlFor="faq-search" className="sr-only">
-              Search FAQs
-            </label>
-            <div className="relative">
-              <span
-                className="material-symbols-outlined text-title-md text-light-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2"
-                aria-hidden="true"
-              >
-                search
-              </span>
-              <input
-                id="faq-search"
-                type="search"
-                value={search}
-                onChange={(e) => {
-                  setSearch(e.target.value);
-                  if (activeTab !== 'faq') setActiveTab('faq');
-                }}
-                placeholder="Search questions or categories..."
-                className="w-full rounded-full border border-light-outline-variant bg-light-surface pl-10 pr-4 py-2.5 font-body text-body-md text-light-on-surface"
-              />
-            </div>
+            <GlassInput
+              id="faq-search"
+              type="search"
+              leadingIcon="search"
+              aria-label="Search FAQs"
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                if (activeTab !== 'faq') setActiveTab('faq');
+              }}
+              placeholder="Search questions or categories..."
+              className="rounded-full"
+            />
           </div>
         </section>
 
         {/* Policy Tabs */}
         <section aria-label="FAQ and Policy Sections" className="flex flex-col gap-6">
-          <div className="flex flex-wrap items-center gap-2 border-b border-light-outline-variant pb-4" role="tablist">
+          <div className="flex flex-wrap items-center gap-2 border-b border-light-outline-variant/70 pb-4" role="tablist">
             {tabs.map((tab) => {
               const active = activeTab === tab.id;
               return (
-                <button
+                <GlassButton
                   key={tab.id}
                   type="button"
+                  size="sm"
                   role="tab"
                   aria-selected={active}
+                  variant={active ? 'primary' : 'secondary'}
                   onClick={() => setActiveTab(tab.id)}
-                  className={
-                    active
-                      ? 'rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-label text-label-lg whitespace-nowrap shrink-0'
-                      : 'rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface-variant px-5 py-2 font-label text-label-lg hover:bg-light-primary-container whitespace-nowrap shrink-0'
-                  }
                 >
                   {tab.label}
-                </button>
+                </GlassButton>
               );
             })}
           </div>
 
           {activeTab === 'faq' && (
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
               <div className="lg:col-span-8 flex flex-col gap-3">
                 {filteredFaqs.length === 0 ? (
-                  <div className="rounded-xl border border-light-outline-variant bg-light-surface p-8 text-center">
+                  <div className="glass-card rounded-2xl p-8 text-center">
                     <p className="font-body text-body-md text-light-on-surface-variant">
                       No FAQ items matched “{search}”.
                     </p>
@@ -101,14 +93,11 @@ export const FaqPage: React.FC = () => {
                   filteredFaqs.map((item, idx) => {
                     const isOpen = openIdx === idx;
                     return (
-                      <div
-                        key={item.id}
-                        className="rounded-xl border border-light-outline-variant bg-light-surface overflow-hidden"
-                      >
+                      <div key={item.id} className="glass-card rounded-2xl overflow-hidden">
                         <button
                           type="button"
                           onClick={() => setOpenIdx(isOpen ? -1 : idx)}
-                          className="w-full px-6 py-4 flex items-center justify-between gap-4 text-left font-title text-title-md text-light-on-surface hover:bg-light-surface-container-low"
+                          className="w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-4 text-left font-title text-title-md text-light-on-surface hover:bg-white/60 transition-colors min-h-[56px]"
                         >
                           <span>
                             <span className="font-label text-label-sm text-light-primary uppercase block mb-0.5">
@@ -126,7 +115,7 @@ export const FaqPage: React.FC = () => {
                           </span>
                         </button>
                         {isOpen && (
-                          <div className="px-6 pb-5 font-body text-body-md text-light-on-surface-variant border-t border-light-outline-variant pt-3">
+                          <div className="px-5 sm:px-6 pb-5 font-body text-body-md text-light-on-surface-variant border-t border-light-outline-variant/60 pt-3">
                             {item.answer}
                           </div>
                         )}
@@ -136,58 +125,56 @@ export const FaqPage: React.FC = () => {
                 )}
               </div>
 
-              <aside className="lg:col-span-4 rounded-xl bg-light-primary-container p-6 flex flex-col justify-between gap-6 self-start">
+              <aside className="lg:col-span-4 glass-card-elevated rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-6 self-start">
                 <div>
-                  <span className="font-label text-label-sm text-light-on-primary-container uppercase">
+                  <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">
                     Need Direct Help?
                   </span>
-                  <h2 className="font-headline text-headline-md text-light-on-primary-container mt-1">
+                  <h2 className="font-headline text-headline-md text-light-on-surface mt-1">
                     Speak with Our Studio
                   </h2>
-                  <p className="font-body text-body-md text-light-on-primary-container mt-2">
+                  <p className="font-body text-body-md text-light-on-surface-variant mt-2">
                     Have a question about an order, bracelet sizing, or lab report? Reach our Muzaffarnagar studio directly.
                   </p>
                 </div>
-                <div className="flex flex-col gap-2">
-                  <button
-                    type="button"
-                    onClick={() => navigate('contact')}
-                    className="inline-flex items-center justify-center rounded-full bg-light-primary text-light-on-primary px-6 py-3 font-label text-label-lg hover:bg-light-secondary transition-colors"
-                  >
+                <div className="flex flex-col gap-2.5">
+                  <GlassButton type="button" fullWidth variant="primary" onClick={() => navigate('contact')}>
                     Contact Support
-                  </button>
-                  <button
+                  </GlassButton>
+                  <GlassButton
                     type="button"
+                    fullWidth
+                    variant="outline"
                     onClick={() => navigate('legal', { legalDoc: 'business-gst' })}
-                    className="inline-flex items-center justify-center rounded-full border border-light-primary text-light-primary px-6 py-2.5 font-label text-label-sm"
                   >
                     Business &amp; GST Info
-                  </button>
+                  </GlassButton>
                 </div>
               </aside>
             </div>
           )}
 
           {activeTab === 'shipping' && (
-            <div className="rounded-xl border border-light-outline-variant bg-light-surface p-6 md:p-8 flex flex-col gap-4">
+            <div className="glass-card rounded-2xl p-5 sm:p-8 flex flex-col gap-4">
               <h2 className="font-headline text-headline-md text-light-on-surface">
                 Shipping &amp; Insured Delivery Policy
               </h2>
               <p className="font-body text-body-md text-light-on-surface-variant">
                 Orders ship from {settings.dispatchAddress} ({settings.shippingSla}) via Shiprocket integrated couriers.
               </p>
-              <button
+              <GlassButton
                 type="button"
+                variant="primary"
                 onClick={() => navigate('legal', { legalDoc: 'shipping' })}
-                className="rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-label text-label-sm self-start"
+                className="self-start"
               >
                 Read Full Shipping Policy
-              </button>
+              </GlassButton>
             </div>
           )}
 
           {activeTab === 'returns' && (
-            <div className="rounded-xl border border-light-outline-variant bg-light-surface p-6 md:p-8 flex flex-col gap-4">
+            <div className="glass-card rounded-2xl p-5 sm:p-8 flex flex-col gap-4">
               <h2 className="font-headline text-headline-md text-light-on-surface">
                 7-Day Return &amp; Replacement Policy
               </h2>
@@ -195,31 +182,34 @@ export const FaqPage: React.FC = () => {
                 Unworn items with intact tamper-evident seals and original lab certificates (where issued) may be returned
                 within 7 days of delivery. Approved refunds are credited within 3–5 business days.
               </p>
-              <button
+              <GlassButton
                 type="button"
+                variant="primary"
                 onClick={() => navigate('legal', { legalDoc: 'refund' })}
-                className="rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-label text-label-sm self-start"
+                className="self-start"
               >
                 Read Full Cancellation &amp; Refund Policy
-              </button>
+              </GlassButton>
             </div>
           )}
 
           {activeTab === 'privacy' && (
-            <div className="rounded-xl border border-light-outline-variant bg-light-surface p-6 md:p-8 flex flex-col gap-4">
+            <div className="glass-card rounded-2xl p-5 sm:p-8 flex flex-col gap-4">
               <h2 className="font-headline text-headline-md text-light-on-surface">
                 Privacy Policy &amp; Terms of Service
               </h2>
               <p className="font-body text-body-md text-light-on-surface-variant">
-                Customer contact and birth details are protected under our Privacy Policy. Legal inquiries: {settings.supportEmail}.
+                Customer contact and birth details are protected under our Privacy Policy. Legal inquiries:{' '}
+                {settings.supportEmail}.
               </p>
-              <button
+              <GlassButton
                 type="button"
+                variant="primary"
                 onClick={() => navigate('legal', { legalDoc: 'privacy' })}
-                className="rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-label text-label-sm self-start"
+                className="self-start"
               >
                 Open Legal Center
-              </button>
+              </GlassButton>
             </div>
           )}
         </section>

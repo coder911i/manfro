@@ -1,6 +1,7 @@
 import React from 'react';
 import { SmartImage } from '../components/SmartImage';
 import { StorefrontLayout } from '../components/StorefrontLayout';
+import { GlassButton } from '../components/ui/GlassButton';
 import { useStore } from '../context/StoreContext';
 
 export const AboutUsPage: React.FC = () => {
@@ -8,10 +9,12 @@ export const AboutUsPage: React.FC = () => {
 
   return (
     <StorefrontLayout>
-      <main className="flex-1 max-w-[1280px] w-full mx-auto px-gutter-md md:px-gutter-xl py-10 flex flex-col gap-12">
-        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center rounded-xl bg-light-surface-container-low border border-light-outline-variant p-6 md:p-10">
+      <main className="flex-1 max-w-[1280px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-8 sm:py-10 flex flex-col gap-8 sm:gap-12">
+        <section className="glass-card-elevated rounded-2xl p-5 sm:p-8 md:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           <div className="lg:col-span-7 flex flex-col gap-4">
-            <span className="font-label text-label-sm text-light-primary uppercase">Our Heritage &amp; Studio</span>
+            <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">
+              Our Heritage &amp; Studio
+            </span>
             <h1 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface">
               Astro Logical™ Solutions (ASTROVIDYA)
             </h1>
@@ -21,51 +24,53 @@ export const AboutUsPage: React.FC = () => {
               insured Pan-India fulfillment.
             </p>
             <div className="flex flex-wrap gap-3 pt-2">
-              <button
-                type="button"
-                onClick={() => navigate('shop')}
-                className="rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 font-label text-label-lg"
-              >
+              <GlassButton type="button" variant="primary" onClick={() => navigate('shop')}>
                 Explore Products
-              </button>
-              <button
+              </GlassButton>
+              <GlassButton
                 type="button"
+                variant="outline"
                 onClick={() => navigate('astrology', { consultationService: 'Astrology' })}
-                className="rounded-full border border-light-primary text-light-primary px-6 py-2.5 font-label text-label-lg"
               >
                 Book Consultation
-              </button>
+              </GlassButton>
             </div>
           </div>
           <div className="lg:col-span-5">
             <SmartImage
               imageKey="heroNavagraha"
               alt="Astro Logical Studio Craftsmanship"
-              className="w-full h-72 object-cover rounded-xl border border-light-outline-variant"
+              className="w-full h-64 sm:h-72 object-cover rounded-xl border border-white/70"
             />
           </div>
         </section>
 
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <article className="rounded-xl border border-light-outline-variant bg-light-surface p-6 flex flex-col gap-2">
-            <span className="font-label text-label-sm text-light-primary uppercase">Evidence-Led Standards</span>
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+          <article className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-2">
+            <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">
+              Evidence-Led Standards
+            </span>
             <h2 className="font-title text-title-lg text-light-on-surface">Honest Provenance &amp; Certificates</h2>
             <p className="font-body text-body-md text-light-on-surface-variant">
               We distinguish natural, untreated, treated, and handcrafted items transparently. Where ISO 9001 X-ray or
               gemological lab certificates exist, serial numbers are downloadable prior to checkout.
             </p>
           </article>
-          <article className="rounded-xl border border-light-outline-variant bg-light-surface p-6 flex flex-col gap-2">
-            <span className="font-label text-label-sm text-light-primary uppercase">Registered Business</span>
+          <article className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-2">
+            <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">
+              Registered Business
+            </span>
             <h2 className="font-title text-title-lg text-light-on-surface">{settings.businessLegalName}</h2>
             <p className="font-body text-body-md text-light-on-surface-variant">
-              GSTIN: <span className="font-mono text-mono-sm text-light-on-surface">{settings.gstin}</span>
+              GSTIN: <span className="font-mono text-mono-sm text-light-on-surface tabular-nums">{settings.gstin}</span>
               <br />
               Studio Dispatch: {settings.dispatchAddress}
             </p>
           </article>
-          <article className="rounded-xl border border-light-outline-variant bg-light-surface p-6 flex flex-col gap-2">
-            <span className="font-label text-label-sm text-light-primary uppercase">Vaidik Advisory</span>
+          <article className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-2">
+            <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">
+              Vaidik Advisory
+            </span>
             <h2 className="font-title text-title-lg text-light-on-surface">Astrology, Numerology &amp; Vastu</h2>
             <p className="font-body text-body-md text-light-on-surface-variant">
               One-on-one consultations aligned with Lahiri Ayanamsa principles, strictly respectful of client privacy and
@@ -74,28 +79,20 @@ export const AboutUsPage: React.FC = () => {
           </article>
         </section>
 
-        <section className="rounded-xl border border-light-outline-variant bg-light-surface p-6 flex flex-wrap items-center justify-between gap-4">
+        <section className="glass-card rounded-2xl p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="font-headline text-headline-md text-light-on-surface">Looking for a Custom Specification?</h2>
-            <p className="font-body text-body-md text-light-on-surface-variant">
+            <p className="font-body text-body-md text-light-on-surface-variant mt-1">
               Submit bespoke Rudraksha Mala bead counts, silver mountings, or bulk Pooja kits via Product on Demand.
             </p>
           </div>
-          <div className="flex gap-3">
-            <button
-              type="button"
-              onClick={() => navigate('product-on-demand')}
-              className="rounded-full bg-light-primary text-light-on-primary px-5 py-2.5 font-label text-label-lg"
-            >
+          <div className="flex flex-wrap gap-3 shrink-0">
+            <GlassButton type="button" variant="primary" onClick={() => navigate('product-on-demand')}>
               Product on Demand
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('contact')}
-              className="rounded-full border border-light-outline-variant px-5 py-2.5 font-label text-label-lg"
-            >
+            </GlassButton>
+            <GlassButton type="button" variant="secondary" onClick={() => navigate('contact')}>
               Contact Studio
-            </button>
+            </GlassButton>
           </div>
         </section>
       </main>

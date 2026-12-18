@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { AdminLayout } from '../components/AdminLayout';
+import { GlassButton } from '../components/ui/GlassButton';
+import { GlassInput, GlassSelect, GlassTextarea } from '../components/ui/GlassInput';
 import { useStore } from '../context/StoreContext';
 import { ImageKey, JournalArticle, PageRoute, PromoCoupon, SeoConfigEntry } from '../types/store';
 
@@ -92,7 +94,13 @@ export const AdminCmsPage: React.FC = () => {
   const handleExportSubscribersCsv = () => {
     const rows = [
       ['Email', 'Topics', 'Consent', 'Subscribed At', 'Status'],
-      ...subscribers.map((s) => [s.email, `"${s.topics.join(' | ')}"`, String(s.consentAccepted), s.subscribedAt, s.status]),
+      ...subscribers.map((s) => [
+        s.email,
+        `"${s.topics.join(' | ')}"`,
+        String(s.consentAccepted),
+        s.subscribedAt,
+        s.status,
+      ]),
     ];
     const blob = new Blob([rows.map((r) => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
@@ -109,114 +117,110 @@ export const AdminCmsPage: React.FC = () => {
       subtitle="Edit hero banners, WhatsApp support settings, Why Choose Us, FAQs, coupons & Schema/Meta tags live"
     >
       {/* Tabs */}
-      <div className="flex flex-wrap gap-2 border-b border-light-outline-variant pb-3">
+      <div className="flex flex-wrap gap-2 border-b border-light-outline-variant/70 pb-3">
         {[
           { id: 'coupons' as const, label: `Coupon Management (${coupons.length})` },
           { id: 'banners_faq' as const, label: 'Hero, Scheduled Banners, Announcements & FAQs' },
           { id: 'newsletter' as const, label: `Newsletter (${subscribers.length}) & Contact Inbox (${contactSubmissions.length})` },
           { id: 'journal_seo' as const, label: `Vedic Journal (${articles.length}) & SEO Manager` },
         ].map((t) => (
-          <button
+          <GlassButton
             key={t.id}
             type="button"
+            size="sm"
+            variant={tab === t.id ? 'primary' : 'secondary'}
             onClick={() => setTab(t.id)}
-            className={`rounded-full px-4 py-2 font-label text-label-sm whitespace-nowrap ${
-              tab === t.id
-                ? 'bg-light-primary text-light-on-primary'
-                : 'border border-light-outline-variant bg-light-surface text-light-on-surface-variant'
-            }`}
           >
             {t.label}
-          </button>
+          </GlassButton>
         ))}
       </div>
 
       {/* Tab 1: Coupons */}
       {tab === 'coupons' && (
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-          <form onSubmit={handleAddCoupon} className="xl:col-span-5 rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-3">
+          <form onSubmit={handleAddCoupon} className="xl:col-span-5 glass-card-elevated rounded-2xl p-5 sm:p-6 flex flex-col gap-3">
             <h2 className="font-title text-title-lg">Create Promo Coupon</h2>
-            <div className="grid grid-cols-2 gap-3">
-              <input
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <GlassInput
                 type="text"
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 placeholder="Code (e.g. SHIVA15)"
                 required
-                className="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-sm uppercase"
+                className="font-mono text-mono-sm uppercase"
               />
-              <select
+              <GlassSelect
                 value={couponType}
                 onChange={(e) => setCouponType(e.target.value as PromoCoupon['type'])}
-                className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md"
               >
                 <option value="percentage">Percentage Off</option>
                 <option value="fixed">Fixed INR Off</option>
                 <option value="free_shipping">Free Shipping</option>
                 <option value="first_order">First Order Offer</option>
-              </select>
+              </GlassSelect>
               {couponType === 'fixed' ? (
-                <input
+                <GlassInput
                   type="number"
                   value={fixedAmt}
                   onChange={(e) => setFixedAmt(e.target.value)}
                   placeholder="INR Off"
-                  className="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-sm"
+                  className="font-mono text-mono-sm tabular-nums"
                 />
               ) : (
-                <input
+                <GlassInput
                   type="number"
                   value={discount}
                   onChange={(e) => setDiscount(e.target.value)}
                   placeholder="% Off"
-                  className="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-sm"
+                  className="font-mono text-mono-sm tabular-nums"
                 />
               )}
-              <input
+              <GlassInput
                 type="number"
                 value={minOrder}
                 onChange={(e) => setMinOrder(e.target.value)}
                 placeholder="Min Order INR"
-                className="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-sm"
+                className="font-mono text-mono-sm tabular-nums"
               />
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              <input
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <GlassInput
                 type="date"
                 value={expiresAt}
                 onChange={(e) => setExpiresAt(e.target.value)}
-                className="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-sm"
+                className="font-mono text-mono-sm"
               />
-              <input
+              <GlassInput
                 type="text"
                 value={desc}
                 onChange={(e) => setDesc(e.target.value)}
                 placeholder="Short description"
-                className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
               />
             </div>
-            <button type="submit" className="rounded-full bg-light-primary text-light-on-primary py-2.5 font-label text-label-sm">
+            <GlassButton type="submit" fullWidth variant="primary">
               Create Coupon
-            </button>
+            </GlassButton>
           </form>
 
           <section className="xl:col-span-7 flex flex-col gap-3">
             {coupons.map((c) => (
-              <div key={c.code} className="rounded-xl bg-light-surface border border-light-outline-variant p-4 flex items-center justify-between gap-3">
+              <div key={c.code} className="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <span className="font-mono text-mono-md text-light-primary font-semibold">{c.code}</span>
                   <span className="ml-2 font-mono text-mono-sm text-light-on-surface-variant">[{c.type}]</span>
-                  <p className="font-body text-body-md text-light-on-surface-variant">
+                  <p className="font-body text-body-md text-light-on-surface-variant tabular-nums">
                     {c.description} · Min ₹{c.minOrderValue} · {c.redemptions}/{c.usageLimit} used · Exp {c.expiresAt}
                   </p>
                 </div>
-                <button
+                <GlassButton
                   type="button"
+                  size="xs"
+                  variant={c.active ? 'secondary' : 'outline'}
                   onClick={() => toggleCoupon(c.code)}
-                  className={`rounded-full px-3.5 py-1 font-label text-label-sm ${c.active ? 'bg-success/15 text-success' : 'border border-light-outline-variant'}`}
                 >
                   {c.active ? 'Active' : 'Paused'}
-                </button>
+                </GlassButton>
               </div>
             ))}
           </section>
@@ -229,146 +233,146 @@ export const AdminCmsPage: React.FC = () => {
           {cmsSavedMsg && <p className="font-mono text-mono-sm text-success">{cmsSavedMsg}</p>}
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <section className="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-3">
-              <div className="flex justify-between items-center">
+            <section className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-3">
+              <div className="flex flex-wrap justify-between items-center gap-2">
                 <h2 className="font-title text-title-lg">R01 Hero Banner &amp; 3D Control</h2>
-                <label className="flex items-center gap-2 font-label text-label-sm">
-                  <input type="checkbox" checked={heroDraft.show3D} onChange={(e) => setHeroDraft({ ...heroDraft, show3D: e.target.checked })} />
+                <label className="inline-flex items-center gap-2 font-label text-label-sm min-h-[36px] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={heroDraft.show3D}
+                    onChange={(e) => setHeroDraft({ ...heroDraft, show3D: e.target.checked })}
+                    className="w-4 h-4 accent-light-primary"
+                  />
                   <span>Show Lazy 3D Layer</span>
                 </label>
               </div>
-              <input
+              <GlassInput
                 type="text"
                 value={heroDraft.headline}
                 onChange={(e) => setHeroDraft({ ...heroDraft, headline: e.target.value })}
-                className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
               />
-              <textarea
+              <GlassTextarea
                 rows={2}
                 value={heroDraft.description}
                 onChange={(e) => setHeroDraft({ ...heroDraft, description: e.target.value })}
-                className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
               />
-              <div className="grid grid-cols-2 gap-2">
-                <input
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <GlassInput
                   type="text"
                   value={heroDraft.primaryCtaLabel}
                   onChange={(e) => setHeroDraft({ ...heroDraft, primaryCtaLabel: e.target.value })}
-                  className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
                 />
-                <input
+                <GlassInput
                   type="text"
                   value={heroDraft.secondaryCtaLabel}
                   onChange={(e) => setHeroDraft({ ...heroDraft, secondaryCtaLabel: e.target.value })}
-                  className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
                 />
               </div>
-              <button
+              <GlassButton
                 type="button"
+                size="sm"
+                variant="primary"
                 onClick={() => {
                   updateHeroConfig(heroDraft);
                   setCmsSavedMsg('Hero banner settings saved to live homepage.');
                 }}
-                className="rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-label text-label-sm self-start"
+                className="self-start"
               >
                 Save Hero Banner
-              </button>
+              </GlassButton>
             </section>
 
-            <section className="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-3">
-              <div className="flex justify-between items-center">
+            <section className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-3">
+              <div className="flex flex-wrap justify-between items-center gap-2">
                 <h2 className="font-title text-title-lg">R10 Floating WhatsApp Support</h2>
-                <label className="flex items-center gap-2 font-label text-label-sm">
-                  <input type="checkbox" checked={waDraft.enabled} onChange={(e) => setWaDraft({ ...waDraft, enabled: e.target.checked })} />
+                <label className="inline-flex items-center gap-2 font-label text-label-sm min-h-[36px] cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={waDraft.enabled}
+                    onChange={(e) => setWaDraft({ ...waDraft, enabled: e.target.checked })}
+                    className="w-4 h-4 accent-light-primary"
+                  />
                   <span>Enabled Site-Wide</span>
                 </label>
               </div>
-              <input
+              <GlassInput
                 type="text"
                 value={waDraft.phoneNumber}
                 onChange={(e) => setWaDraft({ ...waDraft, phoneNumber: e.target.value })}
                 placeholder="WhatsApp number (with country code)"
-                className="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-sm"
+                className="font-mono text-mono-sm"
               />
-              <input
+              <GlassInput
                 type="text"
                 value={waDraft.supportHours}
                 onChange={(e) => setWaDraft({ ...waDraft, supportHours: e.target.value })}
                 placeholder="Support hours label"
-                className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
               />
-              <input
+              <GlassInput
                 type="text"
                 value={waDraft.defaultMessage}
                 onChange={(e) => setWaDraft({ ...waDraft, defaultMessage: e.target.value })}
                 placeholder="Pre-filled greeting message"
-                className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
               />
-              <button
+              <GlassButton
                 type="button"
+                size="sm"
+                variant="primary"
                 onClick={() => {
                   updateWhatsAppConfig(waDraft);
                   setCmsSavedMsg('WhatsApp settings updated.');
                 }}
-                className="rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-label text-label-sm self-start"
+                className="self-start"
               >
                 Save WhatsApp Settings
-              </button>
+              </GlassButton>
             </section>
           </div>
 
           {/* Scheduled Hero Banners & Storefront Top Announcement Bar */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <section className="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-3">
+            <section className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-3">
               <h2 className="font-title text-title-lg">Scheduled Promotional Banners ({banners.length})</h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                <input
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <GlassInput
                   type="text"
                   value={banTitle}
                   onChange={(e) => setBanTitle(e.target.value)}
                   placeholder="Banner title"
-                  className="rounded-md border border-light-outline-variant px-3 py-1.5 font-body text-body-md"
                 />
-                <input
+                <GlassInput
                   type="text"
                   value={banSub}
                   onChange={(e) => setBanSub(e.target.value)}
                   placeholder="Subtitle"
-                  className="rounded-md border border-light-outline-variant px-3 py-1.5 font-body text-body-md"
                 />
-                <input
+                <GlassInput
                   type="date"
                   value={banStart}
                   onChange={(e) => setBanStart(e.target.value)}
-                  className="rounded-md border border-light-outline-variant px-3 py-1.5 font-mono text-mono-sm"
+                  className="font-mono text-mono-sm"
                 />
-                <input
+                <GlassInput
                   type="date"
                   value={banEnd}
                   onChange={(e) => setBanEnd(e.target.value)}
-                  className="rounded-md border border-light-outline-variant px-3 py-1.5 font-mono text-mono-sm"
+                  className="font-mono text-mono-sm"
                 />
-                <select
-                  value={banRoute}
-                  onChange={(e) => setBanRoute(e.target.value as PageRoute)}
-                  className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-md"
-                >
+                <GlassSelect value={banRoute} onChange={(e) => setBanRoute(e.target.value as PageRoute)}>
                   <option value="shop">Link: /shop</option>
                   <option value="astrology">Link: /astrology</option>
                   <option value="product-on-demand">Link: /product-on-demand</option>
-                </select>
-                <select
-                  value={banImage}
-                  onChange={(e) => setBanImage(e.target.value as ImageKey)}
-                  className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-md"
-                >
+                </GlassSelect>
+                <GlassSelect value={banImage} onChange={(e) => setBanImage(e.target.value as ImageKey)}>
                   <option value="heroNavagraha">Navagraha Studio Banner</option>
                   <option value="rudraksha">Rudraksh Banner</option>
                   <option value="shriYantra">Shree Yantra Banner</option>
-                </select>
+                </GlassSelect>
               </div>
-              <button
+              <GlassButton
                 type="button"
+                size="sm"
+                variant="primary"
                 onClick={() => {
                   if (!banTitle.trim()) return;
                   addBanner({
@@ -384,80 +388,83 @@ export const AdminCmsPage: React.FC = () => {
                   setBanTitle('');
                   setBanSub('');
                 }}
-                className="rounded-full bg-light-primary text-light-on-primary px-4 py-1.5 font-label text-label-sm self-start"
+                className="self-start"
               >
                 + Schedule Banner
-              </button>
+              </GlassButton>
               <div className="flex flex-col gap-2 pt-2">
                 {banners.map((b) => (
-                  <div key={b.id} className="rounded-lg bg-light-surface-container-low p-3 flex justify-between items-center gap-2">
+                  <div key={b.id} className="glass-subtle rounded-xl p-3 flex justify-between items-center gap-2">
                     <div className="min-w-0">
                       <p className="font-title text-title-md truncate">{b.title}</p>
                       <span className="font-mono text-mono-sm text-light-on-surface-variant">
                         {b.startDate} to {b.endDate} · /{b.ctaRoute}
                       </span>
                     </div>
-                    <button
+                    <GlassButton
                       type="button"
+                      size="xs"
+                      variant={b.active ? 'secondary' : 'danger'}
                       onClick={() => toggleBanner(b.id)}
-                      className={`rounded-full px-3 py-1 font-label text-label-sm ${b.active ? 'bg-success/15 text-success' : 'bg-error/10 text-error'}`}
                     >
                       {b.active ? 'Active' : 'Paused'}
-                    </button>
+                    </GlassButton>
                   </div>
                 ))}
               </div>
             </section>
 
-            <section className="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-3">
+            <section className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-3">
               <h2 className="font-title text-title-lg">Top Storefront Announcement Strip ({announcements.length})</h2>
-              <input
+              <GlassInput
                 type="text"
                 value={annText}
                 onChange={(e) => setAnnText(e.target.value)}
                 placeholder="Announcement message across header top strip..."
-                className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
               />
-              <div className="grid grid-cols-2 gap-2">
-                <input
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <GlassInput
                   type="text"
                   value={annLinkLabel}
                   onChange={(e) => setAnnLinkLabel(e.target.value)}
                   placeholder="Link CTA label"
-                  className="rounded-md border border-light-outline-variant px-3 py-1.5 font-body text-body-md"
                 />
-                <select
-                  value={annRoute}
-                  onChange={(e) => setAnnRoute(e.target.value as PageRoute)}
-                  className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-md"
-                >
+                <GlassSelect value={annRoute} onChange={(e) => setAnnRoute(e.target.value as PageRoute)}>
                   <option value="shop">Go to Shop</option>
                   <option value="auth">Go to Sign In (5% Google Offer)</option>
                   <option value="astrology">Go to Consultation</option>
-                </select>
+                </GlassSelect>
               </div>
-              <button
+              <GlassButton
                 type="button"
+                size="sm"
+                variant="primary"
                 onClick={() => {
                   if (!annText.trim()) return;
-                  addAnnouncement({ text: annText.trim(), linkLabel: annLinkLabel.trim() || undefined, linkRoute: annRoute, active: true });
+                  addAnnouncement({
+                    text: annText.trim(),
+                    linkLabel: annLinkLabel.trim() || undefined,
+                    linkRoute: annRoute,
+                    active: true,
+                  });
                   setAnnText('');
                 }}
-                className="rounded-full bg-light-primary text-light-on-primary px-4 py-1.5 font-label text-label-sm self-start"
+                className="self-start"
               >
                 + Publish Announcement
-              </button>
+              </GlassButton>
               <div className="flex flex-col gap-2 pt-2">
                 {announcements.map((a) => (
-                  <div key={a.id} className="rounded-lg bg-light-surface-container-low p-3 flex justify-between items-center gap-2">
+                  <div key={a.id} className="glass-subtle rounded-xl p-3 flex justify-between items-center gap-2">
                     <span className="font-body text-body-md truncate">{a.text}</span>
-                    <button
+                    <GlassButton
                       type="button"
+                      size="xs"
+                      variant={a.active ? 'secondary' : 'danger'}
                       onClick={() => toggleAnnouncement(a.id)}
-                      className={`rounded-full px-3 py-1 font-label text-label-sm shrink-0 ${a.active ? 'bg-success/15 text-success' : 'bg-error/10 text-error'}`}
                     >
                       {a.active ? 'Visible' : 'Hidden'}
-                    </button>
+                    </GlassButton>
                   </div>
                 ))}
               </div>
@@ -465,20 +472,23 @@ export const AdminCmsPage: React.FC = () => {
           </div>
 
           {/* Why Choose Us Visibility & Wording */}
-          <section className="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-3">
+          <section className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-3">
             <h2 className="font-title text-title-lg">R09 Why Choose Us (Approved Verifiable Claims Only)</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
               {whyChooseUs.map((pt) => (
-                <div key={pt.id} className="rounded-lg border border-light-outline-variant bg-light-surface-container-low p-3 flex flex-col gap-2">
-                  <div className="flex justify-between items-center">
+                <div key={pt.id} className="glass-subtle rounded-xl p-3.5 flex flex-col gap-2">
+                  <div className="flex justify-between items-center gap-2">
                     <span className="font-title text-title-md">{pt.title}</span>
-                    <button
+                    <GlassButton
                       type="button"
-                      onClick={() => updateWhyChooseUs(whyChooseUs.map((x) => (x.id === pt.id ? { ...x, visible: !x.visible } : x)))}
-                      className={`rounded-full px-2 py-0.5 font-label text-label-sm ${pt.visible ? 'bg-success/15 text-success' : 'bg-error/10 text-error'}`}
+                      size="xs"
+                      variant={pt.visible ? 'secondary' : 'danger'}
+                      onClick={() =>
+                        updateWhyChooseUs(whyChooseUs.map((x) => (x.id === pt.id ? { ...x, visible: !x.visible } : x)))
+                      }
                     >
                       {pt.visible ? 'Visible' : 'Hidden'}
-                    </button>
+                    </GlassButton>
                   </div>
                   <p className="font-body text-body-md text-light-on-surface-variant">{pt.description}</p>
                 </div>
@@ -487,60 +497,68 @@ export const AdminCmsPage: React.FC = () => {
           </section>
 
           {/* Admin-Managed FAQ Manager */}
-          <section className="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4">
+          <section className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
             <h2 className="font-title text-title-lg">FAQ Categories &amp; Answers ({faqItems.length})</h2>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-2">
-              <input
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2.5 items-center">
+              <GlassInput
                 type="text"
                 value={newFaqCat}
                 onChange={(e) => setNewFaqCat(e.target.value)}
                 placeholder="Category"
-                className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
               />
-              <input
+              <GlassInput
                 type="text"
                 value={newFaqQ}
                 onChange={(e) => setNewFaqQ(e.target.value)}
                 placeholder="FAQ Question"
-                className="md:col-span-2 rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
+                containerClassName="md:col-span-2"
               />
-              <button
+              <GlassButton
                 type="button"
+                size="sm"
+                variant="primary"
                 onClick={() => {
                   if (!newFaqQ.trim() || !newFaqA.trim()) return;
                   updateFaqItems([
                     ...faqItems,
-                    { id: `faq-${Date.now()}`, category: newFaqCat, question: newFaqQ.trim(), answer: newFaqA.trim(), visible: true },
+                    {
+                      id: `faq-${Date.now()}`,
+                      category: newFaqCat,
+                      question: newFaqQ.trim(),
+                      answer: newFaqA.trim(),
+                      visible: true,
+                    },
                   ]);
                   setNewFaqQ('');
                   setNewFaqA('');
                 }}
-                className="rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-sm"
               >
                 + Add FAQ
-              </button>
+              </GlassButton>
             </div>
-            <input
+            <GlassInput
               type="text"
               value={newFaqA}
               onChange={(e) => setNewFaqA(e.target.value)}
               placeholder="FAQ Answer (use factual wording only)..."
-              className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
             />
             <div className="flex flex-col gap-2">
               {faqItems.map((f) => (
-                <div key={f.id} className="rounded-lg bg-light-surface-container-low p-3 flex items-center justify-between gap-3">
+                <div key={f.id} className="glass-subtle rounded-xl p-3 flex items-center justify-between gap-3">
                   <div>
                     <span className="font-mono text-mono-sm text-light-primary">[{f.category}]</span>{' '}
                     <span className="font-title text-title-md">{f.question}</span>
                   </div>
-                  <button
+                  <GlassButton
                     type="button"
-                    onClick={() => updateFaqItems(faqItems.map((x) => (x.id === f.id ? { ...x, visible: !x.visible } : x)))}
-                    className={`rounded-full px-3 py-1 font-label text-label-sm ${f.visible ? 'bg-success/15 text-success' : 'bg-error/10 text-error'}`}
+                    size="xs"
+                    variant={f.visible ? 'secondary' : 'danger'}
+                    onClick={() =>
+                      updateFaqItems(faqItems.map((x) => (x.id === f.id ? { ...x, visible: !x.visible } : x)))
+                    }
                   >
                     {f.visible ? 'Visible' : 'Hidden'}
-                  </button>
+                  </GlassButton>
                 </div>
               ))}
             </div>
@@ -551,21 +569,49 @@ export const AdminCmsPage: React.FC = () => {
       {/* Tab 3: Newsletter Subscribers & Contact Form Inbox */}
       {tab === 'newsletter' && (
         <div className="flex flex-col gap-6">
-          <section className="rounded-xl bg-light-surface border border-light-outline-variant overflow-hidden">
-            <div className="px-6 py-4 border-b border-light-outline-variant flex items-center justify-between">
+          <section className="glass-card rounded-2xl overflow-hidden">
+            <div className="px-4 sm:px-6 py-4 border-b border-light-outline-variant/60 flex flex-wrap items-center justify-between gap-2">
               <h2 className="font-title text-title-lg">R11 Newsletter Opt-In Subscribers</h2>
-              <button
-                type="button"
-                onClick={handleExportSubscribersCsv}
-                className="rounded-full bg-light-primary text-light-on-primary px-4 py-1.5 font-label text-label-sm"
-              >
+              <GlassButton type="button" size="xs" variant="primary" onClick={handleExportSubscribersCsv}>
                 Export Subscribers CSV
-              </button>
+              </GlassButton>
             </div>
-            <div className="overflow-x-auto">
+
+            {/* Mobile Cards */}
+            <div className="md:hidden p-4 flex flex-col gap-3">
+              {subscribers.map((sub) => (
+                <div key={sub.email} className="glass-subtle rounded-xl p-4 flex flex-col gap-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-mono-sm text-light-on-surface break-all">{sub.email}</span>
+                    <span className="rounded-full bg-light-primary-container px-2.5 py-0.5 font-label text-xs shrink-0">
+                      {sub.status}
+                    </span>
+                  </div>
+                  <p className="font-body text-body-md text-light-on-surface-variant">{sub.topics.join(', ')}</p>
+                  <div className="flex items-center justify-between text-xs font-mono">
+                    <span className="text-success">
+                      {sub.consentAccepted ? 'Verified' : 'Pending'} · {sub.subscribedAt}
+                    </span>
+                    {sub.status === 'Active' && (
+                      <GlassButton
+                        type="button"
+                        size="xs"
+                        variant="danger"
+                        onClick={() => unsubscribeNewsletter(sub.email)}
+                      >
+                        Unsubscribe
+                      </GlassButton>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Desktop Table */}
+            <div className="hidden md:block overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">
+                  <tr className="border-b border-light-outline-variant/70 bg-white/50 font-label text-label-sm text-light-on-surface-variant">
                     <th className="py-3 px-5">Email</th>
                     <th className="py-3 px-5">Topics Selected</th>
                     <th className="py-3 px-5">Consent</th>
@@ -573,9 +619,9 @@ export const AdminCmsPage: React.FC = () => {
                     <th className="py-3 px-5">Status / Action</th>
                   </tr>
                 </thead>
-                <tbody className="font-body text-body-md divide-y divide-light-outline-variant">
+                <tbody className="font-body text-body-md divide-y divide-light-outline-variant/60">
                   {subscribers.map((sub) => (
-                    <tr key={sub.email}>
+                    <tr key={sub.email} className="hover:bg-white/50 transition-colors">
                       <td className="py-3 px-5 font-mono text-mono-sm">{sub.email}</td>
                       <td className="py-3 px-5">{sub.topics.join(', ')}</td>
                       <td className="py-3 px-5 text-success">{sub.consentAccepted ? 'Verified' : 'Pending'}</td>
@@ -585,13 +631,14 @@ export const AdminCmsPage: React.FC = () => {
                           {sub.status}
                         </span>
                         {sub.status === 'Active' && (
-                          <button
+                          <GlassButton
                             type="button"
+                            size="xs"
+                            variant="danger"
                             onClick={() => unsubscribeNewsletter(sub.email)}
-                            className="font-label text-label-sm text-error hover:underline"
                           >
                             Unsubscribe
-                          </button>
+                          </GlassButton>
                         )}
                       </td>
                     </tr>
@@ -601,30 +648,34 @@ export const AdminCmsPage: React.FC = () => {
             </div>
           </section>
 
-          <section className="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4">
+          <section className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
             <h2 className="font-title text-title-lg">Contact Us Form Submissions Inbox ({contactSubmissions.length})</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {contactSubmissions.map((msg) => (
-                <article key={msg.id} className="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-2">
+                <article key={msg.id} className="glass-subtle rounded-2xl p-4 flex flex-col gap-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-mono-sm text-light-primary">{msg.id} · {msg.submittedAt}</span>
+                    <span className="font-mono text-mono-sm text-light-primary tabular-nums">
+                      {msg.id} · {msg.submittedAt}
+                    </span>
                     <span className="font-label text-label-sm">{msg.status}</span>
                   </div>
                   <p className="font-title text-title-md">{msg.subject}</p>
                   <p className="font-mono text-mono-sm text-light-on-surface-variant">
-                    {msg.name} ({msg.email}{msg.phone ? ` · ${msg.phone}` : ''})
+                    {msg.name} ({msg.email}
+                    {msg.phone ? ` · ${msg.phone}` : ''})
                   </p>
                   <p className="font-body text-body-md">{msg.message}</p>
                   <div className="flex flex-wrap gap-1.5 pt-1">
                     {(['Unread', 'Reviewed', 'Converted to Ticket'] as const).map((st) => (
-                      <button
+                      <GlassButton
                         key={st}
                         type="button"
+                        size="xs"
+                        variant={msg.status === st ? 'primary' : 'secondary'}
                         onClick={() => markContactSubmissionStatus(msg.id, st)}
-                        className={`rounded-full px-2.5 py-0.5 font-label text-label-sm border ${msg.status === st ? 'bg-light-primary text-light-on-primary border-light-primary' : 'border-light-outline-variant bg-light-surface'}`}
                       >
                         {st}
-                      </button>
+                      </GlassButton>
                     ))}
                   </div>
                 </article>
@@ -637,115 +688,115 @@ export const AdminCmsPage: React.FC = () => {
       {/* Tab 4: Vedic Journal & SEO Meta / Schema Manager */}
       {tab === 'journal_seo' && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <section className="lg:col-span-6 rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4">
-            <div className="flex justify-between items-center">
+          <section className="lg:col-span-6 glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+            <div className="flex justify-between items-center gap-2">
               <h2 className="font-title text-title-lg">Vedic Journal Articles</h2>
-              <button type="button" onClick={() => navigate('journal')} className="font-label text-label-sm text-light-primary hover:underline">
+              <GlassButton type="button" size="xs" variant="ghost" onClick={() => navigate('journal')}>
                 View Live Journal
-              </button>
+              </GlassButton>
             </div>
-            <div className="flex flex-col gap-2">
-              <input
+            <div className="flex flex-col gap-2.5">
+              <GlassInput
                 type="text"
                 value={artTitle}
                 onChange={(e) => setArtTitle(e.target.value)}
                 placeholder="New Article Headline"
-                className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
               />
-              <select
+              <GlassSelect
                 value={artCategory}
                 onChange={(e) => setArtCategory(e.target.value as JournalArticle['category'])}
-                className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md"
               >
                 <option value="rudraksha">Rudraksh</option>
                 <option value="gemstones">Gemstones</option>
                 <option value="rituals">Rituals</option>
-              </select>
-              <textarea
+              </GlassSelect>
+              <GlassTextarea
                 rows={2}
                 value={artExcerpt}
                 onChange={(e) => setArtExcerpt(e.target.value)}
                 placeholder="Research excerpt..."
-                className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
               />
-              <button
+              <GlassButton
                 type="button"
+                size="sm"
+                variant="primary"
                 onClick={() => {
                   if (!artTitle.trim() || !artExcerpt.trim()) return;
                   publishArticle({ title: artTitle.trim(), category: artCategory, excerpt: artExcerpt.trim() });
                   setArtTitle('');
                   setArtExcerpt('');
                 }}
-                className="rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-label text-label-sm self-start"
+                className="self-start"
               >
                 Publish Article
-              </button>
+              </GlassButton>
             </div>
             {articles.map((a) => (
-              <div key={a.id} className="rounded-lg border border-light-outline-variant p-3 flex justify-between items-center">
+              <div key={a.id} className="glass-subtle rounded-xl p-3 flex justify-between items-center gap-2">
                 <span className="font-title text-title-md">{a.title}</span>
-                <span className="font-mono text-mono-sm text-light-primary">{a.status}</span>
+                <span className="font-mono text-mono-sm text-light-primary shrink-0">{a.status}</span>
               </div>
             ))}
           </section>
 
-          <section className="lg:col-span-6 rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4">
+          <section className="lg:col-span-6 glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
             <h2 className="font-title text-title-lg">SEO &amp; GEO Route Meta Manager</h2>
-            <select
+            <GlassSelect
               value={seoEdit.route}
               onChange={(e) => {
                 const found = seoConfigs.find((s) => s.route === e.target.value);
                 if (found) setSeoEdit(found);
               }}
-              className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-mono text-mono-sm"
+              className="font-mono text-mono-sm"
             >
               {seoConfigs.map((s) => (
                 <option key={s.route} value={s.route}>
                   Route: /{s.route}
                 </option>
               ))}
-            </select>
-            <input
+            </GlassSelect>
+            <GlassInput
               type="text"
               value={seoEdit.metaTitle}
               onChange={(e) => setSeoEdit({ ...seoEdit, metaTitle: e.target.value })}
               placeholder="Meta Title"
-              className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
             />
-            <textarea
+            <GlassTextarea
               rows={2}
               value={seoEdit.metaDescription}
               onChange={(e) => setSeoEdit({ ...seoEdit, metaDescription: e.target.value })}
               placeholder="Meta Description"
-              className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
             />
-            <input
+            <GlassInput
               type="text"
               value={seoEdit.metaKeywords ?? ''}
               onChange={(e) => setSeoEdit({ ...seoEdit, metaKeywords: e.target.value })}
               placeholder="Meta Keywords (comma-separated)"
-              className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
             />
-            <input
+            <GlassInput
               type="text"
               value={seoEdit.canonicalSlug}
               onChange={(e) => setSeoEdit({ ...seoEdit, canonicalSlug: e.target.value })}
               placeholder="Canonical Slug"
-              className="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-sm"
+              className="font-mono text-mono-sm"
             />
-            <div className="rounded-lg bg-light-surface-container-low p-3 font-mono text-mono-sm text-light-on-surface-variant">
-              Indexed Routes: {seoConfigs.length} · Published SKUs for Sitemap: {products.filter((p) => p.publishStatus === 'published').length} · Schema JSON-LD active (Product, Offer, Review, Organization, Breadcrumb)
+            <div className="glass-subtle rounded-xl p-3 font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
+              Indexed Routes: {seoConfigs.length} · Published SKUs for Sitemap:{' '}
+              {products.filter((p) => p.publishStatus === 'published').length} · Schema JSON-LD active (Product, Offer,
+              Review, Organization, Breadcrumb)
             </div>
-            <button
+            <GlassButton
               type="button"
+              size="sm"
+              variant="primary"
               onClick={() => {
                 updateSeoConfig(seoEdit);
                 setCmsSavedMsg(`SEO metadata updated for /${seoEdit.route}.`);
               }}
-              className="rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-label text-label-sm self-start"
+              className="self-start"
             >
               Save SEO Meta
-            </button>
+            </GlassButton>
           </section>
         </div>
       )}

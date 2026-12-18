@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { StorefrontLayout } from '../components/StorefrontLayout';
+import { GlassButton } from '../components/ui/GlassButton';
+import { GlassInput, GlassSelect } from '../components/ui/GlassInput';
 import { useStore } from '../context/StoreContext';
 import { formatINR } from '../data/seedData';
 import { Address } from '../types/store';
@@ -119,11 +121,11 @@ export const ProfilePage: React.FC = () => {
 
   return (
     <StorefrontLayout>
-      <main className="flex-1 max-w-[1280px] w-full mx-auto px-gutter-md md:px-gutter-xl py-10 flex flex-col gap-8">
+      <main className="flex-1 max-w-[1280px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-8 md:py-10 flex flex-col gap-8">
         {/* Account Banner + Quick Navigation to Account Modules */}
-        <section className="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-6 flex flex-wrap items-center justify-between gap-4">
+        <section className="glass-card-elevated rounded-2xl p-5 sm:p-7 flex flex-wrap items-center justify-between gap-4">
           <div>
-            <span className="font-label text-label-sm text-light-primary uppercase">
+            <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">
               {profile.isSignedIn ? `Signed In via ${profile.authProvider}` : 'Guest Session'}
             </span>
             <h1 className="font-display text-display-md-mobile text-light-on-surface mt-0.5">
@@ -134,27 +136,15 @@ export const ProfilePage: React.FC = () => {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={() => navigate('orders')}
-              className="rounded-full border border-light-outline-variant bg-light-surface px-4 py-2 font-label text-label-sm hover:bg-light-primary-container"
-            >
+            <GlassButton variant="secondary" size="sm" onClick={() => navigate('orders')}>
               My Orders &amp; Invoices
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('wishlist')}
-              className="rounded-full border border-light-outline-variant bg-light-surface px-4 py-2 font-label text-label-sm hover:bg-light-primary-container"
-            >
+            </GlassButton>
+            <GlassButton variant="secondary" size="sm" onClick={() => navigate('wishlist')}>
               My Wishlist
-            </button>
-            <button
-              type="button"
-              onClick={() => navigate('product-on-demand')}
-              className="rounded-full border border-light-outline-variant bg-light-surface px-4 py-2 font-label text-label-sm hover:bg-light-primary-container"
-            >
+            </GlassButton>
+            <GlassButton variant="secondary" size="sm" onClick={() => navigate('product-on-demand')}>
               Product on Demand
-            </button>
+            </GlassButton>
           </div>
         </section>
 
@@ -169,7 +159,7 @@ export const ProfilePage: React.FC = () => {
               key={stat.label}
               type="button"
               onClick={() => navigate(stat.route)}
-              className="rounded-xl bg-light-surface border border-light-outline-variant p-4 text-left hover:border-light-primary transition-colors"
+              className="glass-card rounded-2xl p-4 sm:p-5 text-left hover:border-light-primary/60 transition-all cursor-pointer"
             >
               <span className="font-label text-label-sm text-light-on-surface-variant">{stat.label}</span>
               <div className="font-headline text-headline-md text-light-on-surface mt-1 tabular-nums">{stat.val}</div>
@@ -177,64 +167,62 @@ export const ProfilePage: React.FC = () => {
           ))}
         </section>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           {/* Left 7 Cols: Auth, Personal Info, Consultation History & Login Security */}
           <section className="lg:col-span-7 flex flex-col gap-6">
             {/* Password-Free Sign In Controls */}
-            <div className="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4">
+            <div className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-headline text-headline-md text-light-on-surface">
                   Password-Free Authentication
                 </h2>
                 {profile.googleFirstDiscountEligible && (
-                  <span className="rounded-full bg-success/15 text-success px-3 py-1 font-label text-label-sm">
+                  <span className="rounded-full bg-success/15 border border-success/25 text-success px-3 py-1 font-label text-label-sm">
                     5% Google First Sign-In Discount Eligible
                   </span>
                 )}
               </div>
-              <div className="flex flex-wrap items-center gap-3">
-                <button
-                  type="button"
+              <div className="flex flex-wrap items-center gap-2.5">
+                <GlassButton
+                  variant="primary"
+                  size="sm"
                   onClick={() => {
                     signInWithGoogle();
                     setAuthMsg('Signed in with Google OAuth. 5% first-order discount unlocked in checkout.');
                   }}
-                  className="rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-label text-label-sm hover:bg-light-secondary"
                 >
                   Continue with Google OAuth
-                </button>
-                <button
-                  type="button"
+                </GlassButton>
+                <GlassButton
+                  variant="outline"
+                  size="sm"
                   onClick={() => {
                     setOtpSent(true);
                     setAuthMsg('OTP dispatched to mobile. Enter code 1234 to verify.');
                   }}
-                  className="rounded-full border border-light-primary text-light-primary px-5 py-2 font-label text-label-sm"
                 >
                   Verify Mobile OTP
-                </button>
+                </GlassButton>
                 {profile.isSignedIn && (
-                  <button
-                    type="button"
-                    onClick={signOutCustomer}
-                    className="rounded-full border border-light-outline-variant px-4 py-2 font-label text-label-sm text-light-on-surface-variant"
-                  >
+                  <GlassButton variant="secondary" size="sm" onClick={signOutCustomer}>
                     Sign Out
-                  </button>
+                  </GlassButton>
                 )}
               </div>
               {otpSent && (
-                <div className="flex items-center gap-2">
-                  <input
+                <div className="flex flex-wrap items-center gap-2">
+                  <GlassInput
                     type="text"
                     maxLength={4}
                     value={otpInput}
                     onChange={(e) => setOtpInput(e.target.value)}
                     placeholder="OTP (1234)"
-                    className="w-36 rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-md"
+                    containerClassName="w-36"
+                    className="font-mono"
                   />
-                  <button
-                    type="button"
+                  <GlassButton
+                    variant="primary"
+                    size="sm"
                     onClick={() => {
                       if (otpInput === '1234') {
                         signInWithOtp(phone, fullName);
@@ -244,127 +232,110 @@ export const ProfilePage: React.FC = () => {
                         setAuthMsg('Use demo OTP code 1234.');
                       }
                     }}
-                    className="rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-sm"
                   >
                     Confirm OTP
-                  </button>
+                  </GlassButton>
                 </div>
               )}
               {authMsg && <p className="font-mono text-mono-sm text-light-primary">{authMsg}</p>}
             </div>
 
             {/* Personal Info */}
-            <div className="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4">
+            <div className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
               <h2 className="font-headline text-headline-md text-light-on-surface">Personal Information</h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-sm">Full Name</span>
-                  <input
-                    type="text"
-                    value={fullName}
-                    onChange={(e) => setFullName(e.target.value)}
-                    className="rounded-md border border-light-outline-variant px-4 py-2.5 font-body text-body-md"
-                  />
-                </label>
-                <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-sm">Phone Number</span>
-                  <input
-                    type="tel"
-                    value={phone}
-                    onChange={(e) => setPhone(e.target.value)}
-                    className="rounded-md border border-light-outline-variant px-4 py-2.5 font-mono text-mono-md"
-                  />
-                </label>
-                <label className="flex flex-col gap-1.5 sm:col-span-2">
-                  <span className="font-label text-label-sm">Email Address</span>
-                  <input
-                    type="email"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="rounded-md border border-light-outline-variant px-4 py-2.5 font-body text-body-md"
-                  />
-                </label>
+                <GlassInput
+                  label="Full Name"
+                  type="text"
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                />
+                <GlassInput
+                  label="Phone Number"
+                  type="tel"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  className="font-mono"
+                />
+                <GlassInput
+                  label="Email Address"
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  containerClassName="sm:col-span-2"
+                />
               </div>
-              <label className="flex items-center gap-2 font-body text-body-md text-light-on-surface-variant">
+              <label className="flex items-center gap-2 font-body text-body-md text-light-on-surface-variant cursor-pointer">
                 <input
                   type="checkbox"
                   checked={emailUpdates}
                   onChange={(e) => setEmailUpdates(e.target.checked)}
-                  className="rounded border-light-outline text-light-primary"
+                  className="w-4 h-4 rounded border-light-outline text-light-primary"
                 />
                 <span>Receive order dispatch &amp; Panchang updates</span>
               </label>
-              <div className="flex items-center gap-4">
-                <button
-                  type="button"
-                  onClick={handleSaveProfile}
-                  className="rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 font-label text-label-lg"
-                >
+              <div className="flex flex-wrap items-center gap-4">
+                <GlassButton variant="primary" size="md" onClick={handleSaveProfile}>
                   Save Profile
-                </button>
+                </GlassButton>
                 {profileSaved && <span className="font-mono text-mono-md text-success">Profile saved.</span>}
               </div>
             </div>
 
             {/* Consultation History & Self-Service Reschedule / Feedback */}
-            <div className="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4">
-              <div className="flex items-center justify-between">
-                <h2 className="font-headline text-headline-md text-light-on-surface">
+            <div className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="font-headline text-headline-md text-light-on-surface tabular-nums">
                   Consultation History ({consultations.length})
                 </h2>
-                <button
-                  type="button"
-                  onClick={() => navigate('astrology')}
-                  className="rounded-full bg-light-primary text-light-on-primary px-4 py-1.5 font-label text-label-sm"
-                >
+                <GlassButton variant="primary" size="xs" onClick={() => navigate('astrology')}>
                   + Book Consultation
-                </button>
+                </GlassButton>
               </div>
 
               {consultations.map((b) => (
-                <article key={b.id} className="rounded-lg border border-light-outline-variant bg-light-surface-container-low p-4 flex flex-col gap-2">
+                <article key={b.id} className="glass-subtle rounded-xl p-4 flex flex-col gap-2">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="font-mono text-mono-sm text-light-primary">
                       {b.id} · {b.service} ({b.mode})
                     </span>
-                    <span className="rounded-full bg-light-surface px-2.5 py-0.5 font-label text-label-sm border border-light-outline-variant">
+                    <span className="rounded-full bg-white/80 px-2.5 py-0.5 font-label text-label-sm border border-light-outline-variant/70">
                       {b.status}
                     </span>
                   </div>
                   <p className="font-title text-title-md">
                     {b.consultantName} — {b.date} · {b.slotLabel}
                   </p>
-                  <p className="font-mono text-mono-sm text-light-on-surface-variant">
+                  <p className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
                     Fee: {formatINR(b.fee)} ({b.paymentStatus})
                   </p>
 
                   {rescheduleId === b.id && (
                     <div className="flex flex-wrap items-center gap-2 pt-2">
-                      <input
+                      <GlassInput
                         type="date"
                         value={newConsultDate}
                         onChange={(e) => setNewConsultDate(e.target.value)}
-                        className="rounded-md border border-light-outline-variant bg-light-surface px-2.5 py-1.5 font-mono text-mono-sm"
+                        className="font-mono text-mono-sm"
                       />
-                      <select
+                      <GlassSelect
                         value={newConsultSlot}
                         onChange={(e) => setNewConsultSlot(e.target.value)}
-                        className="rounded-md border border-light-outline-variant bg-light-surface px-2.5 py-1.5 font-body text-body-md"
                       >
                         {consultationSlots.map((sl) => (
                           <option key={sl.id} value={sl.timeLabel}>{sl.timeLabel}</option>
                         ))}
-                      </select>
-                      <button
-                        type="button"
+                      </GlassSelect>
+                      <GlassButton
+                        variant="primary"
+                        size="xs"
                         onClick={() => {
                           rescheduleConsultation(b.id, newConsultDate, newConsultSlot);
                           setRescheduleId(null);
                         }}
-                        className="rounded-full bg-light-primary text-light-on-primary px-3 py-1 font-label text-label-sm"
                       >
                         Confirm
-                      </button>
+                      </GlassButton>
                     </div>
                   )}
 
@@ -377,59 +348,59 @@ export const ProfilePage: React.FC = () => {
                             key={r}
                             type="button"
                             onClick={() => setFeedbackRating(r)}
-                            className={feedbackRating >= r ? 'text-light-primary' : 'text-light-outline'}
+                            className={`text-lg cursor-pointer ${feedbackRating >= r ? 'text-light-primary' : 'text-light-outline'}`}
                           >
                             ★
                           </button>
                         ))}
                       </div>
-                      <input
+                      <GlassInput
                         type="text"
                         value={feedbackComment}
                         onChange={(e) => setFeedbackComment(e.target.value)}
                         placeholder="Share post-session feedback..."
-                        className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-md"
                       />
-                      <button
-                        type="button"
+                      <GlassButton
+                        variant="primary"
+                        size="xs"
                         onClick={() => {
                           submitConsultationFeedback(b.id, feedbackRating, feedbackComment);
                           setFeedbackBookingId(null);
                           setFeedbackComment('');
                         }}
-                        className="rounded-full bg-light-primary text-light-on-primary px-4 py-1.5 font-label text-label-sm self-start"
+                        className="self-start"
                       >
                         Submit Feedback
-                      </button>
+                      </GlassButton>
                     </div>
                   )}
 
                   {b.feedbackComment && (
-                    <p className="font-body text-body-md text-success">
+                    <p className="font-body text-body-md text-success tabular-nums">
                       Feedback ({b.feedbackRating}★): “{b.feedbackComment}”
                     </p>
                   )}
 
                   {b.status !== 'Cancelled' && (
-                    <div className="flex flex-wrap gap-2 pt-1">
+                    <div className="flex flex-wrap gap-3 pt-1">
                       <button
                         type="button"
                         onClick={() => setRescheduleId(rescheduleId === b.id ? null : b.id)}
-                        className="font-label text-label-sm text-light-primary hover:underline"
+                        className="font-label text-label-sm text-light-primary hover:underline cursor-pointer"
                       >
                         Reschedule
                       </button>
                       <button
                         type="button"
                         onClick={() => setFeedbackBookingId(feedbackBookingId === b.id ? null : b.id)}
-                        className="font-label text-label-sm text-light-primary hover:underline"
+                        className="font-label text-label-sm text-light-primary hover:underline cursor-pointer"
                       >
                         Leave Feedback
                       </button>
                       <button
                         type="button"
                         onClick={() => cancelConsultation(b.id)}
-                        className="font-label text-label-sm text-error hover:underline"
+                        className="font-label text-label-sm text-error hover:underline cursor-pointer"
                       >
                         Cancel Booking
                       </button>
@@ -440,18 +411,14 @@ export const ProfilePage: React.FC = () => {
             </div>
 
             {/* Login Security & Multi-Device Logout */}
-            <div className="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4">
+            <div className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="font-headline text-headline-md text-light-on-surface">
                   Login Security &amp; Active Sessions
                 </h2>
-                <button
-                  type="button"
-                  onClick={logoutAllDevices}
-                  className="rounded-full border border-error text-error px-4 py-1.5 font-label text-label-sm hover:bg-error/10"
-                >
+                <GlassButton variant="danger" size="xs" onClick={logoutAllDevices}>
                   Logout from All Devices
-                </button>
+                </GlassButton>
               </div>
               <p className="font-body text-body-md text-light-on-surface-variant">
                 Password-free Google OAuth &amp; OTP login with suspicious sign-in protection.
@@ -460,7 +427,7 @@ export const ProfilePage: React.FC = () => {
                 {profile.sessions.map((s) => (
                   <div
                     key={s.id}
-                    className="rounded-lg border border-light-outline-variant bg-light-surface-container-low px-4 py-2.5 flex items-center justify-between text-body-md"
+                    className="glass-subtle rounded-xl px-4 py-2.5 flex items-center justify-between text-body-md"
                   >
                     <div>
                       <span className="font-title text-title-md">{s.device}</span>
@@ -469,7 +436,7 @@ export const ProfilePage: React.FC = () => {
                       </span>
                     </div>
                     {s.current && (
-                      <span className="rounded-full bg-success/15 text-success px-2.5 py-0.5 font-label text-label-sm">
+                      <span className="rounded-full bg-success/15 border border-success/25 text-success px-2.5 py-0.5 font-label text-label-sm">
                         Current
                       </span>
                     )}
@@ -481,22 +448,18 @@ export const ProfilePage: React.FC = () => {
 
           {/* Right 5 Cols: Saved Addresses & PoD Requests */}
           <aside className="lg:col-span-5 flex flex-col gap-6">
-            <section className="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-6 flex flex-col gap-4">
+            <section className="glass-card-elevated rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
               <div className="flex items-center justify-between gap-3">
                 <h2 className="font-headline text-headline-md text-light-on-surface">Saved Addresses</h2>
-                <button
-                  type="button"
-                  onClick={openAddModal}
-                  className="rounded-full bg-light-primary text-light-on-primary px-4 py-1.5 font-label text-label-sm"
-                >
+                <GlassButton variant="primary" size="xs" onClick={openAddModal}>
                   + Add Address
-                </button>
+                </GlassButton>
               </div>
 
               {addresses.map((addr) => (
                 <article
                   key={addr.id}
-                  className="rounded-lg bg-light-surface border border-light-outline-variant p-4 flex flex-col gap-1.5"
+                  className="glass-subtle rounded-xl p-4 flex flex-col gap-1.5"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-title text-title-md text-light-on-surface">
@@ -506,7 +469,7 @@ export const ProfilePage: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => openEditModal(addr)}
-                        className="font-label text-label-sm text-light-primary hover:underline"
+                        className="font-label text-label-sm text-light-primary hover:underline cursor-pointer"
                       >
                         Edit
                       </button>
@@ -514,7 +477,7 @@ export const ProfilePage: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => deleteAddress(addr.id)}
-                          className="font-label text-label-sm text-error hover:underline"
+                          className="font-label text-label-sm text-error hover:underline cursor-pointer"
                         >
                           Remove
                         </button>
@@ -530,123 +493,116 @@ export const ProfilePage: React.FC = () => {
               {(addingAddress || editingAddress) && (
                 <form
                   onSubmit={saveAddressForm}
-                  className="rounded-lg bg-light-surface border border-light-primary p-4 flex flex-col gap-3 mt-2"
+                  className="glass-subtle rounded-xl border border-light-primary/50 p-4 flex flex-col gap-3 mt-2"
                 >
                   <h3 className="font-title text-title-md text-light-on-surface">
                     {editingAddress ? 'Edit Address' : 'New Delivery Address'}
                   </h3>
-                  <input
+                  <GlassInput
                     type="text"
                     placeholder="Label (e.g. Home, Studio)"
                     value={addrLabel}
                     onChange={(e) => setAddrLabel(e.target.value)}
                     required
-                    className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
                   />
-                  <input
+                  <GlassInput
                     type="text"
                     placeholder="Street Address"
                     value={addrStreet}
                     onChange={(e) => setAddrStreet(e.target.value)}
                     required
-                    className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
                   />
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                    <input
+                    <GlassInput
                       type="text"
                       placeholder="City"
                       value={addrCity}
                       onChange={(e) => setAddrCity(e.target.value)}
-                      className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
                     />
-                    <input
+                    <GlassInput
                       type="text"
                       placeholder="State"
                       value={addrState}
                       onChange={(e) => setAddrState(e.target.value)}
-                      className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
                     />
-                    <input
+                    <GlassInput
                       type="text"
                       placeholder="Code (UP/DL)"
                       value={addrStateCode}
                       onChange={(e) => setAddrStateCode(e.target.value)}
-                      className="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-sm uppercase"
+                      className="font-mono text-mono-sm uppercase"
                     />
-                    <input
+                    <GlassInput
                       type="text"
                       placeholder="PIN"
                       value={addrPincode}
                       onChange={(e) => setAddrPincode(e.target.value)}
-                      className="rounded-md border border-light-outline-variant px-3 py-2 font-mono text-mono-md"
+                      className="font-mono tabular-nums"
                     />
                   </div>
-                  <label className="flex items-center gap-2 font-body text-body-md">
+                  <label className="flex items-center gap-2 font-body text-body-md cursor-pointer">
                     <input
                       type="checkbox"
                       checked={addrDefault}
                       onChange={(e) => setAddrDefault(e.target.checked)}
-                      className="rounded border-light-outline text-light-primary"
+                      className="w-4 h-4 rounded border-light-outline text-light-primary"
                     />
                     <span>Set as default address</span>
                   </label>
                   <div className="flex gap-2 pt-1">
-                    <button
-                      type="submit"
-                      className="rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-sm"
-                    >
+                    <GlassButton type="submit" variant="primary" size="sm">
                       Save Address
-                    </button>
-                    <button
-                      type="button"
+                    </GlassButton>
+                    <GlassButton
+                      variant="secondary"
+                      size="sm"
                       onClick={() => {
                         setAddingAddress(false);
                         setEditingAddress(null);
                       }}
-                      className="rounded-full border border-light-outline-variant px-4 py-2 font-label text-label-sm"
                     >
                       Cancel
-                    </button>
+                    </GlassButton>
                   </div>
                 </form>
               )}
             </section>
 
-            <section className="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-3">
+            <section className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-3">
               <div className="flex items-center justify-between">
-                <h2 className="font-headline text-headline-md text-light-on-surface">
+                <h2 className="font-headline text-headline-md text-light-on-surface tabular-nums">
                   Custom PoD Requests ({podRequests.length})
                 </h2>
                 <button
                   type="button"
                   onClick={() => navigate('product-on-demand')}
-                  className="font-label text-label-sm text-light-primary hover:underline"
+                  className="font-label text-label-sm text-light-primary hover:underline cursor-pointer"
                 >
                   Open PoD Desk &rarr;
                 </button>
               </div>
               {podRequests.map((req) => (
-                <div key={req.id} className="rounded-lg bg-light-surface-container-low p-3 flex justify-between items-center gap-2">
+                <div key={req.id} className="glass-subtle rounded-xl p-3 flex justify-between items-center gap-2">
                   <div>
                     <div className="font-title text-title-md">{req.productTitle}</div>
                     <div className="font-mono text-mono-sm text-light-on-surface-variant">{req.id} · {req.status}</div>
                   </div>
                   {req.quotedPrice && (
-                    <span className="font-mono text-mono-sm text-light-primary">{formatINR(req.quotedPrice)}</span>
+                    <span className="font-mono text-mono-sm text-light-primary tabular-nums">{formatINR(req.quotedPrice)}</span>
                   )}
                 </div>
               ))}
             </section>
 
-            <section className="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-3">
+            <section className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-3">
               <div className="flex items-center justify-between">
-                <h2 className="font-headline text-headline-md text-light-on-surface">
+                <h2 className="font-headline text-headline-md text-light-on-surface tabular-nums">
                   My Support Tickets ({tickets.length})
                 </h2>
                 <button
                   type="button"
                   onClick={() => navigate('contact')}
-                  className="font-label text-label-sm text-light-primary hover:underline"
+                  className="font-label text-label-sm text-light-primary hover:underline cursor-pointer"
                 >
                   + Raise Ticket
                 </button>
@@ -655,41 +611,42 @@ export const ProfilePage: React.FC = () => {
                 <p className="font-body text-body-md text-light-on-surface-variant">No open support tickets.</p>
               ) : (
                 tickets.map((t) => (
-                  <div key={t.id} className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5 flex flex-col gap-2">
+                  <div key={t.id} className="glass-subtle rounded-xl p-3.5 flex flex-col gap-2">
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-mono text-mono-sm text-light-primary">
                         {t.id} {t.orderId ? `· ${t.orderId}` : ''}
                       </span>
-                      <span className="rounded-full bg-light-surface px-2.5 py-0.5 font-label text-[11px] border border-light-outline-variant">
+                      <span className="rounded-full bg-white/80 px-2.5 py-0.5 font-label text-[11px] border border-light-outline-variant/60">
                         {t.status}
                       </span>
                     </div>
                     <p className="font-body text-body-sm text-light-on-surface">{t.message}</p>
                     {t.replies.map((rep, idx) => (
-                      <div key={idx} className="rounded bg-light-surface px-2.5 py-1.5 text-xs border border-light-outline-variant">
+                      <div key={idx} className="rounded-lg bg-white/80 px-2.5 py-1.5 text-xs border border-light-outline-variant/60">
                         <strong>{rep.sender}:</strong> {rep.message}
                       </div>
                     ))}
                     <div className="flex gap-2 pt-1">
-                      <input
+                      <GlassInput
                         type="text"
                         value={ticketReplyDrafts[t.id] ?? ''}
                         onChange={(e) => setTicketReplyDrafts((prev) => ({ ...prev, [t.id]: e.target.value }))}
                         placeholder="Add reply to studio support..."
-                        className="flex-1 rounded-md border border-light-outline-variant bg-light-surface px-2.5 py-1.5 font-body text-xs"
+                        containerClassName="flex-1"
+                        className="text-xs !min-h-[36px]"
                       />
-                      <button
-                        type="button"
+                      <GlassButton
+                        variant="primary"
+                        size="xs"
                         onClick={() => {
                           const msg = (ticketReplyDrafts[t.id] ?? '').trim();
                           if (!msg) return;
                           customerReplySupportTicket(t.id, msg);
                           setTicketReplyDrafts((prev) => ({ ...prev, [t.id]: '' }));
                         }}
-                        className="rounded-full bg-light-primary text-light-on-primary px-3.5 py-1 font-label text-xs"
                       >
                         Send
-                      </button>
+                      </GlassButton>
                     </div>
                   </div>
                 ))

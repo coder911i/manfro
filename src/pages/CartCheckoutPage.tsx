@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { SmartImage } from '../components/SmartImage';
 import { StorefrontLayout } from '../components/StorefrontLayout';
+import { GlassButton } from '../components/ui/GlassButton';
+import { GlassInput, GlassSelect } from '../components/ui/GlassInput';
 import { useStore } from '../context/StoreContext';
 import { formatINR } from '../data/seedData';
 import { calculateGstBreakdown } from '../services/apiClient';
@@ -290,15 +292,15 @@ export const CartCheckoutPage: React.FC = () => {
   if (confirmedOrder) {
     return (
       <StorefrontLayout>
-        <main className="flex-1 max-w-[920px] w-full mx-auto px-gutter-md md:px-gutter-xl py-10 flex flex-col gap-6">
-          <section className="rounded-xl bg-light-surface border border-light-outline-variant p-8 flex flex-col gap-6">
+        <main className="flex-1 max-w-[920px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-8 md:py-10 flex flex-col gap-6">
+          <section className="glass-card-elevated rounded-2xl p-6 sm:p-8 flex flex-col gap-6">
             <div className="text-center flex flex-col items-center gap-2">
               <span className="w-14 h-14 rounded-full bg-success/15 text-success flex items-center justify-center">
                 <span className="material-symbols-outlined text-headline-md" aria-hidden="true">
                   verified
                 </span>
               </span>
-              <span className="font-mono text-mono-md text-light-primary">
+              <span className="font-mono text-mono-md text-light-primary tabular-nums">
                 Order {confirmedOrder.id} · {confirmedOrder.status}
               </span>
               <h1 className="font-display text-display-md-mobile text-light-on-surface">
@@ -310,34 +312,34 @@ export const CartCheckoutPage: React.FC = () => {
               </p>
             </div>
 
-            {/* Line Item Consistency Check Summary (5 Mukhi + 8 mm / SKU / Qty / Price) */}
-            <div className="rounded-lg border border-light-outline-variant bg-light-surface-container-low p-5 flex flex-col gap-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant pb-2">
+            {/* Line Item Consistency Check Summary */}
+            <div className="glass-subtle rounded-xl p-5 flex flex-col gap-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant/60 pb-2">
                 <span className="font-label text-label-sm text-light-primary uppercase">Confirmed Items</span>
                 <span className="font-mono text-mono-sm text-light-on-surface-variant">
                   TXN: {confirmedOrder.transactionId}
                 </span>
               </div>
               {confirmedOrder.items.map((line) => (
-                <div key={line.sku} className="flex items-center justify-between gap-4 py-1.5 border-b border-light-outline-variant/60 last:border-0">
+                <div key={line.sku} className="flex items-center justify-between gap-4 py-1.5 border-b border-light-outline-variant/40 last:border-0">
                   <div className="flex items-center gap-3 min-w-0">
-                    <SmartImage imageKey={line.imageKey} alt={line.name} className="w-12 h-12 rounded-md object-cover shrink-0" />
+                    <SmartImage imageKey={line.imageKey} alt={line.name} className="w-12 h-12 rounded-lg object-cover shrink-0" />
                     <div className="min-w-0">
                       <p className="font-title text-title-md text-light-on-surface truncate">
                         {line.name} — {line.variantLabel}
                       </p>
-                      <p className="font-mono text-mono-sm text-light-on-surface-variant">
+                      <p className="font-mono text-mono-sm text-light-on-surface-variant tabular-nums">
                         SKU: {line.sku} · Qty: {line.quantity} · Unit: {formatINR(line.unitPrice)}
                         {line.customNotes ? ` · ${line.customNotes}` : ''}
                       </p>
                     </div>
                   </div>
-                  <span className="font-mono text-mono-md tabular-nums shrink-0">
+                  <span className="font-mono text-mono-md tabular-nums shrink-0 font-semibold">
                     {formatINR(line.unitPrice * line.quantity)}
                   </span>
                 </div>
               ))}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-light-outline-variant font-body text-body-md">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 border-t border-light-outline-variant/60 font-body text-body-md">
                 <div>
                   <span className="font-label text-label-sm text-light-on-surface-variant">Deliver To</span>
                   <p className="text-light-on-surface mt-0.5">{confirmedOrder.shippingAddressText}</p>
@@ -367,7 +369,7 @@ export const CartCheckoutPage: React.FC = () => {
                     </span>
                     <span className="font-mono tabular-nums">{formatINR(confirmedOrder.gstAmount)}</span>
                   </div>
-                  <div className="flex justify-between font-title text-title-md pt-1 border-t border-light-outline-variant">
+                  <div className="flex justify-between font-title text-title-md pt-1 border-t border-light-outline-variant/60">
                     <span>Total Payable</span>
                     <span className="font-mono tabular-nums">{formatINR(confirmedOrder.amount)}</span>
                   </div>
@@ -375,46 +377,30 @@ export const CartCheckoutPage: React.FC = () => {
               </div>
             </div>
 
-            <div className="flex flex-wrap justify-center gap-3">
-              <button
-                type="button"
-                onClick={() => setShowInvoiceModal(true)}
-                className="rounded-full border border-light-primary text-light-primary px-6 py-2.5 font-label text-label-lg hover:bg-light-primary-container inline-flex items-center gap-2"
-              >
+            <div className="flex flex-wrap justify-center gap-2.5">
+              <GlassButton variant="outline" size="md" onClick={() => setShowInvoiceModal(true)}>
                 <span className="material-symbols-outlined text-title-md" aria-hidden="true">
                   receipt_long
                 </span>
                 View / Print GST Invoice
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('payment-status', { orderId: confirmedOrder.id })}
-                className="rounded-full border border-light-outline-variant px-6 py-2.5 font-label text-label-lg hover:bg-light-surface-container-low"
-              >
+              </GlassButton>
+              <GlassButton variant="secondary" size="md" onClick={() => navigate('payment-status', { orderId: confirmedOrder.id })}>
                 Payment Receipt View
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('orders')}
-                className="rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 font-label text-label-lg hover:bg-light-secondary"
-              >
+              </GlassButton>
+              <GlassButton variant="primary" size="md" onClick={() => navigate('orders')}>
                 Track in My Orders
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('shop')}
-                className="rounded-full border border-light-outline-variant px-6 py-2.5 font-label text-label-lg hover:bg-light-surface-container-low"
-              >
+              </GlassButton>
+              <GlassButton variant="secondary" size="md" onClick={() => navigate('shop')}>
                 Continue Shopping
-              </button>
+              </GlassButton>
             </div>
           </section>
 
           {/* Printable GST Tax Invoice Modal */}
           {showInvoiceModal && (
-            <div className="fixed inset-0 z-50 bg-space-black/60 flex items-center justify-center p-4" role="dialog" aria-modal="true">
-              <div className="w-full max-w-2xl rounded-xl bg-light-surface border border-light-outline-variant p-6 md:p-8 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
-                <div className="flex items-start justify-between border-b border-light-outline-variant pb-4">
+            <div className="fixed inset-0 z-50 bg-space-black/60 backdrop-blur-xs flex items-center justify-center p-4" role="dialog" aria-modal="true">
+              <div className="w-full max-w-2xl glass-modal rounded-2xl p-6 md:p-8 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+                <div className="flex items-start justify-between border-b border-light-outline-variant/60 pb-4">
                   <div>
                     <span className="font-label text-label-sm text-light-primary uppercase">GST Tax Invoice</span>
                     <h2 className="font-headline text-headline-md text-light-on-surface mt-0.5">{settings.businessLegalName}</h2>
@@ -422,19 +408,19 @@ export const CartCheckoutPage: React.FC = () => {
                       GSTIN: {settings.gstin} · {settings.dispatchAddress}
                     </p>
                   </div>
-                  <button
-                    type="button"
+                  <GlassButton
+                    variant="secondary"
+                    size="icon"
                     onClick={() => setShowInvoiceModal(false)}
-                    className="w-9 h-9 rounded-full border border-light-outline-variant flex items-center justify-center"
                     aria-label="Close invoice"
                   >
                     <span className="material-symbols-outlined text-title-md">close</span>
-                  </button>
+                  </GlassButton>
                 </div>
-                <div className="grid grid-cols-2 gap-4 text-body-md">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-body-md">
                   <div>
                     <span className="font-label text-label-sm text-light-on-surface-variant">Invoice &amp; Order</span>
-                    <p className="font-mono text-mono-md">INV-{confirmedOrder.id.replace('#', '')}</p>
+                    <p className="font-mono text-mono-md tabular-nums">INV-{confirmedOrder.id.replace('#', '')}</p>
                     <p className="font-body text-light-on-surface-variant">Date: {confirmedOrder.placedDate}</p>
                   </div>
                   <div>
@@ -443,29 +429,31 @@ export const CartCheckoutPage: React.FC = () => {
                     <p className="text-light-on-surface-variant">{confirmedOrder.shippingAddressText}</p>
                   </div>
                 </div>
-                <table className="w-full text-left border-collapse border-y border-light-outline-variant text-body-md">
-                  <thead>
-                    <tr className="border-b border-light-outline-variant font-label text-label-sm text-light-on-surface-variant">
-                      <th className="py-2">Item &amp; SKU</th>
-                      <th className="py-2 text-right">Qty</th>
-                      <th className="py-2 text-right">Rate</th>
-                      <th className="py-2 text-right">Amount</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {confirmedOrder.items.map((line) => (
-                      <tr key={line.sku} className="border-b border-light-outline-variant/50">
-                        <td className="py-2.5">
-                          <div className="font-title text-title-md">{line.name} ({line.variantLabel})</div>
-                          <div className="font-mono text-mono-sm text-light-on-surface-variant">SKU: {line.sku} · HSN 7103</div>
-                        </td>
-                        <td className="py-2.5 text-right font-mono tabular-nums">{line.quantity}</td>
-                        <td className="py-2.5 text-right font-mono tabular-nums">{formatINR(line.unitPrice)}</td>
-                        <td className="py-2.5 text-right font-mono tabular-nums">{formatINR(line.unitPrice * line.quantity)}</td>
+                <div className="overflow-x-auto -mx-2 px-2">
+                  <table className="min-w-[480px] w-full text-left border-collapse border-y border-light-outline-variant/60 text-body-md">
+                    <thead>
+                      <tr className="border-b border-light-outline-variant/60 font-label text-label-sm text-light-on-surface-variant">
+                        <th className="py-2">Item &amp; SKU</th>
+                        <th className="py-2 text-right">Qty</th>
+                        <th className="py-2 text-right">Rate</th>
+                        <th className="py-2 text-right">Amount</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
+                    </thead>
+                    <tbody>
+                      {confirmedOrder.items.map((line) => (
+                        <tr key={line.sku} className="border-b border-light-outline-variant/40">
+                          <td className="py-2.5">
+                            <div className="font-title text-title-md">{line.name} ({line.variantLabel})</div>
+                            <div className="font-mono text-mono-sm text-light-on-surface-variant">SKU: {line.sku} · HSN 7103</div>
+                          </td>
+                          <td className="py-2.5 text-right font-mono tabular-nums">{line.quantity}</td>
+                          <td className="py-2.5 text-right font-mono tabular-nums">{formatINR(line.unitPrice)}</td>
+                          <td className="py-2.5 text-right font-mono tabular-nums">{formatINR(line.unitPrice * line.quantity)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
                 <div className="flex flex-col gap-1 text-body-md ml-auto w-full sm:w-72">
                   {confirmedOrder.cgstAmount > 0 ? (
                     <>
@@ -484,19 +472,15 @@ export const CartCheckoutPage: React.FC = () => {
                       <span className="font-mono tabular-nums">{formatINR(confirmedOrder.igstAmount)}</span>
                     </div>
                   )}
-                  <div className="flex justify-between font-title text-title-md border-t border-light-outline-variant pt-2">
+                  <div className="flex justify-between font-title text-title-md border-t border-light-outline-variant/60 pt-2">
                     <span>Grand Total</span>
                     <span className="font-mono tabular-nums">{formatINR(confirmedOrder.amount)}</span>
                   </div>
                 </div>
                 <div className="flex justify-end gap-3 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => window.print()}
-                    className="rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 font-label text-label-lg"
-                  >
+                  <GlassButton variant="primary" size="md" onClick={() => window.print()}>
                     Print / Save PDF Invoice
-                  </button>
+                  </GlassButton>
                 </div>
               </div>
             </div>
@@ -508,17 +492,17 @@ export const CartCheckoutPage: React.FC = () => {
 
   return (
     <StorefrontLayout>
-      <main className="flex-1 max-w-[1280px] w-full mx-auto px-gutter-md md:px-gutter-xl py-10 flex flex-col gap-8">
+      <main className="flex-1 max-w-[1280px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-8 md:py-10 flex flex-col gap-6 md:gap-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <span className="font-label text-label-sm text-light-primary uppercase">Guest &amp; Authenticated Checkout</span>
+            <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">Guest &amp; Authenticated Checkout</span>
             <h1 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface mt-1">
               {useBuyNowMode && buyNowItem ? 'Express Buy Now Checkout' : 'Your Sacred Bag & Checkout'}
             </h1>
           </div>
           {buyNowItem && (
-            <div className="flex items-center gap-2 rounded-full border border-light-primary bg-light-primary-container px-4 py-1.5">
-              <span className="font-label text-label-sm text-light-on-primary-container">
+            <div className="flex flex-wrap items-center gap-2 rounded-full border border-light-primary/50 bg-light-primary-container/80 backdrop-blur-md px-4 py-1.5">
+              <span className="font-label text-label-sm text-light-on-primary-container tabular-nums">
                 Buy Now mode active (existing cart preserved: {cart.length} items)
               </span>
               <button
@@ -527,7 +511,7 @@ export const CartCheckoutPage: React.FC = () => {
                   clearBuyNow();
                   setUseBuyNowMode(false);
                 }}
-                className="font-label text-label-sm text-light-primary underline"
+                className="font-label text-label-sm text-light-primary underline cursor-pointer"
               >
                 Switch to Full Bag
               </button>
@@ -537,11 +521,11 @@ export const CartCheckoutPage: React.FC = () => {
 
         {/* Held Payment Failure Retry Card */}
         {failedOrder && (
-          <section className="rounded-xl border-2 border-error bg-error/5 p-6 flex flex-col gap-4">
+          <section className="glass-card rounded-2xl border-2 border-error/70 bg-error/5 p-5 sm:p-6 flex flex-col gap-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <span className="font-label text-label-sm text-error uppercase">Payment Interrupted — Order Held Securely</span>
-                <h2 className="font-headline text-headline-md text-light-on-surface mt-0.5">
+                <h2 className="font-headline text-headline-md text-light-on-surface mt-0.5 tabular-nums">
                   Retry Payment for {failedOrder.id} ({formatINR(failedOrder.amount)})
                 </h2>
                 <p className="font-body text-body-md text-light-on-surface-variant">
@@ -550,50 +534,38 @@ export const CartCheckoutPage: React.FC = () => {
               </div>
               <span className="font-mono text-mono-md text-error tabular-nums">Held · 15:00 window</span>
             </div>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
               {(['UPI', 'Card', 'NetBanking', 'COD'] as PaymentMethod[]).map((m) => (
-                <button
+                <GlassButton
                   key={m}
-                  type="button"
+                  size="sm"
+                  variant={retryMethod === m ? 'primary' : 'secondary'}
                   onClick={() => setRetryMethod(m)}
-                  className={`rounded-full px-4 py-2 font-label text-label-sm border ${
-                    retryMethod === m
-                      ? 'bg-light-primary text-light-on-primary border-light-primary'
-                      : 'border-light-outline-variant bg-light-surface text-light-on-surface'
-                  }`}
                 >
                   {m === 'COD' ? 'Cash on Delivery' : m}
-                </button>
+                </GlassButton>
               ))}
-              <button
-                type="button"
-                onClick={handleRetryPayment}
-                className="ml-auto rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 font-label text-label-lg hover:bg-light-secondary"
-              >
+              <GlassButton variant="primary" size="md" onClick={handleRetryPayment} className="sm:ml-auto">
                 Retry Payment Now
-              </button>
+              </GlassButton>
             </div>
           </section>
         )}
 
         {items.length === 0 ? (
-          <div className="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-12 flex flex-col items-center text-center gap-4">
+          <div className="glass-card rounded-2xl p-10 sm:p-12 flex flex-col items-center text-center gap-4">
             <h2 className="font-headline text-headline-md">Your Bag is Empty</h2>
             <p className="font-body text-body-md text-light-on-surface-variant max-w-md">
               Explore Nepal Rudraksh beads, untreated Jyotish Sapphires, Crystal bracelets, and consecrated Yantras.
             </p>
-            <button
-              type="button"
-              onClick={() => navigate('shop')}
-              className="rounded-full bg-light-primary text-light-on-primary px-6 py-3 font-label text-label-lg"
-            >
+            <GlassButton variant="primary" size="lg" onClick={() => navigate('shop')}>
               Explore Shop
-            </button>
+            </GlassButton>
           </div>
         ) : (
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
             {/* Left Column: Cart Lines + Guest/OTP + Address + Payment Method */}
-            <div className="lg:col-span-8 flex flex-col gap-6">
+            <div className="lg:col-span-8 flex flex-col gap-6 min-w-0">
               {/* Line Items */}
               <section className="flex flex-col gap-3">
                 {items.map(({ item, prod }) => {
@@ -602,18 +574,18 @@ export const CartCheckoutPage: React.FC = () => {
                   return (
                     <article
                       key={item.lineId}
-                      className="rounded-xl bg-light-surface border border-light-outline-variant p-5 flex flex-col sm:flex-row sm:items-center gap-4"
+                      className="glass-card rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-4"
                     >
                       <SmartImage
                         imageKey={item.imageKey}
                         alt={`${prod.name} ${item.variantLabel}`}
-                        className="w-20 h-20 rounded-lg object-cover shrink-0 cursor-pointer"
+                        className="w-20 h-20 rounded-xl object-cover shrink-0 cursor-pointer border border-white/70"
                       />
                       <div className="flex-1 min-w-0">
                         <button
                           type="button"
                           onClick={() => navigate('product', { productId: prod.id })}
-                          className="font-title text-title-md text-light-on-surface hover:text-light-primary text-left"
+                          className="font-title text-title-md text-light-on-surface hover:text-light-primary text-left cursor-pointer"
                         >
                           {prod.name}
                         </button>
@@ -621,7 +593,7 @@ export const CartCheckoutPage: React.FC = () => {
                           Variant: <strong>{item.variantLabel}</strong> · SKU:{' '}
                           <span className="font-mono text-mono-sm text-light-primary">{item.sku}</span>
                         </p>
-                        <p className="font-mono text-mono-sm text-light-on-surface-variant mt-0.5">
+                        <p className="font-mono text-mono-sm text-light-on-surface-variant mt-0.5 tabular-nums">
                           Unit: {formatINR(item.unitPrice)}
                           {item.unitMrp > item.unitPrice && (
                             <span className="line-through ml-2">{formatINR(item.unitMrp)}</span>
@@ -630,14 +602,14 @@ export const CartCheckoutPage: React.FC = () => {
                         </p>
                       </div>
 
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center justify-between sm:justify-end gap-3">
                         {!useBuyNowMode && (
-                          <div className="inline-flex items-center border border-light-outline-variant rounded-full bg-light-surface-container-low">
+                          <div className="inline-flex items-center glass-subtle rounded-full p-0.5">
                             <button
                               type="button"
                               onClick={() => updateCartQuantity(item.lineId, -1)}
                               aria-label="Decrease quantity"
-                              className="px-3 py-1 font-mono text-mono-md hover:bg-light-surface rounded-l-full"
+                              className="w-8 h-8 rounded-full font-mono text-mono-md hover:bg-white/80 cursor-pointer"
                             >
                               -
                             </button>
@@ -648,35 +620,36 @@ export const CartCheckoutPage: React.FC = () => {
                               value={item.quantity}
                               onChange={(e) => setCartQuantityDirect(item.lineId, Number(e.target.value) || 1)}
                               aria-label="Direct quantity"
-                              className="w-12 text-center font-mono text-mono-md tabular-nums bg-transparent focus:outline-none"
+                              className="w-11 text-center font-mono text-mono-md tabular-nums bg-transparent focus:outline-none"
                             />
                             <button
                               type="button"
                               onClick={() => updateCartQuantity(item.lineId, 1)}
                               aria-label="Increase quantity"
-                              className="px-3 py-1 font-mono text-mono-md hover:bg-light-surface rounded-r-full"
+                              className="w-8 h-8 rounded-full font-mono text-mono-md hover:bg-white/80 cursor-pointer"
                             >
                               +
                             </button>
                           </div>
                         )}
                         {useBuyNowMode && (
-                          <span className="font-mono text-mono-md tabular-nums px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant">
+                          <span className="font-mono text-mono-md tabular-nums px-3 py-1 glass-subtle rounded-full">
                             Qty: {item.quantity}
                           </span>
                         )}
-                        <span className="font-mono text-mono-md tabular-nums w-24 text-right font-semibold">
+                        <span className="font-mono text-mono-md tabular-nums min-w-[82px] text-right font-semibold">
                           {formatINR(item.unitPrice * item.quantity)}
                         </span>
                         {!useBuyNowMode && (
-                          <button
-                            type="button"
+                          <GlassButton
+                            variant="ghost"
+                            size="icon"
                             onClick={() => removeFromCart(item.lineId)}
                             aria-label="Remove item"
-                            className="text-light-on-surface-variant hover:text-error"
+                            className="hover:!text-error"
                           >
                             <span className="material-symbols-outlined text-title-md">delete_outline</span>
-                          </button>
+                          </GlassButton>
                         )}
                       </div>
                     </article>
@@ -685,22 +658,18 @@ export const CartCheckoutPage: React.FC = () => {
               </section>
 
               {/* Step 1: Customer Identity & Google 5% / Mobile OTP */}
-              <section className="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-5">
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant pb-3">
+              <section className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-light-outline-variant/60 pb-3">
                   <div>
-                    <span className="font-label text-label-sm text-light-primary uppercase">Step 1 · Guest or Signed-In</span>
+                    <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">Step 1 · Guest or Signed-In</span>
                     <h2 className="font-headline text-headline-md text-light-on-surface">Customer Details &amp; OTP</h2>
                   </div>
                   {profile.authProvider !== 'Google OAuth' ? (
-                    <button
-                      type="button"
-                      onClick={signInWithGoogle}
-                      className="rounded-full border border-light-primary bg-light-primary-container text-light-on-primary-container px-4 py-2 font-label text-label-sm hover:bg-light-primary hover:text-light-on-primary transition-colors whitespace-nowrap"
-                    >
-                      Sign in with Google · Unlock 5% First Sign-in Discount
-                    </button>
+                    <GlassButton variant="outline" size="sm" onClick={signInWithGoogle}>
+                      Sign in with Google · 5% First Offer
+                    </GlassButton>
                   ) : (
-                    <span className="rounded-full bg-success/15 text-success px-3 py-1 font-label text-label-sm">
+                    <span className="rounded-full bg-success/15 border border-success/25 text-success px-3 py-1 font-label text-label-sm">
                       Google OAuth Signed In {profile.googleFirstDiscountEligible ? '· 5% Discount Active' : ''}
                     </span>
                   )}
@@ -711,77 +680,67 @@ export const CartCheckoutPage: React.FC = () => {
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <label className="flex flex-col gap-1.5">
-                    <span className="font-label text-label-sm">Full Name *</span>
-                    <input
-                      type="text"
-                      value={customerName}
-                      onChange={(e) => setCustomerName(e.target.value)}
-                      placeholder="e.g. Aarav Kulkarni"
-                      className="rounded-md border border-light-outline-variant px-3.5 py-2.5 font-body text-body-md"
-                    />
-                  </label>
-                  <label className="flex flex-col gap-1.5">
-                    <span className="font-label text-label-sm">Email Address (for GST Invoice) *</span>
-                    <input
-                      type="email"
-                      value={customerEmail}
-                      onChange={(e) => setCustomerEmail(e.target.value)}
-                      placeholder="name@example.com"
-                      className="rounded-md border border-light-outline-variant px-3.5 py-2.5 font-body text-body-md"
-                    />
-                  </label>
+                  <GlassInput
+                    label="Full Name *"
+                    type="text"
+                    value={customerName}
+                    onChange={(e) => setCustomerName(e.target.value)}
+                    placeholder="e.g. Aarav Kulkarni"
+                  />
+                  <GlassInput
+                    label="Email Address (for GST Invoice) *"
+                    type="email"
+                    value={customerEmail}
+                    onChange={(e) => setCustomerEmail(e.target.value)}
+                    placeholder="name@example.com"
+                  />
                 </div>
 
-                <div className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-3">
+                <div className="glass-subtle rounded-xl p-4 flex flex-col gap-3">
                   <div className="flex flex-col sm:flex-row sm:items-end gap-3">
-                    <label className="flex-1 flex flex-col gap-1">
-                      <span className="font-label text-label-sm">Mobile Number (10-digit India) *</span>
-                      <input
-                        type="tel"
-                        value={customerPhone}
-                        onChange={(e) => {
-                          setCustomerPhone(e.target.value);
-                          setOtpVerified(false);
-                        }}
-                        placeholder="+91 98765 43210"
-                        className="rounded-md border border-light-outline-variant bg-light-surface px-3.5 py-2 font-mono text-mono-md"
-                      />
-                    </label>
+                    <GlassInput
+                      label="Mobile Number (10-digit India) *"
+                      type="tel"
+                      value={customerPhone}
+                      onChange={(e) => {
+                        setCustomerPhone(e.target.value);
+                        setOtpVerified(false);
+                      }}
+                      placeholder="+91 98765 43210"
+                      containerClassName="flex-1"
+                      className="font-mono"
+                    />
                     {!otpVerified && (
-                      <button
-                        type="button"
+                      <GlassButton
+                        variant="outline"
+                        size="md"
                         disabled={resendTimer > 0}
                         onClick={handleSendOtp}
-                        className="rounded-full border border-light-primary text-light-primary px-5 py-2 font-label text-label-sm hover:bg-light-primary-container disabled:opacity-50 whitespace-nowrap"
                       >
                         {resendTimer > 0 ? `Resend in ${resendTimer}s` : otpSent ? 'Resend OTP' : 'Send OTP'}
-                      </button>
+                      </GlassButton>
                     )}
                     {otpVerified && (
-                      <span className="rounded-full bg-success/15 text-success px-4 py-2 font-label text-label-sm whitespace-nowrap">
+                      <span className="rounded-full bg-success/15 border border-success/25 text-success px-4 py-2 font-label text-label-sm whitespace-nowrap">
                         OTP Verified
                       </span>
                     )}
                   </div>
 
                   {otpSent && !otpVerified && (
-                    <div className="flex flex-wrap items-center gap-2 pt-1">
-                      <input
+                    <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-1">
+                      <GlassInput
                         type="text"
                         maxLength={4}
                         value={otpCode}
                         onChange={(e) => setOtpCode(e.target.value)}
                         placeholder="Enter 4-digit OTP (1234)"
-                        className="w-52 rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-mono text-mono-md"
+                        containerClassName="flex-1 sm:w-52 sm:flex-none"
+                        className="font-mono"
                       />
-                      <button
-                        type="button"
-                        onClick={handleVerifyOtp}
-                        className="rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-label text-label-sm"
-                      >
+                      <GlassButton variant="primary" size="md" onClick={handleVerifyOtp}>
                         Verify OTP
-                      </button>
+                      </GlassButton>
                     </div>
                   )}
                   {otpMessage && (
@@ -793,128 +752,111 @@ export const CartCheckoutPage: React.FC = () => {
               </section>
 
               {/* Step 2: Shipping & Billing + 6-digit PIN Check */}
-              <section className="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant pb-3">
+              <section className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant/60 pb-3">
                   <div>
-                    <span className="font-label text-label-sm text-light-primary uppercase">Step 2 · Insured Delivery</span>
+                    <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">Step 2 · Insured Delivery</span>
                     <h2 className="font-headline text-headline-md text-light-on-surface">Shipping &amp; Billing Address</h2>
                   </div>
                   {addresses.length > 0 && (
                     <div className="flex flex-wrap gap-2">
                       {addresses.map((addr) => (
-                        <button
+                        <GlassButton
                           key={addr.id}
-                          type="button"
+                          size="xs"
+                          variant={pincode === addr.pincode && street === addr.street ? 'primary' : 'secondary'}
                           onClick={() => handleSelectSavedAddress(addr.id)}
-                          className={`rounded-full px-3 py-1 font-label text-label-sm border ${
-                            pincode === addr.pincode && street === addr.street
-                              ? 'border-light-primary bg-light-primary-container text-light-primary'
-                              : 'border-light-outline-variant text-light-on-surface-variant'
-                          }`}
                         >
                           Use {addr.label} ({addr.pincode})
-                        </button>
+                        </GlassButton>
                       ))}
                     </div>
                   )}
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-4 items-end">
-                  <label className="sm:col-span-5 flex flex-col gap-1.5">
-                    <span className="font-label text-label-sm">6-Digit Delivery PIN Code *</span>
+                  <div className="sm:col-span-5 flex flex-col gap-1.5">
+                    <span className="font-label text-label-sm text-light-on-surface">6-Digit Delivery PIN Code *</span>
                     <div className="flex gap-2">
-                      <input
+                      <GlassInput
                         type="text"
                         maxLength={6}
                         value={pincode}
                         onChange={(e) => handleCheckPin(e.target.value)}
                         placeholder="e.g. 110001"
-                        className="flex-1 rounded-md border border-light-outline-variant px-3.5 py-2.5 font-mono text-mono-md tabular-nums"
+                        containerClassName="flex-1"
+                        className="font-mono tabular-nums"
                       />
-                      <button
-                        type="button"
-                        onClick={() => handleCheckPin(pincode)}
-                        className="rounded-md border border-light-primary text-light-primary px-4 py-2 font-label text-label-sm hover:bg-light-primary-container"
-                      >
-                        Check PIN
-                      </button>
+                      <GlassButton variant="outline" size="md" rounded="xl" onClick={() => handleCheckPin(pincode)}>
+                        Check
+                      </GlassButton>
                     </div>
-                  </label>
-                  <label className="sm:col-span-4 flex flex-col gap-1.5">
-                    <span className="font-label text-label-sm">City *</span>
-                    <input
-                      type="text"
-                      value={city}
-                      onChange={(e) => setCity(e.target.value)}
-                      className="rounded-md border border-light-outline-variant px-3.5 py-2.5 font-body text-body-md"
-                    />
-                  </label>
-                  <label className="sm:col-span-3 flex flex-col gap-1.5">
-                    <span className="font-label text-label-sm">State (GST Place of Supply)</span>
-                    <select
-                      value={stateCode}
-                      onChange={(e) => {
-                        const sel = INDIAN_STATES.find((s) => s.code === e.target.value);
-                        setStateCode(e.target.value);
-                        if (sel) setStateName(sel.name);
-                      }}
-                      className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2.5 font-body text-body-md"
-                    >
-                      {INDIAN_STATES.map((s) => (
-                        <option key={s.code} value={s.code}>
-                          {s.name} ({s.code})
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                  </div>
+                  <GlassInput
+                    label="City *"
+                    type="text"
+                    value={city}
+                    onChange={(e) => setCity(e.target.value)}
+                    containerClassName="sm:col-span-4"
+                  />
+                  <GlassSelect
+                    label="State (GST Place)"
+                    value={stateCode}
+                    onChange={(e) => {
+                      const sel = INDIAN_STATES.find((s) => s.code === e.target.value);
+                      setStateCode(e.target.value);
+                      if (sel) setStateName(sel.name);
+                    }}
+                    containerClassName="sm:col-span-3"
+                  >
+                    {INDIAN_STATES.map((s) => (
+                      <option key={s.code} value={s.code}>
+                        {s.name} ({s.code})
+                      </option>
+                    ))}
+                  </GlassSelect>
                 </div>
 
                 <div
-                  className={`rounded-lg px-4 py-2.5 font-body text-body-md ${
-                    pinResult.serviceable ? 'bg-success/10 text-success' : 'bg-error/10 text-error'
+                  className={`rounded-xl px-4 py-2.5 font-body text-body-md border ${
+                    pinResult.serviceable ? 'bg-success/10 border-success/25 text-success' : 'bg-error/10 border-error/25 text-error'
                   }`}
                 >
                   {pinResult.message} · {pinResult.serviceable && `${pinResult.courierName} · COD ${pinResult.codAvailable ? 'Available' : 'Unavailable'}`}
                 </div>
 
-                <label className="flex flex-col gap-1.5">
-                  <span className="font-label text-label-sm">House / Street / Landmark *</span>
-                  <input
-                    type="text"
-                    value={street}
-                    onChange={(e) => setStreet(e.target.value)}
-                    className="rounded-md border border-light-outline-variant px-3.5 py-2.5 font-body text-body-md"
-                  />
-                </label>
+                <GlassInput
+                  label="House / Street / Landmark *"
+                  type="text"
+                  value={street}
+                  onChange={(e) => setStreet(e.target.value)}
+                />
 
-                <label className="flex items-center gap-2 font-body text-body-md text-light-on-surface-variant">
+                <label className="flex items-center gap-2 font-body text-body-md text-light-on-surface-variant cursor-pointer">
                   <input
                     type="checkbox"
                     checked={billingSameAsShipping}
                     onChange={(e) => setBillingSameAsShipping(e.target.checked)}
-                    className="rounded border-light-outline text-light-primary"
+                    className="w-4 h-4 rounded border-light-outline text-light-primary"
                   />
                   <span>Billing address same as shipping address</span>
                 </label>
 
                 {!billingSameAsShipping && (
-                  <label className="flex flex-col gap-1.5">
-                    <span className="font-label text-label-sm">Billing Street, City &amp; PIN</span>
-                    <input
-                      type="text"
-                      value={billingAddress}
-                      onChange={(e) => setBillingAddress(e.target.value)}
-                      placeholder="Full billing address for GST Invoice"
-                      className="rounded-md border border-light-outline-variant px-3.5 py-2.5 font-body text-body-md"
-                    />
-                  </label>
+                  <GlassInput
+                    label="Billing Street, City &amp; PIN"
+                    type="text"
+                    value={billingAddress}
+                    onChange={(e) => setBillingAddress(e.target.value)}
+                    placeholder="Full billing address for GST Invoice"
+                  />
                 )}
               </section>
 
               {/* Step 3: Payment Methods (India) */}
-              <section className="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4">
-                <div className="border-b border-light-outline-variant pb-3">
-                  <span className="font-label text-label-sm text-light-primary uppercase">Step 3 · Encrypted Gateway</span>
+              <section className="glass-card rounded-2xl p-5 sm:p-6 flex flex-col gap-4">
+                <div className="border-b border-light-outline-variant/60 pb-3">
+                  <span className="font-label text-label-sm text-light-primary uppercase tracking-wider">Step 3 · Encrypted Gateway</span>
                   <h2 className="font-headline text-headline-md text-light-on-surface">Payment Method</h2>
                 </div>
 
@@ -937,10 +879,10 @@ export const CartCheckoutPage: React.FC = () => {
                       type="button"
                       disabled={m.disabled}
                       onClick={() => setPaymentMethod(m.id)}
-                      className={`rounded-xl border p-4 text-left flex flex-col gap-1 transition-colors ${
+                      className={`rounded-xl border p-4 text-left flex flex-col gap-1 transition-all cursor-pointer ${
                         paymentMethod === m.id
-                          ? 'border-light-primary bg-light-primary-container'
-                          : 'border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low'
+                          ? 'border-light-primary bg-light-primary-container/90 shadow-md'
+                          : 'glass-subtle hover:border-light-primary/50'
                       } disabled:opacity-45 disabled:cursor-not-allowed`}
                     >
                       <span className="font-title text-title-md text-light-on-surface">{m.label}</span>
@@ -950,12 +892,12 @@ export const CartCheckoutPage: React.FC = () => {
                 </div>
 
                 {paymentMethod !== 'COD' && (
-                  <label className="flex items-center gap-2 font-mono text-mono-sm text-light-on-surface-variant pt-1">
+                  <label className="flex items-center gap-2 font-mono text-mono-sm text-light-on-surface-variant pt-1 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={simulateFailure}
                       onChange={(e) => setSimulateFailure(e.target.checked)}
-                      className="rounded border-light-outline"
+                      className="w-4 h-4 rounded border-light-outline"
                     />
                     <span>QA Demo: Simulate Gateway Timeout / Failure (tests order hold &amp; payment retry)</span>
                   </label>
@@ -964,24 +906,21 @@ export const CartCheckoutPage: React.FC = () => {
             </div>
 
             {/* Right Column: Order Summary, Coupon & GST Breakdown */}
-            <aside className="lg:col-span-4 rounded-xl bg-light-surface-container-low border border-light-outline-variant p-6 flex flex-col gap-5 sticky top-24">
+            <aside className="lg:col-span-4 glass-card-elevated rounded-2xl p-5 sm:p-6 flex flex-col gap-5 lg:sticky lg:top-24">
               <h2 className="font-headline text-headline-md text-light-on-surface">Order &amp; Tax Summary</h2>
 
               <div className="flex gap-2">
-                <input
+                <GlassInput
                   type="text"
                   value={couponInput}
                   onChange={(e) => setCouponInput(e.target.value)}
-                  placeholder="COSMOS10 / RUDRA15 / FREESHIP"
-                  className="flex-1 rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-mono text-mono-sm uppercase"
+                  placeholder="COSMOS10 / RUDRA15"
+                  containerClassName="flex-1"
+                  className="font-mono text-mono-sm uppercase"
                 />
-                <button
-                  type="button"
-                  onClick={handleApplyCoupon}
-                  className="rounded-md border border-light-primary text-light-primary px-4 py-2 font-label text-label-sm hover:bg-light-primary-container"
-                >
+                <GlassButton variant="outline" size="md" rounded="xl" onClick={handleApplyCoupon}>
                   Apply
-                </button>
+                </GlassButton>
               </div>
               {couponError && <p className="font-body text-body-md text-error">{couponError}</p>}
               {activeCoupon && (
@@ -990,14 +929,14 @@ export const CartCheckoutPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setAppliedCode(null)}
-                    className="underline text-light-on-surface-variant"
+                    className="underline text-light-on-surface-variant cursor-pointer"
                   >
                     Remove
                   </button>
                 </div>
               )}
 
-              <div className="border-t border-light-outline-variant pt-4 flex flex-col gap-2 font-body text-body-md">
+              <div className="border-t border-light-outline-variant/60 pt-4 flex flex-col gap-2 font-body text-body-md">
                 <div className="flex justify-between">
                   <span className="text-light-on-surface-variant">Subtotal ({items.reduce((s, x) => s + x.item.quantity, 0)} items)</span>
                   <span className="font-mono tabular-nums">{formatINR(subtotal)}</span>
@@ -1027,7 +966,7 @@ export const CartCheckoutPage: React.FC = () => {
                   </div>
                 )}
 
-                <div className="rounded-lg bg-light-surface border border-light-outline-variant p-3 mt-1 text-body-md flex flex-col gap-1">
+                <div className="glass-subtle rounded-xl p-3 mt-1 text-body-md flex flex-col gap-1">
                   <div className="flex justify-between text-light-on-surface-variant">
                     <span>Taxable Value</span>
                     <span className="font-mono tabular-nums">{formatINR(gst.baseValue)}</span>
@@ -1045,34 +984,32 @@ export const CartCheckoutPage: React.FC = () => {
                   )}
                 </div>
 
-                <div className="flex justify-between border-t border-light-outline-variant pt-3 mt-1 font-title text-title-lg">
+                <div className="flex justify-between border-t border-light-outline-variant/60 pt-3 mt-1 font-title text-title-lg">
                   <span>Final Payable</span>
                   <span className="font-mono tabular-nums">{formatINR(totalPayable)}</span>
                 </div>
               </div>
 
               {checkoutError && (
-                <div className="rounded-lg bg-error/10 border border-error/30 p-3 font-body text-body-md text-error">
+                <div className="rounded-xl bg-error/10 border border-error/30 p-3 font-body text-body-md text-error">
                   {checkoutError}
                 </div>
               )}
 
-              <button
-                type="button"
-                disabled={isPlacing}
+              <GlassButton
+                variant="primary"
+                size="lg"
+                fullWidth
+                loading={isPlacing}
                 onClick={handleCheckout}
-                className="w-full rounded-full bg-light-primary text-light-on-primary py-3.5 font-label text-label-lg hover:bg-light-secondary transition-colors disabled:opacity-50"
+                className="tabular-nums"
               >
-                {isPlacing ? 'Processing Order...' : `Place Certified Order (${formatINR(totalPayable)})`}
-              </button>
+                Place Certified Order ({formatINR(totalPayable)})
+              </GlassButton>
 
-              <button
-                type="button"
-                onClick={() => navigate('shop')}
-                className="w-full rounded-full border border-light-outline-variant py-2.5 font-label text-label-sm hover:bg-light-surface transition-colors"
-              >
+              <GlassButton variant="secondary" size="md" fullWidth onClick={() => navigate('shop')}>
                 Continue Shopping
-              </button>
+              </GlassButton>
             </aside>
           </div>
         )}

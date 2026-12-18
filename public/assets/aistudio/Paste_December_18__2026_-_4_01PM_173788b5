@@ -1,0 +1,1065 @@
+# MASTER EXECUTION PROMPT — ASTROLOGICAL SOLUTIONS
+## Complete PRD Implementation, Existing Codebase Integration, Full Frontend Completion & Advanced 3D Experience
+
+You are now acting as a **Senior Full-Stack Engineer, Principal Frontend Architect, Backend Integration Engineer, 3D/WebGL Specialist, QA Automation Engineer and Product Designer**.
+
+Your task is to complete the existing **AstroLogical Solutions / ASTROVIDYA** platform using the supplied **AstroLogical Solutions Consolidated PRD v3.0 (33 pages)** and the original production repository.
+
+This is an implementation assignment, NOT just a design exercise, NOT just an audit, and NOT a proposal.
+
+You must inspect the existing code, understand how the application works, implement all applicable requirements, connect the frontend to the existing backend, preserve working features, and thoroughly test the resulting application.
+
+---
+
+# 1. PROJECT SOURCE OF TRUTH
+
+### Original production repository — EXISTING BACKEND AND FRONTEND REFERENCE
+
+https://github.com/coder911i/man98909ACWT
+
+Production website:
+
+https://man98909acwt.vercel.app/
+
+### Current AI Studio frontend repository
+
+https://github.com/coder911i/manfro
+
+Current AI Studio source commit:
+
+`d38ee90cb7119c36fe30fab2e5dee1a082387281`
+
+### Primary specification
+
+Use the attached:
+
+**AstroLogical Solutions — Complete PRD & Scope of Work — Version 3.0 — 14 December 2026**
+
+The PRD is the authoritative specification for this assignment.
+
+Do not replace its requirements with your own interpretation.
+
+---
+
+# 2. FIRST: UNDERSTAND BOTH CODEBASES COMPLETELY
+
+Before modifying anything, inspect both projects.
+
+## Original production repository
+
+Read and understand:
+
+- Complete frontend source code.
+- Complete backend source code.
+- Existing React components and page structure.
+- Existing routes and navigation.
+- API route definitions.
+- Authentication and authorization.
+- Database schema and Prisma models.
+- Product and category structure.
+- Cart and checkout implementation.
+- Order and payment processing.
+- Shipping and Shiprocket integration.
+- Invoice generation.
+- Admin functionality.
+- Consultation management.
+- Product-on-Demand functionality.
+- WhatsApp integration.
+- Existing third-party integrations.
+- Environment variable requirements.
+- Existing error handling and validation.
+
+Pay particular attention to:
+
+- `frontend/src/App.js`
+- `frontend/src/pages/`
+- `frontend/src/components/`
+- `frontend/src/components/Header/MenuData.js`
+- `backend/src/routes/`
+- `backend/prisma/schema.prisma`
+
+Do not assume a feature is missing merely because it is implemented differently from the AI Studio version.
+
+Identify what already works, what needs improvement, and what is genuinely missing.
+
+## AI Studio repository
+
+Inspect the complete current frontend, including:
+
+- Every existing page.
+- Every component.
+- Routing.
+- StoreContext and state management.
+- Existing API client.
+- Seed data and mock data.
+- Existing 3D scenes.
+- Admin interfaces.
+- Customer interfaces.
+- Assets and styles.
+- Responsive layouts.
+
+The current AI Studio application may contain simulated data, localStorage-based state and placeholder interactions.
+
+Identify these carefully. They must not be mistaken for production functionality.
+
+---
+
+# 3. CRITICAL ARCHITECTURE AND SAFETY RULES
+
+These instructions are mandatory.
+
+### Existing backend is protected.
+
+The original repository is the source of truth for backend functionality.
+
+1. Reuse its existing Node.js/Express backend.
+2. Reuse its existing database and Prisma models.
+3. Reuse existing API routes and business logic.
+4. Connect the new frontend to the real backend.
+5. Preserve existing authentication, payment, order and shipping workflows.
+6. Do not create a second backend.
+7. Do not replace MySQL or Prisma.
+8. Do not invent API endpoints.
+9. Do not replace working production functionality with mock implementations.
+10. Do not delete existing routes, features, components or database fields just to simplify the new frontend.
+11. Do not change backend business logic merely to make the new UI easier to implement.
+12. Do not expose secrets, API keys, payment credentials or private environment variables in frontend code.
+
+If a backend modification is genuinely necessary for a PRD requirement:
+
+- First identify the exact limitation.
+- Explain the proposed change.
+- Keep it minimal and backward-compatible.
+- Never silently rewrite an existing working backend feature.
+- Clearly document any required backend change for separate approval.
+
+### Frontend integration
+
+The target frontend must use actual API responses and actual backend operations.
+
+Do not leave production screens dependent on:
+
+- Hardcoded sample products.
+- Fake customers.
+- Seeded orders.
+- Simulated payment success.
+- Fake inventory.
+- LocalStorage pretending to be a database.
+- Placeholder admin actions.
+- Mock authentication.
+- Fake tracking information.
+
+Local state may be used for temporary UI interactions, but persistent business data must be handled through the real backend.
+
+If an API or third-party credential is unavailable, implement the integration interface and correct error/loading states, document the missing dependency, and do not pretend the integration is working.
+
+---
+
+# 4. IMPLEMENT THE COMPLETE PRD — REQUIREMENT BY REQUIREMENT
+
+Create a requirement traceability matrix from the complete 33-page PRD.
+
+Every requirement must be marked:
+
+- Already implemented and verified.
+- Needs improvement.
+- New implementation required.
+- Blocked by external dependency.
+- Not applicable, with a reason.
+
+Do not mark a feature complete simply because a screen exists.
+
+It is complete only when its expected functionality has been implemented and tested.
+
+## A. Homepage and discovery — R01 to R11
+
+Implement all 11 requirements.
+
+### R01 — Hero Banner
+- Premium brand-focused hero.
+- Genuine brand/product photography.
+- Strong headline and description.
+- Explore Products and Shop Now CTAs.
+- Responsive desktop, tablet and mobile layouts.
+- Optional lazy-loaded Three.js scene.
+- Admin-editable banner, text, images and links.
+
+### R02 — Navigation
+Use the PRD's exact primary navigation order:
+
+Home, Shop, Astrology, Numerology, Vastu, About Us, Contact Us, My Account, Cart.
+
+Include:
+- Sticky desktop navigation.
+- Mobile navigation drawer.
+- Six-category Shop menu.
+- Live cart count.
+- Active-page indication.
+- Keyboard accessibility.
+- Correct navigation on every page.
+
+### R03 — Shop by Category
+
+Display the six PRD categories:
+
+1. Rudraksh
+2. Gemstones
+3. Crystals
+4. Bracelets
+5. Pooja Essentials
+6. Sacred Devotional Mist
+
+Preserve all existing production categories and subcategories. Do not delete or flatten the original catalogue.
+
+### R04 — Best Sellers
+- Real order-based or admin-curated products.
+- Actual product images, prices and stock.
+- Real ratings only.
+- Functional Add to Cart.
+- Variant selection where required.
+
+### R05 — New Arrivals
+- New Arrival badge.
+- Real product data.
+- Admin-managed status and ordering.
+- Correct product links.
+
+### R06 — Featured Products
+Implement all four featured groups:
+
+- Premium Rudraksh.
+- Special Gemstone Bracelets.
+- Exclusive Pooja Products.
+- AMMOGH Premium Collection.
+
+Include premium visual presentation, optional 3D product spotlight and admin controls.
+
+Display AMMOGH exactly as supplied by the brand.
+
+### R07 — Consultation Section
+Display four services:
+
+- Astrology.
+- Numerology.
+- Mobile Numerology.
+- Vastu.
+
+Each must lead to a functional booking/enquiry flow.
+
+### R08 — Customer Reviews
+- Actual customer reviews.
+- Real ratings and calculated averages.
+- Verified Purchase only for qualifying completed orders.
+- Admin moderation.
+- No fabricated reviews.
+
+### R09 — Why Choose Us
+- Editable trust points.
+- Approved business claims only.
+- Responsive layout.
+- Admin visibility controls.
+
+### R10 — WhatsApp Support
+- Floating WhatsApp button on all storefront pages.
+- Correct pre-filled messages.
+- Product, order, payment and consultation enquiry support.
+- Mobile-safe placement.
+- Configurable support number and message.
+
+### R11 — Newsletter
+- Email validation.
+- Consent capture.
+- Duplicate handling.
+- Success/error messages.
+- Provider integration.
+- Unsubscribe support.
+- Admin subscriber viewing/export.
+
+---
+
+## B. Product catalogue and product detail — all 18 features
+
+All 18 features in PRD Section 05 must be operational.
+
+### Standard product features
+
+1. Product specifications.
+2. MRP, selling price and discount calculation.
+3. Stock availability.
+4. Variant selection.
+5. Quantity selector.
+6. Add to Cart.
+7. Buy Now.
+8. Wishlist.
+9. Customer reviews.
+10. Related products.
+11. Delivery estimate using PIN code and Shiprocket.
+
+### Specialised product features
+
+12. Mukhi selection from 1 to 24.
+13. Bead size selection.
+14. Bracelet size selection, including custom size.
+15. Authenticity information.
+16. Certificate availability and downloads.
+17. Origin and material details.
+18. Real product images and galleries.
+
+Important implementation rules:
+
+- Each variant must have its own SKU, price, stock and image.
+- Changing a variant must update all relevant product information.
+- Selected variants must remain consistent through Cart, Checkout and Order Details.
+- Out-of-stock combinations must not be purchasable.
+- Custom bracelet measurements must reach fulfilment notes.
+- Certificate information must only appear when a real certificate exists.
+- Never invent authenticity, material, origin or quality claims.
+- Hide empty specifications.
+- Implement zoom, thumbnails and mobile swipe galleries.
+- Use compressed, optimised images.
+
+Mandatory product test:
+
+Select a 5 Mukhi Rudraksh, choose 8 mm bead size, set quantity and add it to cart.
+
+Verify that the correct image, price, SKU, stock and selected variant appear consistently in:
+
+Product Page → Cart → Checkout → Order Details.
+
+Repeat for other relevant variant types.
+
+---
+
+## C. Cart and checkout
+
+Implement:
+
+- Add/remove products.
+- Increase/decrease quantity.
+- Variant display.
+- Coupon application and removal.
+- Subtotal.
+- Discount.
+- Tax.
+- Shipping charges.
+- Final payable amount.
+- PIN-code delivery estimate.
+- Guest cart persistence.
+- Cart merging after login.
+- Stock and price revalidation.
+- Continue Shopping.
+- Proceed to Checkout.
+
+Checkout must support:
+
+- Guest checkout.
+- Optional Google sign-in.
+- Customer name, mobile and email.
+- Mobile OTP verification.
+- Shipping and billing addresses.
+- Billing-same-as-shipping option.
+- Saved addresses.
+- PIN-code validation.
+- State and city selection.
+- GST place-of-supply logic.
+- Order summary.
+- Coupon and shipping calculation.
+- Duplicate-click protection.
+- Stock locking and order creation.
+- First Google sign-in 5% discount, according to the existing business rules.
+
+No forced account creation.
+
+---
+
+## D. Payments, refunds and receipts
+
+Support the payment methods available through the actual configured gateway:
+
+- UPI.
+- Google Pay.
+- PhonePe.
+- Debit and credit cards.
+- Net banking.
+- Supported wallets.
+- Cash on Delivery.
+
+Implement:
+
+- Payment success state.
+- Payment failure state.
+- Secure retry.
+- Duplicate payment protection.
+- Verified gateway callbacks.
+- Webhook reconciliation.
+- Payment logs.
+- Full and partial refunds.
+- Refund status.
+- Downloadable receipts.
+- GST invoice access.
+
+Never simulate a successful payment.
+
+Never store sensitive card information.
+
+---
+
+## E. Customer account and dashboard
+
+Implement the complete customer experience:
+
+- Profile.
+- Google OAuth/mobile OTP login.
+- My Orders.
+- Order Details.
+- Live tracking where supported.
+- Download Invoice.
+- Wishlist.
+- Saved Addresses.
+- Return requests.
+- Replacement requests.
+- Cancellation requests.
+- Refund Status.
+- Customer Support.
+- Consultation History.
+- Rescheduling.
+- Feedback.
+- Session management.
+- Logout from all devices where supported.
+- Suspicious-login protection.
+
+Every action must connect to the appropriate real backend operation.
+
+---
+
+## F. Orders, shipping, invoices and returns
+
+Implement the complete order lifecycle:
+
+Order Placed → Order Confirmed → Processing → Packed → Shipped → Out for Delivery → Delivered.
+
+Connect existing Shiprocket capabilities for:
+
+- PIN-code serviceability.
+- Shipping rates.
+- Order push.
+- Courier selection.
+- AWB number.
+- Shipping label.
+- Pickup scheduling.
+- Tracking.
+
+Implement:
+
+- GST-compliant PDF invoices using approved business details.
+- Customer/admin invoice download.
+- Admin order status management.
+- Order notes.
+- Bulk actions.
+- Search and filters.
+- Print labels.
+- Returns and replacements.
+- Cancellation.
+- Refund rules.
+- Stock restoration.
+- Configurable shipping fallback rules.
+
+Custom product details and bracelet sizes must be retained throughout fulfilment.
+
+---
+
+## G. Notifications, support and WhatsApp chatbot
+
+Implement notifications for:
+
+- Order confirmation.
+- Payment confirmation.
+- Shipping.
+- Out for delivery.
+- Delivery completion.
+- Refunds.
+- Returns.
+- Consultation confirmation.
+- Consultation reminders.
+- OTP.
+
+Channels: Email, SMS and WhatsApp, depending on configured provider availability.
+
+Implement:
+
+- Admin-managed FAQs.
+- Contact form.
+- Support tickets.
+- Ticket replies.
+- Ticket status.
+- Order linking.
+- Floating WhatsApp support.
+- WhatsApp chatbot for product, order, payment and consultation enquiries.
+
+Respect Meta template approval and SMS/DLT requirements. Clearly document unavailable provider credentials.
+
+---
+
+## H. Vaidik Vidhya consultation booking
+
+Implement a complete workflow separate from ordinary product shopping.
+
+Four services:
+
+- Astrology.
+- Numerology.
+- Mobile Numerology.
+- Vastu.
+
+Implement:
+
+- Consultant profiles.
+- Name, photo, expertise, languages and experience.
+- Service descriptions.
+- Duration and pricing.
+- Call/video/in-person mode.
+- Admin-defined time slots.
+- Blocked dates.
+- Slot capacity.
+- Online payment or enquiry-only mode.
+- Birth details form.
+- Secure handling of personal birth data.
+- Confirmation.
+- Reminders.
+- Rescheduling.
+- Cancellation.
+- Refund policy.
+- Consultation history.
+- Feedback.
+- Custom consultation requests.
+- WhatsApp enquiry.
+
+Do not create a multi-consultant marketplace or commission system. That is outside the specified scope.
+
+Do not make guaranteed astrology outcome claims.
+
+---
+
+## I. Product on Demand
+
+Implement:
+
+- Custom product request form.
+- Product description.
+- Size.
+- Material.
+- Quantity.
+- Reference image upload.
+- Admin review.
+- Custom quotation.
+- Timeline.
+- Accept/decline.
+- Payment after approval.
+- Production tracking.
+- Production notes.
+- Email and WhatsApp status updates.
+
+The final custom order must be linked to fulfilment.
+
+---
+
+## J. Complete Admin Panel
+
+The admin panel must allow the business owner to operate the platform without requiring code changes for routine business operations.
+
+Implement all 17 PRD admin modules:
+
+1. Dashboard.
+2. Product Management.
+3. Category Management.
+4. Inventory.
+5. Variant Management.
+6. Order Management.
+7. Customer Management.
+8. Coupon Management.
+9. Payment Management.
+10. Shipping Management.
+11. Consultation Management.
+12. Review Management.
+13. Banner and Content Management.
+14. SEO Management.
+15. Reports.
+16. Website Settings.
+17. Security and Backup.
+
+Include:
+
+- Create/edit/delete products.
+- Dynamic product specifications.
+- Product image uploads.
+- Certificate uploads.
+- Authenticity information.
+- Category/subcategory management.
+- SKU and stock management.
+- Low-stock thresholds.
+- Stock adjustment logs.
+- Variant management.
+- Order processing.
+- Refund management.
+- Coupon rules.
+- Shipping configuration.
+- Consultant and slot management.
+- Review moderation.
+- Homepage content management.
+- SEO settings.
+- Sales and operational reports.
+- Export functionality.
+- Role-based access.
+- Audit logs.
+- Backup/restore workflows where supported.
+
+Do not create decorative admin screens with non-functional buttons.
+
+Every admin action must perform the corresponding real operation or clearly indicate an unavailable backend dependency.
+
+---
+
+## K. Trust, security, legal and data protection
+
+Implement:
+
+- HTTPS-ready application behaviour.
+- Secure admin access.
+- Role-based permissions.
+- Rate limiting and brute-force protection through existing backend capabilities.
+- Secure payment gateway handling.
+- Verified callbacks.
+- No card data storage.
+- Privacy-conscious handling of customer and birth data.
+- Consent capture.
+- Access logging where supported.
+- India DPDP-aligned privacy practices.
+- Backup and restore support.
+- Privacy Policy.
+- Terms and Conditions.
+- Shipping Policy.
+- Cancellation and Refund Policy.
+- Contact and Business Information.
+- GST details.
+- Legal Metrology-compliant MRP and discount presentation.
+
+Do not invent legal wording, GSTIN, certificates or company details. Use approved information or clearly marked content requiring client approval.
+
+---
+
+## L. SEO, GEO, analytics, performance and accessibility
+
+Implement:
+
+- Responsive mobile-first design.
+- WebP/optimised images.
+- Lazy loading.
+- Code splitting.
+- Caching where appropriate.
+- Core Web Vitals improvements.
+- SEO-friendly URLs.
+- Meta titles and descriptions.
+- XML sitemap.
+- robots.txt.
+- Canonical URLs.
+- Product schema.
+- Offer schema.
+- Review schema.
+- Organization schema.
+- FAQ schema.
+- Breadcrumb schema.
+- Crawlable HTML.
+- Clear business/entity information for GEO.
+- Google Analytics 4.
+- E-commerce events:
+  - view_item
+  - add_to_cart
+  - begin_checkout
+  - purchase
+- Google Search Console readiness.
+- Keyboard navigation.
+- Visible focus states.
+- Alt text.
+- Colour contrast.
+- Reduced-motion support.
+
+Keep all important headings, text, product prices and links as real HTML. Do not hide essential content inside a 3D canvas.
+
+---
+
+# 5. ADVANCED SOLAR SYSTEM — MAJOR 3D UPGRADE
+
+This is a particularly important part of the project.
+
+The existing Solar System experience must be significantly upgraded.
+
+Do not simply change colours or add a few spinning planets.
+
+Create a genuinely premium, immersive, high-quality 3D experience using Three.js / React Three Fiber and appropriate supporting libraries already compatible with the project.
+
+### Visual direction
+
+Aim for an exceptionally polished combination of:
+
+- Premium astronomy visualisation.
+- Cinematic space environments.
+- Vedic astrology-inspired symbolism.
+- High-end interactive educational experience.
+- Realistic planetary presentation.
+- Deep-space atmosphere.
+
+### Required 3D improvements
+
+1. Create a detailed cosmic environment with depth, stars, nebulae and atmospheric lighting.
+2. Improve the Sun with layered glow, realistic lighting and animated surface effects.
+3. Create individual high-quality planetary appearances with suitable textures, materials and surface details.
+4. Add planetary rotation and orbital motion.
+5. Use different orbital speeds and visually distinguishable orbital paths.
+6. Add Saturn's rings with proper depth and lighting.
+7. Add appropriate moons and other visual details where feasible.
+8. Add camera movement, zoom, pan and controlled orbit navigation.
+9. Add smooth transitions when selecting a planet.
+10. Provide a cinematic camera focus on the selected planet.
+11. Add planet information panels with meaningful content.
+12. Add interactive labels and orbital indicators.
+13. Make the scene responsive.
+14. Add smooth hover and selection effects.
+15. Add carefully designed transitions between the overview and individual planet views.
+16. Use high-quality shaders and post-processing only where performance allows.
+17. Use realistic scale presentation while keeping the scene understandable and navigable.
+18. Keep controls intuitive rather than overwhelming.
+19. Include proper loading states and a fallback image experience.
+20. Support reduced-motion preferences and low-powered devices.
+
+### Vedic astrology connection
+
+Where the existing product requirements and available data support it, introduce an elegant Vedic astrology layer.
+
+Present the relevant Navagraha concepts separately and accurately.
+
+Do not incorrectly equate every astronomical planet or celestial body with a traditional Vedic astrological graha.
+
+Clearly distinguish astronomical visualisation from astrological interpretation.
+
+### 3D performance requirements
+
+- Lazy-load the 3D scene.
+- Do not block the initial page render.
+- Pause rendering when off-screen where possible.
+- Dispose of unused resources.
+- Optimise textures and models.
+- Avoid memory leaks.
+- Use adaptive quality settings.
+- Provide a mobile-friendly rendering path.
+- Provide static fallbacks for WebGL failure and reduced motion.
+- Avoid unnecessary heavy assets.
+- Keep important page content accessible outside the canvas.
+
+### Other 3D experiences
+
+Also improve:
+
+- Homepage 3D hero.
+- Featured product 3D spotlight.
+- Optional product 3D viewer.
+
+The 3D layer must enhance the shopping experience, not slow down the entire website.
+
+Do not use AI-generated product photographs as substitutes for genuine product images.
+
+---
+
+# 6. DESIGN QUALITY — PREMIUM, CONSISTENT AND PRODUCTION-READY
+
+Do not make the website look like a generic AI-generated template.
+
+Create a consistent, premium Vedic astrology e-commerce identity.
+
+Design requirements:
+
+- Excellent typography.
+- Strong visual hierarchy.
+- Consistent spacing.
+- Premium product cards.
+- Beautiful navigation.
+- Carefully designed buttons.
+- Subtle animations.
+- Consistent iconography.
+- High-quality image treatment.
+- Responsive layouts.
+- Excellent mobile shopping experience.
+- Clear checkout.
+- Professional customer dashboard.
+- Professional admin dashboard.
+
+Every page must use the same design system.
+
+Create reusable components instead of duplicating styles and logic.
+
+Preserve existing strong UI elements, but improve weak or incomplete screens.
+
+Avoid unnecessary redesigns that break working functionality.
+
+---
+
+# 7. IMPLEMENTATION APPROACH
+
+Work in the following order.
+
+### Stage 1 — Codebase audit
+
+- Inspect both repositories.
+- Map existing features.
+- Understand backend APIs.
+- Understand data models.
+- Identify current mocks.
+- Identify missing requirements.
+- Create a complete PRD traceability matrix.
+
+### Stage 2 — Architecture and integration mapping
+
+Create a clear map containing:
+
+- Frontend page.
+- Required data.
+- Existing API route.
+- HTTP method.
+- Authentication requirement.
+- Request/response expectations.
+- Validation.
+- Loading/error/empty states.
+- Any genuine backend gap.
+
+Use actual API contracts discovered from the original code.
+
+### Stage 3 — Complete frontend implementation
+
+Implement every missing and incomplete P1/P2 feature.
+
+Do not stop after creating a report or screen inventory.
+
+### Stage 4 — Real backend wiring
+
+Replace mock business data and fake operations with actual backend integration.
+
+Preserve existing API contracts and backend behaviour.
+
+Implement proper authentication, state handling, validation and error handling.
+
+### Stage 5 — Advanced 3D
+
+Upgrade the Solar System and implement the PRD's 3D requirements.
+
+### Stage 6 — Admin completion
+
+Make every required admin module operational.
+
+### Stage 7 — Testing
+
+Run the full acceptance checklist below.
+
+### Stage 8 — Documentation and delivery
+
+Provide a detailed implementation report, known limitations, environment requirements and test results.
+
+---
+
+# 8. REQUIRED TESTING — DO NOT SKIP
+
+Test all major customer and admin journeys.
+
+### Purchase testing
+
+- Guest checkout with OTP.
+- Signed-in checkout.
+- Add to Cart.
+- Buy Now.
+- Coupon.
+- COD.
+- Prepaid payment.
+- Failed payment.
+- Payment retry.
+- Duplicate payment protection.
+- Order confirmation.
+
+### Variant testing
+
+- 5 Mukhi + 8 mm + quantity.
+- Other Mukhi variants.
+- Bracelet custom sizing.
+- Out-of-stock combinations.
+- Variant consistency through the entire purchase lifecycle.
+
+### Post-order testing
+
+- Invoice download.
+- Tracking.
+- Cancellation.
+- Return.
+- Replacement.
+- Refund.
+- Notifications.
+
+### Consultation testing
+
+- Book consultation.
+- Pay where enabled.
+- Reschedule.
+- Cancel.
+- Reminders.
+- Admin review.
+
+### Admin testing
+
+- Create product.
+- Create variants.
+- Update stock.
+- Create coupon.
+- Create banner.
+- Process order.
+- Moderate review.
+- Manage consultation.
+- Verify permissions.
+
+### Technical testing
+
+- Desktop.
+- Tablet.
+- Mobile.
+- Broken links.
+- Console errors.
+- API failures.
+- Authentication.
+- Responsive navigation.
+- Loading states.
+- Empty states.
+- Error states.
+- Accessibility basics.
+- SEO metadata.
+- 3D fallback.
+- 3D performance.
+- Security basics.
+
+Do not report a test as passed unless it was actually executed.
+
+---
+
+# 9. PHASE 3 — DO NOT SILENTLY ADD TO CURRENT SCOPE
+
+The PRD explicitly places these features in Phase 3:
+
+- Abandoned cart recovery.
+- Loyalty and reward points.
+- Referral programme.
+- Product recommendations and combos.
+- Automated email marketing.
+- Automated WhatsApp marketing.
+- Meta Pixel and Conversion API.
+- Customer segmentation.
+- Advanced growth analytics.
+
+Do not implement these as if they were part of the current P1/P2 scope.
+
+Keep the architecture ready for them and document them as future scope.
+
+---
+
+# 10. NON-NEGOTIABLE QUALITY RULES
+
+- No fake functionality.
+- No fake API success.
+- No invented product data.
+- No fabricated reviews.
+- No fabricated certificates.
+- No unsupported trust claims.
+- No broken navigation.
+- No dead buttons.
+- No unfinished customer flows.
+- No unfinished admin modules.
+- No silent backend changes.
+- No duplicate backend.
+- No database replacement.
+- No deletion of existing working features.
+- No accidental exposure of credentials.
+- No untested claim of completion.
+
+Do not sacrifice working features for visual appearance.
+
+Do not sacrifice performance for 3D effects.
+
+Do not sacrifice accessibility for animation.
+
+Do not sacrifice SEO for canvas-based content.
+
+---
+
+# 11. GIT AND REPOSITORY RULES
+
+Work in the AI Studio project/workspace and the `manfro` repository.
+
+The original production repository is a protected reference and integration target.
+
+Do not push experimental changes directly into the original production `main` branch.
+
+Preserve the original backend and its existing source files.
+
+When Git operations are available:
+
+- Use the correct repository.
+- Preserve the existing branch history.
+- Avoid force pushes.
+- Do not overwrite unrelated changes.
+- Commit meaningful, logically grouped changes.
+- Push completed AI Studio frontend work to `manfro` only when repository access and permissions allow.
+
+If you cannot access GitHub directly from this environment, do not claim that code has been pushed. Clearly identify what needs to be exported or pushed manually.
+
+---
+
+# 12. FINAL DELIVERABLES
+
+At the end, produce:
+
+1. Complete PRD requirement traceability matrix.
+2. Existing-codebase audit.
+3. List of reused existing features.
+4. List of improved features.
+5. List of newly implemented features.
+6. Complete customer-facing screen inventory.
+7. Complete admin screen inventory.
+8. Backend API integration mapping.
+9. List of replaced mock/seed data dependencies.
+10. Solar System 3D upgrade report.
+11. Performance and responsive testing report.
+12. End-to-end testing report.
+13. Failed tests and unresolved bugs.
+14. Missing credentials and external dependencies.
+15. Exact changed files and folders.
+16. Git commit/push status.
+17. Final P1/P2 completion percentage based on verified implementation.
+
+For every requirement, provide its status and evidence.
+
+A feature is not complete merely because its UI is visible.
+
+---
+
+# FINAL EXECUTION INSTRUCTION
+
+Start by inspecting the complete PRD and both repositories.
+
+Then proceed with implementation, not just planning.
+
+**Your mission is to deliver a complete, polished, fully integrated frontend for the existing AstroLogical Solutions production platform, with all applicable P1 and P2 PRD requirements implemented, real backend connectivity wherever supported, all existing working capabilities preserved, and a significantly upgraded cinematic Solar System experience.**
+
+Do not stop after the audit.
+
+Do not stop after the homepage.
+
+Do not stop after creating screens.
+
+Continue until all implementable requirements have been addressed, integrated and tested.
+
+If a requirement is blocked by missing credentials, unavailable API access, missing business content or a platform limitation, document the exact blocker and implement everything that can safely be completed without it.
+
+**Correctness, compatibility, completeness, performance and preservation of existing production functionality are more important than claiming that everything is finished.**

@@ -1,14 +1,24 @@
 import {
+  AnnouncementItem,
+  CategoryConfig,
+  ConsultantProfile,
   ConsultationBooking,
+  ConsultationService,
+  ContactSubmission,
   NewsletterSubscriber,
   Order,
   PinServiceabilityResult,
   Product,
   ProductOnDemandRequest,
+  PromoCoupon,
+  ReviewModerationItem,
+  ScheduledBanner,
   ShippingRule,
+  SupportTicket,
 } from '../types/store';
 
 const API_BASE = (import.meta as unknown as { env?: Record<string, string> }).env?.VITE_API_BASE_URL || '';
+const V1_PREFIX = `${API_BASE}/api/v1`;
 
 // First-2-digit India Postal Circle -> City, State, Dispatch SLA & Shiprocket fallback rates
 const PIN_ZONE_MAP: Record<string, { city: string; state: string; stateCode: string; days: number; zone: 'North' | 'West' | 'South' | 'East' | 'Remote' }> = {
@@ -113,14 +123,13 @@ export function checkPinServiceability(
     codAvailable,
     codFee: codAvailable ? shippingRules.codCharge : 0,
     courierName: orderValue >= 10000 ? 'BlueDart Air (Shiprocket Insured)' : 'Delhivery Air (Shiprocket)',
-    dispatchSla: 'Dispatched within 24–48 hrs after ISO Lab QC',
+    dispatchSla: 'Dispatched within 24–48 hrs after quality check',
     message: `Serviceable to ${zoneInfo.city}, ${zoneInfo.state} · Est. delivery by ${etaLabel}`,
   };
 }
 
 export function calculateGstBreakdown(taxableAmount: number, customerStateCode: string, taxPercent = 3) {
   const isIntraState = customerStateCode.toUpperCase() === 'UP' || customerStateCode.toLowerCase().includes('uttar pradesh');
-  // Prices are GST-inclusive per Legal Metrology rules; extract taxable value & tax component transparently
   const taxRate = taxPercent / 100;
   const baseValue = Math.round(taxableAmount / (1 + taxRate));
   const totalTax = taxableAmount - baseValue;
@@ -138,7 +147,8 @@ export function calculateGstBreakdown(taxableAmount: number, customerStateCode: 
 async function tryRemote<T>(path: string, init?: RequestInit): Promise<T | null> {
   if (!API_BASE) return null;
   try {
-    const res = await fetch(`${API_BASE}${path}`, {
+    const res = await fetch(`${V1_PREFIX}${path}`, {
+      credentials: 'include',
       headers: { 'Content-Type': 'application/json', ...(init?.headers ?? {}) },
       ...init,
     });
@@ -149,15 +159,113 @@ async function tryRemote<T>(path: string, init?: RequestInit): Promise<T | null>
   }
 }
 
+/**
+ * Typed REST client mapped to the production Node.js/Express + Prisma/MySQL backend (`/api/v1/*` in man98909ACWT).
+ * Falls back cleanly to deterministic studio state when VITE_API_BASE_URL is unset or preview is offline.
+ */
 export const apiClient = {
   isRemoteConnected: () => Boolean(API_BASE),
-  fetchProducts: () => tryRemote<Product[]>('/api/products'),
+
+  // Auth & Profile
+  getAuthConfig: () => tryRemote<{ googleClientId?: string }>('/auth/config'),
+  sendOtp: (phone: string) => tryRemote<{ sent: boolean }>('/auth/otp/send', { method: 'POST', body: JSON.stringify({ phone }) }),
+  verifyOtp: (phone: string, otp: string) =>
+    tryRemote<{ token: string; user: unknown }>('/auth/otp/verify', { method: 'POST', body: JSON.stringify({ phone, otp }) }),
+  googleSignIn: (credential: string) =>
+    tryRemote<{ token: string; user: unknown }>('/auth/google', { method: 'POST', body: JSON.stringify({ credential }) }),
+  getMe: () => tryRemote<unknown>('/auth/me'),
+  logout: () => tryRemote<void>('/auth/logout', { method: 'POST' }),
+
+  // Categories & Catalogue
+  fetchCategories: () => tryRemote<CategoryConfig[]>('/categories'),
+  fetchProducts: (query?: string) => tryRemote<Product[]>(`/products${query ? `?${query}` : ''}`),
+  fetchProductById: (id: string) => tryRemote<Product>(`/products/${id}`),
+  fetchBestSellers: () => tryRemote<Product[]>('/products/best-sellers'),
+  fetchFeaturedProducts: () => tryRemote<Product[]>('/products/featured'),
+  fetchTopRatedProducts: () => tryRemote<Product[]>('/products/top-rated'),
+  saveProductOptions: (productId: string, options: unknown) =>
+    tryRemote<unknown>(`/products/${productId}/options`, { method: 'POST', body: JSON.stringify(options) }),
+  saveProductFaqs: (productId: string, faqs: unknown) =>
+    tryRemote<unknown>(`/products/${productId}/faqs`, { method: 'PUT', body: JSON.stringify({ faqs }) }),
+  exportProductsCsv: () => `${V1_PREFIX}/products/admin/export`,
+
+  // Reviews
+  fetchReviews: (productId?: string) =>
+    tryRemote<ReviewModerationItem[]>(productId ? `/products/${productId}/reviews` : '/reviews'),
+  submitReview: (productId: string, payload: Partial<ReviewModerationItem>) =>
+    tryRemote<ReviewModerationItem>(`/products/${productId}/reviews`, { method: 'POST', body: JSON.stringify(payload) }),
+  moderateReview: (id: string, payload: Partial<ReviewModerationItem>) =>
+    tryRemote<ReviewModerationItem>(`/reviews/${id}`, { method: 'PUT', body: JSON.stringify(payload) }),
+
+  // Cart, Wishlist, Addresses & Coupons
+  syncCart: (payload: unknown) => tryRemote<unknown>('/cart', { method: 'PUT', body: JSON.stringify(payload) }),
+  toggleWishlist: (productId: string, active: boolean) =>
+    tryRemote<unknown>(`/wishlist/${productId}`, { method: active ? 'POST' : 'DELETE' }),
+  validateCoupon: (code: string, subtotal: number) =>
+    tryRemote<{ valid: boolean; discount: number; coupon?: PromoCoupon }>('/coupons/validate', {
+      method: 'POST',
+      body: JSON.stringify({ code, subtotal }),
+    }),
+  checkPincode: (pin: string) => tryRemote<PinServiceabilityResult>(`/settings/pincode/${pin}`),
+
+  // Orders, PayU, Shiprocket & Returns
   createOrder: (payload: Partial<Order>) =>
-    tryRemote<Order>('/api/orders', { method: 'POST', body: JSON.stringify(payload) }),
-  createConsultation: (payload: Partial<ConsultationBooking>) =>
-    tryRemote<ConsultationBooking>('/api/consultations', { method: 'POST', body: JSON.stringify(payload) }),
-  createProductOnDemand: (payload: Partial<ProductOnDemandRequest>) =>
-    tryRemote<ProductOnDemandRequest>('/api/product-on-demand', { method: 'POST', body: JSON.stringify(payload) }),
+    tryRemote<Order>('/orders', { method: 'POST', body: JSON.stringify(payload) }),
+  fetchMyOrders: () => tryRemote<Order[]>('/orders/my-orders'),
+  fetchAdminOrders: () => tryRemote<Order[]>('/orders'),
+  confirmCodOrder: (token: string) =>
+    tryRemote<Order>(`/orders/confirm/${token}`, { method: 'POST' }),
+  cancelOrder: (orderId: string, reason: string) =>
+    tryRemote<Order>(`/orders/${orderId}/cancel`, { method: 'POST', body: JSON.stringify({ reason }) }),
+  updateOrderAddress: (orderId: string, payload: { shippingAddressText: string; pincode: string; destination: string }) =>
+    tryRemote<Order>(`/orders/${orderId}/address`, { method: 'PUT', body: JSON.stringify(payload) }),
+  rescheduleOrderDelivery: (orderId: string, date: string) =>
+    tryRemote<Order>(`/orders/${orderId}/reschedule`, { method: 'POST', body: JSON.stringify({ date }) }),
+  retryPayment: (orderId: string, method: string) =>
+    tryRemote<Order>(`/orders/${orderId}/retry-payment`, { method: 'POST', body: JSON.stringify({ method }) }),
+  createShiprocketShipment: (orderId: string) =>
+    tryRemote<Order>(`/orders/${orderId}/shiprocket/create`, { method: 'POST' }),
+  fetchOrderTracking: (orderId: string) => tryRemote<unknown>(`/orders/${orderId}/tracking`),
+  fetchOrderEmailLogs: (orderId: string) => tryRemote<unknown[]>(`/orders/${orderId}/email-logs`),
+  fetchPaymentReconciliation: () => tryRemote<unknown[]>('/payments/admin/reconciliation'),
+  fetchAdminRefunds: () => tryRemote<unknown[]>('/orders/admin/refunds'),
+  submitReturnRequest: (payload: unknown) =>
+    tryRemote<unknown>('/returns', { method: 'POST', body: JSON.stringify(payload) }),
+  updateReturnStatus: (id: string, payload: unknown) =>
+    tryRemote<unknown>(`/returns/${id}`, { method: 'PATCH', body: JSON.stringify(payload) }),
+
+  // Support, Contact, CMS, Banners, Announcements & Newsletter
+  createSupportTicket: (payload: Partial<SupportTicket>) =>
+    tryRemote<SupportTicket>('/support', { method: 'POST', body: JSON.stringify(payload) }),
+  replySupportTicket: (id: string, message: string) =>
+    tryRemote<SupportTicket>(`/support/${id}/reply`, { method: 'POST', body: JSON.stringify({ message }) }),
+  updateSupportTicket: (id: string, payload: unknown) =>
+    tryRemote<SupportTicket>(`/support/${id}`, { method: 'PATCH', body: JSON.stringify(payload) }),
+  submitContactForm: (payload: Partial<ContactSubmission>) =>
+    tryRemote<ContactSubmission>('/contact', { method: 'POST', body: JSON.stringify(payload) }),
+  fetchBanners: () => tryRemote<ScheduledBanner[]>('/banners'),
+  fetchAnnouncements: () => tryRemote<AnnouncementItem[]>('/announcements'),
   subscribeNewsletter: (payload: NewsletterSubscriber) =>
-    tryRemote<NewsletterSubscriber>('/api/newsletter/subscribe', { method: 'POST', body: JSON.stringify(payload) }),
+    tryRemote<NewsletterSubscriber>('/newsletter', { method: 'POST', body: JSON.stringify(payload) }),
+  unsubscribeNewsletter: (id: string) =>
+    tryRemote<void>(`/newsletter/admin/${id}/unsubscribe`, { method: 'PATCH' }),
+
+  // Consultations, Product-on-Demand & Admin Ops
+  fetchConsultationServices: () => tryRemote<ConsultationService[]>('/consultations/services'),
+  fetchConsultants: () => tryRemote<ConsultantProfile[]>('/consultations/admin/consultants'),
+  createConsultation: (payload: Partial<ConsultationBooking>) =>
+    tryRemote<ConsultationBooking>('/consultations/bookings', { method: 'POST', body: JSON.stringify(payload) }),
+  submitCustomConsultationRequest: (payload: Partial<ConsultationBooking>) =>
+    tryRemote<ConsultationBooking>('/consultations/requests', { method: 'POST', body: JSON.stringify(payload) }),
+  createProductOnDemand: (payload: Partial<ProductOnDemandRequest>) =>
+    tryRemote<ProductOnDemandRequest>('/product-on-demand', { method: 'POST', body: JSON.stringify(payload) }),
+  quoteProductOnDemand: (id: string, payload: { quotedPrice: number; estimatedTimeline: string; adminNotes?: string }) =>
+    tryRemote<ProductOnDemandRequest>(`/product-on-demand/admin/${id}/quote`, { method: 'POST', body: JSON.stringify(payload) }),
+  fetchAdminKpis: () => tryRemote<unknown>('/admin/kpi'),
+  updateUserRole: (userId: string, role: 'CUSTOMER' | 'SUPPORT' | 'ADMIN') =>
+    tryRemote<unknown>(`/users/${userId}/role`, { method: 'PATCH', body: JSON.stringify({ role }) }),
+  triggerBackup: () => tryRemote<unknown>('/admin/backup', { method: 'POST' }),
+  restoreBackup: (payload: unknown) =>
+    tryRemote<unknown>('/admin/backup/restore', { method: 'POST', body: JSON.stringify(payload) }),
+  fetchAuditLog: () => tryRemote<unknown[]>('/audit'),
 };

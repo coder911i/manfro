@@ -11,6 +11,8 @@ export const OrdersPage: React.FC = () => {
     refunds,
     settings,
     cancelOrder,
+    updateOrderAddress,
+    rescheduleOrderDelivery,
     requestReturnOrReplacement,
     navigate,
   } = useStore();
@@ -18,6 +20,11 @@ export const OrdersPage: React.FC = () => {
   const [viewMode, setViewMode] = useState<'list' | 'request' | 'empty'>(orders.length === 0 ? 'empty' : 'list');
   const [selectedOrderId, setSelectedOrderId] = useState<string>(orders[0]?.id ?? '');
   const [invoiceOrderId, setInvoiceOrderId] = useState<string | null>(null);
+  const [editAddrOrderId, setEditAddrOrderId] = useState<string | null>(null);
+  const [newAddressText, setNewAddressText] = useState('');
+  const [newPincode, setNewPincode] = useState('');
+  const [rescheduleOrderId, setRescheduleOrderId] = useState<string | null>(null);
+  const [rescheduleDate, setRescheduleDate] = useState('2026-12-26');
 
   const [reqType, setReqType] = useState<ReturnReplacementRequest['type']>('Return');
   const [reqReason, setReqReason] = useState('Bead / size mismatch or seal damaged in transit');
@@ -173,6 +180,76 @@ export const OrdersPage: React.FC = () => {
                     </div>
                   )}
 
+                  {order.rescheduledDate && (
+                    <p className="rounded-md bg-light-primary-container/50 px-3 py-1.5 font-mono text-mono-sm text-light-primary">
+                      Delivery Rescheduled Request: {order.rescheduledDate}
+                    </p>
+                  )}
+
+                  {editAddrOrderId === order.id && (
+                    <div className="rounded-lg border border-light-primary bg-light-surface-container-low p-3 flex flex-col gap-2">
+                      <span className="font-label text-label-sm">Update Address Before Dispatch ({order.id})</span>
+                      <input
+                        type="text"
+                        value={newAddressText}
+                        onChange={(e) => setNewAddressText(e.target.value)}
+                        placeholder="Full delivery address"
+                        className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-1.5 font-body text-body-md"
+                      />
+                      <div className="flex flex-wrap gap-2">
+                        <input
+                          type="text"
+                          maxLength={6}
+                          value={newPincode}
+                          onChange={(e) => setNewPincode(e.target.value.replace(/\D/g, ''))}
+                          placeholder="6-digit PIN"
+                          className="w-32 rounded-md border border-light-outline-variant bg-light-surface px-3 py-1.5 font-mono text-mono-sm"
+                        />
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (newAddressText.trim() && newPincode.length === 6) {
+                              updateOrderAddress(order.id, newAddressText.trim(), newPincode, `PIN ${newPincode}`);
+                              setEditAddrOrderId(null);
+                            }
+                          }}
+                          className="rounded-full bg-light-primary text-light-on-primary px-4 py-1.5 font-label text-label-sm"
+                        >
+                          Save Address
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setEditAddrOrderId(null)}
+                          className="rounded-full border border-light-outline-variant px-3 py-1.5 font-label text-label-sm"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  {rescheduleOrderId === order.id && (
+                    <div className="rounded-lg border border-light-primary bg-light-surface-container-low p-3 flex flex-wrap items-center gap-2">
+                      <span className="font-label text-label-sm">Preferred Delivery Date:</span>
+                      <input
+                        type="date"
+                        value={rescheduleDate}
+                        onChange={(e) => setRescheduleDate(e.target.value)}
+                        className="rounded-md border border-light-outline-variant bg-light-surface px-2.5 py-1 font-mono text-mono-sm"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          rescheduleOrderDelivery(order.id, rescheduleDate);
+                          setRescheduleOrderId(null);
+                        }}
+                        className="rounded-full bg-light-primary text-light-on-primary px-4 py-1 font-label text-label-sm"
+                      >
+                        Confirm Date
+                      </button>
+                    </div>
+                  )}
+
                   <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
                     <div className="flex flex-wrap gap-2">
                       <button
@@ -182,6 +259,37 @@ export const OrdersPage: React.FC = () => {
                       >
                         GST Tax Invoice (PDF)
                       </button>
+                      {order.paymentStatus === 'Failed' && (
+                        <button
+                          type="button"
+                          onClick={() => navigate('payment-status', { orderId: order.id })}
+                          className="rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-sm whitespace-nowrap"
+                        >
+                          Retry Payment
+                        </button>
+                      )}
+                      {['Order Placed', 'Order Confirmed', 'Processing'].includes(order.status) && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setEditAddrOrderId(order.id);
+                              setNewAddressText(order.shippingAddressText);
+                              setNewPincode(order.pincode);
+                            }}
+                            className="rounded-full border border-light-outline-variant px-3.5 py-2 font-label text-label-sm hover:bg-light-surface-container-low whitespace-nowrap"
+                          >
+                            Edit Address
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setRescheduleOrderId(order.id)}
+                            className="rounded-full border border-light-outline-variant px-3.5 py-2 font-label text-label-sm hover:bg-light-surface-container-low whitespace-nowrap"
+                          >
+                            Reschedule
+                          </button>
+                        </>
+                      )}
                       {order.status !== 'Cancelled' && (
                         <button
                           type="button"

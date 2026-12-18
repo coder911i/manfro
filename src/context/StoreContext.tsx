@@ -1,14 +1,17 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import {
   INITIAL_ADDRESSES,
+  INITIAL_ANNOUNCEMENTS,
   INITIAL_ARTICLES,
   INITIAL_AUDIT_LOG,
+  INITIAL_BANNERS,
   INITIAL_BOOKINGS,
   INITIAL_CART,
   INITIAL_CATEGORIES,
   INITIAL_CONSULTANTS,
   INITIAL_CONSULTATION_SERVICES,
   INITIAL_CONSULTATION_SLOTS,
+  INITIAL_CONTACT_SUBMISSIONS,
   INITIAL_COUPONS,
   INITIAL_CUSTOMERS,
   INITIAL_FAQ_ITEMS,
@@ -24,20 +27,22 @@ import {
   INITIAL_SETTINGS,
   INITIAL_SHIPPING_RULE,
   INITIAL_SUBSCRIBERS,
+  INITIAL_TICKETS,
   INITIAL_WHATSAPP_CONFIG,
   INITIAL_WHY_CHOOSE_US,
 } from '../data/seedData';
 import {
   Address,
+  AnnouncementItem,
   AuditLogEntry,
   CartItem,
   CategoryConfig,
   ConsultantProfile,
   ConsultationBooking,
-  ConsultationMode,
   ConsultationService,
   ConsultationServiceType,
   ConsultationSlot,
+  ContactSubmission,
   CustomerRecord,
   FaqItem,
   HeroConfig,
@@ -55,10 +60,10 @@ import {
   ProductOnDemandRequest,
   ProductVariant,
   PromoCoupon,
-  PublishStatus,
   RefundRecord,
   ReturnReplacementRequest,
   ReviewModerationItem,
+  ScheduledBanner,
   SeoConfigEntry,
   ShippingRule,
   StockStatus,
@@ -89,6 +94,9 @@ interface PersistedState {
   wishlist: string[];
   recentlyViewed: string[];
   tickets: SupportTicket[];
+  contactSubmissions: ContactSubmission[];
+  announcements: AnnouncementItem[];
+  banners: ScheduledBanner[];
   articles: JournalArticle[];
   customers: CustomerRecord[];
   reviews: ReviewModerationItem[];
@@ -111,10 +119,11 @@ interface PersistedState {
   adminAuthenticated: boolean;
   adminRole: 'Owner' | 'Support Staff';
   bestSellerMode: 'auto' | 'manual';
+  backupSchedule: 'Manual' | 'Daily 02:00 IST' | 'Weekly Sunday';
   lastBackupAt: string;
 }
 
-const STORAGE_KEY = 'astro_logical_store_v2';
+const STORAGE_KEY = 'astro_logical_store_v3';
 
 const DEFAULT_STATE: PersistedState = {
   products: INITIAL_PRODUCTS,
@@ -127,7 +136,10 @@ const DEFAULT_STATE: PersistedState = {
   cart: INITIAL_CART,
   wishlist: ['prod-1mukhi', 'prod-pukhraj'],
   recentlyViewed: ['prod-5mukhi', 'prod-1mukhi'],
-  tickets: [],
+  tickets: INITIAL_TICKETS,
+  contactSubmissions: INITIAL_CONTACT_SUBMISSIONS,
+  announcements: INITIAL_ANNOUNCEMENTS,
+  banners: INITIAL_BANNERS,
   articles: INITIAL_ARTICLES,
   customers: INITIAL_CUSTOMERS,
   reviews: INITIAL_REVIEWS,
@@ -150,6 +162,7 @@ const DEFAULT_STATE: PersistedState = {
   adminAuthenticated: false,
   adminRole: 'Owner',
   bestSellerMode: 'auto',
+  backupSchedule: 'Daily 02:00 IST',
   lastBackupAt: '18 Dec 2026, 09:00 IST',
 };
 
@@ -165,6 +178,9 @@ function loadInitialState(): PersistedState {
 }
 
 const VALID_ROUTES: PageRoute[] = [
+  'auth',
+  'payment-status',
+  'not-found',
   'home',
   'shop',
   'product',
@@ -188,15 +204,19 @@ const VALID_ROUTES: PageRoute[] = [
   'admin-dashboard',
   'admin-products',
   'admin-orders',
+  'admin-payments',
   'admin-customers',
   'admin-cms',
+  'admin-reports',
   'admin-settings',
 ];
 
 function parseRouteFromHash(): PageRoute {
   if (typeof window === 'undefined') return 'home';
-  const clean = window.location.hash.replace(/^#\/?/, '').split('?')[0] as PageRoute;
-  return VALID_ROUTES.includes(clean) ? clean : 'home';
+  const rawHash = window.location.hash.replace(/^#\/?/, '').split('?')[0];
+  if (!rawHash) return 'home';
+  const clean = rawHash as PageRoute;
+  return VALID_ROUTES.includes(clean) ? clean : 'not-found';
 }
 
 export interface PlaceOrderInput {
@@ -228,6 +248,8 @@ interface StoreContextValue extends PersistedState {
   searchQuery: string;
   buyNowItem: CartItem | null;
   lastMiniCartToast: string | null;
+  lastPaymentOrderId: string | null;
+  setLastPaymentOrderId: (id: string | null) => void;
   navigate: (
     route: PageRoute,
     opts?: {
@@ -239,6 +261,7 @@ interface StoreContextValue extends PersistedState {
       searchQuery?: string;
       consultationService?: ConsultationServiceType;
       legalDoc?: LegalDocKey;
+      orderId?: string;
     }
   ) => void;
   setSearchQuery: (q: string) => void;
@@ -276,6 +299,8 @@ interface StoreContextValue extends PersistedState {
   placeOrder: (input: PlaceOrderInput) => { ok: boolean; order?: Order; error?: string; paymentFailedOrder?: Order };
   retryOrderPayment: (orderId: string, method: PaymentMethod) => Order | null;
   cancelOrder: (orderId: string, reason?: string) => void;
+  updateOrderAddress: (orderId: string, shippingAddressText: string, pincode: string, destination: string) => void;
+  rescheduleOrderDelivery: (orderId: string, date: string) => void;
   requestReturnOrReplacement: (orderId: string, req: Omit<ReturnReplacementRequest, 'requestedAt' | 'adminStatus'>) => void;
   // Auth & Profile
   signInWithGoogle: () => void;
@@ -286,7 +311,7 @@ interface StoreContextValue extends PersistedState {
   addAddress: (address: Omit<Address, 'id'>) => void;
   updateAddress: (address: Address) => void;
   deleteAddress: (id: string) => void;
-  // Reviews & Support
+  // Reviews, Support & Contact
   submitProductReview: (input: {
     productId: string;
     customerName: string;
@@ -295,7 +320,9 @@ interface StoreContextValue extends PersistedState {
     photoNote?: string;
   }) => { ok: boolean; verifiedPurchase: boolean };
   voteReviewHelpful: (reviewId: string) => void;
-  submitSupportTicket: (ticket: Omit<SupportTicket, 'id' | 'createdAt' | 'status' | 'replies'>) => SupportTicket;
+  submitSupportTicket: (ticket: Omit<SupportTicket, 'id' | 'createdAt' | 'status' | 'ticketStatus' | 'replies'>) => SupportTicket;
+  customerReplySupportTicket: (ticketId: string, message: string) => void;
+  submitContactForm: (entry: Omit<ContactSubmission, 'id' | 'submittedAt' | 'status'>) => ContactSubmission;
   // Newsletter
   subscribeNewsletter: (email: string, topics: string[]) => { ok: boolean; message: string };
   unsubscribeNewsletter: (email: string) => void;
@@ -325,29 +352,42 @@ interface StoreContextValue extends PersistedState {
   updateProduct: (product: Product) => void;
   duplicateProduct: (productId: string) => void;
   deleteProduct: (productId: string) => void;
+  bulkImportProductsCsv: (csvText: string) => number;
   adjustStock: (productId: string, delta: number, variantId?: string) => void;
   toggleCategoryVisibility: (catId: ProductCategory) => void;
   updateCategoryConfig: (cat: CategoryConfig) => void;
+  addCategoryConfig: (cat: CategoryConfig) => void;
   updateOrderStatus: (orderId: string, status: OrderStatus, awb?: string, notes?: string) => void;
   bulkUpdateOrderStatus: (orderIds: string[], status: OrderStatus) => void;
+  sendOrderNotificationLog: (orderId: string, channel: 'Email' | 'WhatsApp' | 'SMS', subject: string) => void;
   processRefund: (orderId: string, amount: number, type: 'Full' | 'Partial') => void;
-  resolveReturnRequest: (orderId: string, decision: ReturnReplacementRequest['adminStatus']) => void;
+  resolveReturnRequest: (orderId: string, decision: ReturnReplacementRequest['adminStatus'], reverseAwb?: string) => void;
   moderateReview: (reviewId: string, decision: 'Approved' | 'Flagged', adminReply?: string, featuredOnHome?: boolean) => void;
+  updateCustomerRole: (customerId: string, role: CustomerRecord['role']) => void;
   toggleCoupon: (code: string) => void;
   addCoupon: (coupon: Omit<PromoCoupon, 'redemptions'>) => void;
   publishArticle: (input: { title: string; category: JournalArticle['category']; excerpt: string }) => void;
   updateHeroConfig: (hero: HeroConfig) => void;
+  addBanner: (banner: Omit<ScheduledBanner, 'id'>) => void;
+  toggleBanner: (id: string) => void;
+  addAnnouncement: (ann: Omit<AnnouncementItem, 'id'>) => void;
+  toggleAnnouncement: (id: string) => void;
   updateWhyChooseUs: (points: WhyChooseUsPoint[]) => void;
   updateWhatsAppConfig: (cfg: WhatsAppConfig) => void;
   updateFaqItems: (items: FaqItem[]) => void;
   updateShippingRules: (rules: ShippingRule) => void;
   updateSeoConfig: (entry: SeoConfigEntry) => void;
   updateConsultationService: (svc: ConsultationService) => void;
+  addConsultant: (c: Omit<ConsultantProfile, 'id'>) => void;
+  deleteConsultant: (id: string) => void;
   toggleBlockedDate: (date: string) => void;
   updateConsultationStatus: (bookingId: string, status: ConsultationBooking['status']) => void;
   quotePodRequest: (id: string, quotedPrice: number, estimatedTimeline: string, status: ProductOnDemandRequest['status'], adminNotes?: string) => void;
   replySupportTicket: (ticketId: string, message: string) => void;
+  updateSupportTicketStatus: (ticketId: string, status: SupportTicket['ticketStatus']) => void;
+  markContactSubmissionStatus: (id: string, status: ContactSubmission['status']) => void;
   setBestSellerMode: (mode: 'auto' | 'manual') => void;
+  setBackupSchedule: (schedule: PersistedState['backupSchedule']) => void;
   updateSettings: (settings: StudioSettings) => void;
   exportBackupJson: () => string;
   restoreBackupJson: (raw: string) => boolean;
@@ -369,6 +409,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [buyNowItem, setBuyNowItem] = useState<CartItem | null>(null);
   const [lastMiniCartToast, setLastMiniCartToast] = useState<string | null>(null);
+  const [lastPaymentOrderId, setLastPaymentOrderId] = useState<string | null>(null);
 
   useEffect(() => {
     try {
@@ -444,6 +485,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (opts?.consultationService) setSelectedConsultationService(opts.consultationService);
     if (opts?.legalDoc) setSelectedLegalDoc(opts.legalDoc);
     if (opts?.searchQuery !== undefined) setSearchQuery(opts.searchQuery);
+    if (opts?.orderId) setLastPaymentOrderId(opts.orderId);
     setRoute(nextRoute);
     if (typeof window !== 'undefined' && window.location.hash !== `#/${nextRoute}`) {
       window.location.hash = `#/${nextRoute}`;
@@ -761,6 +803,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     });
 
     if (isFailed) {
+      setLastPaymentOrderId(newOrder.id);
       return {
         ok: false,
         paymentFailedOrder: newOrder,
@@ -768,6 +811,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       };
     }
 
+    setLastPaymentOrderId(newOrder.id);
     if (input.useBuyNowOnly) setBuyNowItem(null);
     trackAnalyticsEvent('purchase', { transaction_id: newOrder.id, value: newOrder.amount, currency: 'INR' });
     return { ok: true, order: newOrder };
@@ -870,6 +914,26 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           : o
       ),
       auditLog: appendAudit(prev, 'Customer', `${req.type} request submitted for ${orderId}`),
+    }));
+  };
+
+  const updateOrderAddress = (orderId: string, shippingAddressText: string, pincode: string, destination: string) => {
+    setState((prev) => ({
+      ...prev,
+      orders: prev.orders.map((o) =>
+        o.id === orderId ? { ...o, shippingAddressText, pincode, destination } : o
+      ),
+      auditLog: appendAudit(prev, 'Customer', `Updated delivery address before dispatch for ${orderId}`),
+    }));
+  };
+
+  const rescheduleOrderDelivery = (orderId: string, date: string) => {
+    setState((prev) => ({
+      ...prev,
+      orders: prev.orders.map((o) =>
+        o.id === orderId ? { ...o, rescheduledDate: date } : o
+      ),
+      auditLog: appendAudit(prev, 'Customer', `Requested delivery reschedule (${date}) for ${orderId}`),
     }));
   };
 
@@ -994,6 +1058,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       ...ticket,
       id: `#SUP-${4092 + state.tickets.length}`,
       createdAt: 'Just now',
+      ticketStatus: 'open',
       status: 'Received',
       replies: [],
     };
@@ -1001,6 +1066,37 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       ...prev,
       tickets: [created, ...prev.tickets],
       auditLog: appendAudit(prev, 'Support', `Ticket ${created.id} submitted by ${created.name}`),
+    }));
+    return created;
+  };
+
+  const customerReplySupportTicket = (ticketId: string, message: string) => {
+    setState((prev) => ({
+      ...prev,
+      tickets: prev.tickets.map((t) =>
+        t.id === ticketId
+          ? {
+              ...t,
+              ticketStatus: 'open',
+              status: 'Received',
+              replies: [...t.replies, { sender: 'Customer', message, timestamp: 'Just now' }],
+            }
+          : t
+      ),
+    }));
+  };
+
+  const submitContactForm: StoreContextValue['submitContactForm'] = (entry) => {
+    const created: ContactSubmission = {
+      ...entry,
+      id: `#CNT-${702 + state.contactSubmissions.length}`,
+      submittedAt: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+      status: 'Unread',
+    };
+    setState((prev) => ({
+      ...prev,
+      contactSubmissions: [created, ...prev.contactSubmissions],
+      auditLog: appendAudit(prev, 'Storefront', `New Contact Inquiry ${created.id} from ${created.name}`),
     }));
     return created;
   };
@@ -1228,6 +1324,80 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }));
   };
 
+  const bulkImportProductsCsv = (csvText: string): number => {
+    const lines = csvText
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter((l) => l && !l.toLowerCase().startsWith('sku,'));
+    let addedCount = 0;
+    const imported: Product[] = [];
+    for (const row of lines) {
+      const cols = row.split(',').map((c) => c.trim());
+      if (cols.length < 4) continue;
+      const [sku, name, catRaw, priceRaw, mrpRaw, stockRaw] = cols;
+      const price = Math.max(100, Number(priceRaw) || 1500);
+      const mrp = Math.max(price, Number(mrpRaw) || Math.round(price * 1.2));
+      const stock = Math.max(0, Number(stockRaw) || 10);
+      const category = (state.categories.find((c) => c.id.toLowerCase() === catRaw.toLowerCase())?.id ??
+        'Pooja Essentials') as ProductCategory;
+      imported.push({
+        id: `prod-csv-${Date.now()}-${addedCount}`,
+        sku: sku || `ALS-CSV-${state.products.length + addedCount + 1}`,
+        name: name || 'Imported Studio Item',
+        subtitle: 'CSV Imported Studio Item',
+        brand: 'Astro Logical™',
+        category,
+        subcategory: 'General Collection',
+        graha: 'Guru (Jupiter)',
+        mrp,
+        price,
+        gstPercent: 3,
+        stock,
+        stockStatus: stock === 0 ? 'out_of_stock' : stock <= 4 ? 'limited_stock' : 'in_stock',
+        publishStatus: 'published',
+        minQty: 1,
+        maxQty: 10,
+        isNewArrival: true,
+        tags: [category.toLowerCase(), 'csv-import'],
+        relatedIds: ['prod-5mukhi'],
+        labStandard: 'Studio Verified',
+        certNumber: `CSV-${900 + state.products.length + addedCount}`,
+        certificateAvailable: false,
+        authenticity: {
+          identification: name || 'Imported Studio Item',
+          naturalStatus: 'Natural',
+          source: 'Verified Studio Batch',
+          testingInfo: 'Studio physical inspection prior to dispatch.',
+        },
+        imageKey: 'shriYantra',
+        gallery: [{ label: 'Primary View', imageKey: 'shriYantra', caption: name || 'Studio Item' }],
+        description: 'Imported via Admin CSV Bulk Uploader.',
+        variants: [
+          {
+            id: `var-csv-${Date.now()}-${addedCount}`,
+            sku: sku || `ALS-CSV-${addedCount}`,
+            label: 'Standard Grade',
+            mrp,
+            price,
+            stock,
+            imageKey: 'shriYantra',
+            available: stock > 0,
+          },
+        ],
+        specifications: { origin: 'India Studio Sourcing' },
+      });
+      addedCount++;
+    }
+    if (addedCount > 0) {
+      setState((prev) => ({
+        ...prev,
+        products: [...imported, ...prev.products],
+        auditLog: appendAudit(prev, 'Maniesh RK', `Bulk imported ${addedCount} products via CSV`),
+      }));
+    }
+    return addedCount;
+  };
+
   const adjustStock = (productId: string, delta: number, variantId?: string) => {
     setState((prev) => {
       const target = prev.products.find((p) => p.id === productId);
@@ -1273,6 +1443,14 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       ...prev,
       categories: prev.categories.map((c) => (c.id === cat.id ? cat : c)),
       auditLog: appendAudit(prev, 'Maniesh RK', `Updated category settings for ${cat.label}`),
+    }));
+  };
+
+  const addCategoryConfig = (cat: CategoryConfig) => {
+    setState((prev) => ({
+      ...prev,
+      categories: [...prev.categories, cat],
+      auditLog: appendAudit(prev, 'Maniesh RK', `Added category ${cat.label}`),
     }));
   };
 
@@ -1347,15 +1525,39 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     });
   };
 
-  const resolveReturnRequest = (orderId: string, decision: ReturnReplacementRequest['adminStatus']) => {
+  const resolveReturnRequest = (orderId: string, decision: ReturnReplacementRequest['adminStatus'], reverseAwb?: string) => {
     setState((prev) => ({
       ...prev,
       orders: prev.orders.map((o) =>
         o.id === orderId && o.returnRequest
-          ? { ...o, returnRequest: { ...o.returnRequest, adminStatus: decision } }
+          ? { ...o, returnRequest: { ...o.returnRequest, adminStatus: decision, reverseAwb: reverseAwb ?? o.returnRequest.reverseAwb } }
           : o
       ),
       auditLog: appendAudit(prev, 'Operations', `Return/Replacement ${orderId}: ${decision}`),
+    }));
+  };
+
+  const sendOrderNotificationLog = (orderId: string, channel: 'Email' | 'WhatsApp' | 'SMS', subject: string) => {
+    setState((prev) => ({
+      ...prev,
+      orders: prev.orders.map((o) =>
+        o.id === orderId
+          ? {
+              ...o,
+              emailLogs: [
+                {
+                  id: `log-${Date.now()}`,
+                  subject,
+                  channel,
+                  status: 'Sent',
+                  timestamp: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' }) + ' IST',
+                },
+                ...(o.emailLogs ?? []),
+              ],
+            }
+          : o
+      ),
+      auditLog: appendAudit(prev, 'Notifications', `Sent ${channel} (${subject}) for ${orderId}`),
     }));
   };
 
@@ -1373,6 +1575,14 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           : r
       ),
       auditLog: appendAudit(prev, 'Maniesh RK', `Review ${reviewId} marked ${decision}`),
+    }));
+  };
+
+  const updateCustomerRole = (customerId: string, role: CustomerRecord['role']) => {
+    setState((prev) => ({
+      ...prev,
+      customers: prev.customers.map((c) => (c.id === customerId ? { ...c, role } : c)),
+      auditLog: appendAudit(prev, 'Owner', `Updated account ${customerId} role to ${role}`),
     }));
   };
 
@@ -1422,6 +1632,28 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const updateHeroConfig = (heroConfig: HeroConfig) => setState((prev) => ({ ...prev, heroConfig }));
+  const addBanner = (banner: Omit<ScheduledBanner, 'id'>) =>
+    setState((prev) => ({
+      ...prev,
+      banners: [{ ...banner, id: `ban-${Date.now()}` }, ...prev.banners],
+      auditLog: appendAudit(prev, 'CMS', `Added scheduled banner "${banner.title}"`),
+    }));
+  const toggleBanner = (id: string) =>
+    setState((prev) => ({
+      ...prev,
+      banners: prev.banners.map((b) => (b.id === id ? { ...b, active: !b.active } : b)),
+    }));
+  const addAnnouncement = (ann: Omit<AnnouncementItem, 'id'>) =>
+    setState((prev) => ({
+      ...prev,
+      announcements: [{ ...ann, id: `ann-${Date.now()}` }, ...prev.announcements],
+      auditLog: appendAudit(prev, 'CMS', `Published top announcement bar`),
+    }));
+  const toggleAnnouncement = (id: string) =>
+    setState((prev) => ({
+      ...prev,
+      announcements: prev.announcements.map((a) => (a.id === id ? { ...a, active: !a.active } : a)),
+    }));
   const updateWhyChooseUs = (whyChooseUs: WhyChooseUsPoint[]) => setState((prev) => ({ ...prev, whyChooseUs }));
   const updateWhatsAppConfig = (whatsappConfig: WhatsAppConfig) => setState((prev) => ({ ...prev, whatsappConfig }));
   const updateFaqItems = (faqItems: FaqItem[]) => setState((prev) => ({ ...prev, faqItems }));
@@ -1439,6 +1671,20 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setState((prev) => ({
       ...prev,
       consultationServices: prev.consultationServices.map((s) => (s.id === svc.id ? svc : s)),
+    }));
+
+  const addConsultant = (c: Omit<ConsultantProfile, 'id'>) =>
+    setState((prev) => ({
+      ...prev,
+      consultants: [...prev.consultants, { ...c, id: `cons-${Date.now()}` }],
+      auditLog: appendAudit(prev, 'Consultation Admin', `Added consultant ${c.name}`),
+    }));
+
+  const deleteConsultant = (id: string) =>
+    setState((prev) => ({
+      ...prev,
+      consultants: prev.consultants.filter((c) => c.id !== id),
+      auditLog: appendAudit(prev, 'Consultation Admin', `Removed consultant ${id}`),
     }));
 
   const toggleBlockedDate = (date: string) =>
@@ -1470,6 +1716,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         t.id === ticketId
           ? {
               ...t,
+              ticketStatus: 'pending',
               status: 'In Review',
               replies: [...t.replies, { sender: 'Studio Support', message, timestamp: 'Just now' }],
             }
@@ -1478,7 +1725,36 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     }));
   };
 
+  const updateSupportTicketStatus = (ticketId: string, ticketStatus: SupportTicket['ticketStatus']) => {
+    const labelMap: Record<SupportTicket['ticketStatus'], SupportTicket['status']> = {
+      open: 'Received',
+      pending: 'In Review',
+      resolved: 'Resolved',
+      closed: 'Closed',
+    };
+    setState((prev) => ({
+      ...prev,
+      tickets: prev.tickets.map((t) =>
+        t.id === ticketId ? { ...t, ticketStatus, status: labelMap[ticketStatus] } : t
+      ),
+      auditLog: appendAudit(prev, 'Support', `Ticket ${ticketId} marked ${ticketStatus}`),
+    }));
+  };
+
+  const markContactSubmissionStatus = (id: string, status: ContactSubmission['status']) => {
+    setState((prev) => ({
+      ...prev,
+      contactSubmissions: prev.contactSubmissions.map((c) => (c.id === id ? { ...c, status } : c)),
+    }));
+  };
+
   const setBestSellerMode = (bestSellerMode: 'auto' | 'manual') => setState((prev) => ({ ...prev, bestSellerMode }));
+  const setBackupSchedule = (backupSchedule: PersistedState['backupSchedule']) =>
+    setState((prev) => ({
+      ...prev,
+      backupSchedule,
+      auditLog: appendAudit(prev, 'Owner', `Updated automated backup schedule to ${backupSchedule}`),
+    }));
 
   const updateSettings = (settings: StudioSettings) => {
     setState((prev) => ({
@@ -1525,6 +1801,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       searchQuery,
       buyNowItem,
       lastMiniCartToast,
+      lastPaymentOrderId,
+      setLastPaymentOrderId,
       navigate,
       setSearchQuery,
       setSelectedCategoryFilter,
@@ -1543,6 +1821,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       placeOrder,
       retryOrderPayment,
       cancelOrder,
+      updateOrderAddress,
+      rescheduleOrderDelivery,
       requestReturnOrReplacement,
       signInWithGoogle,
       signInWithOtp,
@@ -1555,6 +1835,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       submitProductReview,
       voteReviewHelpful,
       submitSupportTicket,
+      customerReplySupportTicket,
+      submitContactForm,
       subscribeNewsletter,
       unsubscribeNewsletter,
       bookConsultation,
@@ -1569,29 +1851,42 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       updateProduct,
       duplicateProduct,
       deleteProduct,
+      bulkImportProductsCsv,
       adjustStock,
       toggleCategoryVisibility,
       updateCategoryConfig,
+      addCategoryConfig,
       updateOrderStatus,
       bulkUpdateOrderStatus,
+      sendOrderNotificationLog,
       processRefund,
       resolveReturnRequest,
       moderateReview,
+      updateCustomerRole,
       toggleCoupon,
       addCoupon,
       publishArticle,
       updateHeroConfig,
+      addBanner,
+      toggleBanner,
+      addAnnouncement,
+      toggleAnnouncement,
       updateWhyChooseUs,
       updateWhatsAppConfig,
       updateFaqItems,
       updateShippingRules,
       updateSeoConfig,
       updateConsultationService,
+      addConsultant,
+      deleteConsultant,
       toggleBlockedDate,
       updateConsultationStatus,
       quotePodRequest,
       replySupportTicket,
+      updateSupportTicketStatus,
+      markContactSubmissionStatus,
       setBestSellerMode,
+      setBackupSchedule,
       updateSettings,
       exportBackupJson,
       restoreBackupJson,
@@ -1610,6 +1905,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       searchQuery,
       buyNowItem,
       lastMiniCartToast,
+      lastPaymentOrderId,
     ]
   );
 

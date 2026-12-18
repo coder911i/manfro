@@ -751,7 +751,7 @@ export const ProductDetailPage: React.FC = () => {
                     <p className="font-body text-body-md text-light-on-surface-variant">{r.comment}</p>
                     {r.photoNote && <span className="font-mono text-[11px] text-light-primary">Photo attached: {r.photoNote}</span>}
                     {r.adminReply && (
-                      <div className="rounded bg-light-surface p-2.5 border-l-2 border-light-primary text-xs">
+                      <div className="rounded bg-light-surface p-2.5 border border-light-outline-variant text-xs">
                         <strong>Studio Reply:</strong> {r.adminReply}
                       </div>
                     )}
@@ -763,6 +763,18 @@ export const ProductDetailPage: React.FC = () => {
                       Helpful ({r.helpfulCount})
                     </button>
                   </article>
+                ))}
+              </div>
+            )}
+
+            {product.faqs && product.faqs.length > 0 && (
+              <div className="mt-4 rounded-xl border border-light-outline-variant bg-light-surface-container-low p-5 flex flex-col gap-3">
+                <h3 className="font-title text-title-md text-light-on-surface">Product Questions &amp; Care</h3>
+                {product.faqs.map((faq) => (
+                  <details key={faq.id} className="rounded-lg bg-light-surface border border-light-outline-variant p-3">
+                    <summary className="font-label text-label-md text-light-on-surface cursor-pointer">{faq.question}</summary>
+                    <p className="font-body text-body-sm text-light-on-surface-variant mt-2">{faq.answer}</p>
+                  </details>
                 ))}
               </div>
             )}

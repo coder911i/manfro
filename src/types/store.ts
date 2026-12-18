@@ -1,4 +1,7 @@
 export type PageRoute =
+  | 'auth'
+  | 'payment-status'
+  | 'not-found'
   | 'home'
   | 'shop'
   | 'product'
@@ -22,19 +25,26 @@ export type PageRoute =
   | 'admin-dashboard'
   | 'admin-products'
   | 'admin-orders'
+  | 'admin-payments'
   | 'admin-customers'
   | 'admin-cms'
+  | 'admin-reports'
   | 'admin-settings';
 
 export type LegalDocKey = 'privacy' | 'terms' | 'shipping' | 'refund' | 'business-gst';
 
 export type ProductCategory =
   | 'Rudraksh'
+  | 'Shivling'
+  | 'Shankh & Sea Shells'
+  | 'Shaligram'
   | 'Gemstones'
   | 'Crystals'
   | 'Bracelets'
+  | 'Vastu Shashtra Products'
   | 'Pooja Essentials'
-  | 'Sacred Devotional Mist';
+  | 'Sacred Devotional Mist'
+  | 'Tulsi & Wood Malas';
 
 export type FeaturedGroupName =
   | 'Premium Rudraksh'
@@ -72,6 +82,12 @@ export interface ProductVariant {
   stock: number;
   imageKey: ImageKey;
   available: boolean;
+}
+
+export interface ProductFaqItem {
+  id: string;
+  question: string;
+  answer: string;
 }
 
 export interface Product {
@@ -114,6 +130,7 @@ export interface Product {
   threeModelKind?: 'rudraksha' | 'yantra' | 'gemstone' | 'crystal';
   description: string;
   variants: ProductVariant[];
+  faqs?: ProductFaqItem[];
   specifications: {
     type?: string;
     size?: string;
@@ -180,7 +197,17 @@ export interface ReturnReplacementRequest {
   reason: string;
   photoNote?: string;
   requestedAt: string;
+  reverseAwb?: string;
+  refundType?: 'Full' | 'Partial';
   adminStatus: 'Pending Review' | 'Approved · Reverse Pickup Scheduled' | 'Approved · Refunded' | 'Rejected';
+}
+
+export interface OrderEmailLog {
+  id: string;
+  subject: string;
+  channel: 'Email' | 'WhatsApp' | 'SMS';
+  status: 'Sent' | 'Queued';
+  timestamp: string;
 }
 
 export interface Order {
@@ -201,6 +228,7 @@ export interface Order {
   labCert: string;
   courierName: string;
   awb: string;
+  rescheduledDate?: string;
   subtotal: number;
   couponCode?: string;
   couponDiscount: number;
@@ -218,6 +246,7 @@ export interface Order {
   status: OrderStatus;
   fulfillmentNotes?: string;
   returnRequest?: ReturnReplacementRequest;
+  emailLogs?: OrderEmailLog[];
   timeline: { stage: OrderStatus; time: string; done: boolean }[];
   imageKey: ImageKey;
 }
@@ -286,7 +315,8 @@ export interface SupportTicket {
   orderId?: string;
   message: string;
   createdAt: string;
-  status: 'Received' | 'In Review' | 'Resolved';
+  ticketStatus: 'open' | 'pending' | 'resolved' | 'closed';
+  status: 'Received' | 'In Review' | 'Resolved' | 'Closed';
   replies: SupportTicketReply[];
 }
 
@@ -338,6 +368,7 @@ export interface CustomerRecord {
   ordersCount: number;
   lifetimeValue: number;
   tier: 'VIP Collector' | 'Verified' | 'Standard';
+  role: 'CUSTOMER' | 'SUPPORT' | 'ADMIN';
 }
 
 export interface ReviewModerationItem {
@@ -452,10 +483,12 @@ export interface ProductOnDemandRequest {
 
 export interface CategoryConfig {
   id: ProductCategory;
+  slug: string;
   label: string;
   description: string;
   subcategories: string[];
   imageKey: ImageKey;
+  isHomeTile?: boolean;
   visible: boolean;
   order: number;
 }
@@ -468,6 +501,37 @@ export interface HeroConfig {
   secondaryCtaLabel: string;
   show3D: boolean;
   visible: boolean;
+}
+
+export interface ScheduledBanner {
+  id: string;
+  title: string;
+  subtitle: string;
+  ctaLabel: string;
+  ctaRoute: PageRoute;
+  imageKey: ImageKey;
+  startDate: string;
+  endDate: string;
+  active: boolean;
+}
+
+export interface AnnouncementItem {
+  id: string;
+  text: string;
+  linkLabel?: string;
+  linkRoute?: PageRoute;
+  active: boolean;
+}
+
+export interface ContactSubmission {
+  id: string;
+  name: string;
+  email: string;
+  phone?: string;
+  subject: string;
+  message: string;
+  submittedAt: string;
+  status: 'Unread' | 'Reviewed' | 'Converted to Ticket';
 }
 
 export interface WhyChooseUsPoint {
@@ -514,6 +578,7 @@ export interface SeoConfigEntry {
   route: string;
   metaTitle: string;
   metaDescription: string;
+  metaKeywords?: string;
   canonicalSlug: string;
 }
 

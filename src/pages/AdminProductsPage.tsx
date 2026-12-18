@@ -3,7 +3,7 @@ import { AdminLayout } from '../components/AdminLayout';
 import { SmartImage } from '../components/SmartImage';
 import { useStore } from '../context/StoreContext';
 import { formatINR } from '../data/seedData';
-import { CategoryConfig, Product, ProductCategory, PublishStatus } from '../types/store';
+import { CategoryConfig, ImageKey, Product, ProductCategory, PublishStatus } from '../types/store';
 
 export const AdminProductsPage: React.FC = () => {
   const {
@@ -13,13 +13,20 @@ export const AdminProductsPage: React.FC = () => {
     updateProduct,
     duplicateProduct,
     deleteProduct,
+    bulkImportProductsCsv,
     adjustStock,
     toggleCategoryVisibility,
     updateCategoryConfig,
+    addCategoryConfig,
   } = useStore();
 
   const [tab, setTab] = useState<'products' | 'categories' | 'inventory'>('products');
   const [showAddPanel, setShowAddPanel] = useState(false);
+  const [showCsvPanel, setShowCsvPanel] = useState(false);
+  const [csvText, setCsvText] = useState(
+    'SKU,Name,Category,Price,MRP,Stock\nALS-NEW-01,Natural 6 Mukhi Rudraksh Bead,Rudraksh,1850,2400,12\nALS-NEW-02,Natural Clear Quartz Tower,Crystals,1400,1800,8'
+  );
+  const [csvFeedback, setCsvFeedback] = useState<string | null>(null);
   const [filterCat, setFilterCat] = useState<'All' | ProductCategory | 'Low Stock'>('All');
   const [search, setSearch] = useState('');
 
@@ -31,6 +38,14 @@ export const AdminProductsPage: React.FC = () => {
   const [newCategory, setNewCategory] = useState<ProductCategory>('Rudraksh');
   const [newNaturalStatus, setNewNaturalStatus] = useState<Product['authenticity']['naturalStatus']>('Natural');
   const [newCertAvail, setNewCertAvail] = useState(true);
+
+  // New Category form state
+  const [showAddCat, setShowAddCat] = useState(false);
+  const [newCatLabel, setNewCatLabel] = useState('');
+  const [newCatDesc, setNewCatDesc] = useState('');
+  const [newCatSubs, setNewCatSubs] = useState('');
+  const [newCatHomeTile, setNewCatHomeTile] = useState(false);
+  const [newCatImg, setNewCatImg] = useState<ImageKey>('shriYantra');
 
   // Full Edit Product Modal
   const [editingProd, setEditingProd] = useState<Product | null>(null);
@@ -103,6 +118,17 @@ export const AdminProductsPage: React.FC = () => {
         <>
           <button
             type="button"
+            onClick={() => {
+              setTab('products');
+              setShowCsvPanel((v) => !v);
+              setCsvFeedback(null);
+            }}
+            className="rounded-full border border-light-outline-variant px-4 py-2 font-label text-label-sm hover:bg-light-surface-container-low whitespace-nowrap"
+          >
+            Bulk Import CSV
+          </button>
+          <button
+            type="button"
             onClick={handleExportProductsCsv}
             className="rounded-full border border-light-outline-variant px-4 py-2 font-label text-label-sm hover:bg-light-surface-container-low whitespace-nowrap"
           >
@@ -142,6 +168,52 @@ export const AdminProductsPage: React.FC = () => {
           </button>
         ))}
       </div>
+
+      {/* Bulk CSV Import Panel */}
+      {showCsvPanel && (
+        <section className="rounded-xl bg-light-surface border border-light-primary p-6 flex flex-col gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="font-title text-title-lg text-light-on-surface">Bulk Import Products via CSV</h2>
+              <p className="font-body text-body-md text-light-on-surface-variant">
+                Format: SKU, Name, Category, Price, MRP, Stock (one product per line)
+              </p>
+            </div>
+            <button type="button" onClick={() => setShowCsvPanel(false)} className="font-label text-label-sm text-light-on-surface-variant">
+              Close
+            </button>
+          </div>
+          <textarea
+            rows={4}
+            value={csvText}
+            onChange={(e) => setCsvText(e.target.value)}
+            className="rounded-md border border-light-outline-variant p-3 font-mono text-mono-sm"
+          />
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <input
+              type="file"
+              accept=".csv,.txt"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                file.text().then((content) => setCsvText(content));
+              }}
+              className="font-body text-body-md"
+            />
+            <button
+              type="button"
+              onClick={() => {
+                const count = bulkImportProductsCsv(csvText);
+                setCsvFeedback(count > 0 ? `Imported ${count} catalogue products.` : 'No valid CSV rows detected.');
+              }}
+              className="rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-label text-label-sm"
+            >
+              Run CSV Import
+            </button>
+          </div>
+          {csvFeedback && <p className="font-mono text-mono-sm text-success">{csvFeedback}</p>}
+        </section>
+      )}
 
       {/* Add Product Panel */}
       {showAddPanel && (
@@ -224,7 +296,7 @@ export const AdminProductsPage: React.FC = () => {
         <section className="rounded-xl bg-light-surface border border-light-outline-variant overflow-hidden">
           <div className="px-6 py-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-center gap-2">
-              {(['All', 'Rudraksh', 'Gemstones', 'Crystals', 'Bracelets', 'Pooja Essentials', 'Sacred Devotional Mist', 'Low Stock'] as const).map((f) => (
+              {(['All', ...categories.map((c) => c.id), 'Low Stock'] as ('All' | ProductCategory | 'Low Stock')[]).map((f) => (
                 <button
                   key={f}
                   type="button"
@@ -361,41 +433,126 @@ export const AdminProductsPage: React.FC = () => {
 
       {/* Tab 3: Category & Subcategory Management */}
       {tab === 'categories' && (
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-5">
-          {categories.map((cat) => (
-            <article key={cat.id} className="rounded-xl bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-3">
-              <div className="flex items-start justify-between gap-2">
-                <div>
-                  <span className="font-mono text-mono-sm text-light-primary">Order #{cat.order}</span>
-                  <h2 className="font-title text-title-lg text-light-on-surface">{cat.label}</h2>
+        <section className="flex flex-col gap-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-title text-title-lg text-light-on-surface">
+              Storefront &amp; Production Categories ({categories.length})
+            </h2>
+            <button
+              type="button"
+              onClick={() => setShowAddCat((v) => !v)}
+              className="rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-sm"
+            >
+              + New Category
+            </button>
+          </div>
+
+          {showAddCat && (
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!newCatLabel.trim()) return;
+                const slug = newCatLabel.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-');
+                addCategoryConfig({
+                  id: newCatLabel.trim() as ProductCategory,
+                  slug,
+                  label: newCatLabel.trim(),
+                  description: newCatDesc.trim() || 'Vedic studio curated collection',
+                  subcategories: newCatSubs.split(',').map((s) => s.trim()).filter(Boolean),
+                  imageKey: newCatImg,
+                  isHomeTile: newCatHomeTile,
+                  visible: true,
+                  order: categories.length + 1,
+                });
+                setNewCatLabel('');
+                setNewCatDesc('');
+                setNewCatSubs('');
+                setShowAddCat(false);
+              }}
+              className="rounded-xl bg-light-surface border border-light-primary p-5 grid grid-cols-1 md:grid-cols-3 gap-3"
+            >
+              <input
+                type="text"
+                required
+                value={newCatLabel}
+                onChange={(e) => setNewCatLabel(e.target.value)}
+                placeholder="Category Name"
+                className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
+              />
+              <input
+                type="text"
+                value={newCatDesc}
+                onChange={(e) => setNewCatDesc(e.target.value)}
+                placeholder="Short category description"
+                className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
+              />
+              <input
+                type="text"
+                value={newCatSubs}
+                onChange={(e) => setNewCatSubs(e.target.value)}
+                placeholder="Subcategories (comma-separated)"
+                className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
+              />
+              <select
+                value={newCatImg}
+                onChange={(e) => setNewCatImg(e.target.value as ImageKey)}
+                className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-2 font-body text-body-md"
+              >
+                <option value="shriYantra">Yantra / Brass Studio Image</option>
+                <option value="rudraksha">Rudraksh Image</option>
+                <option value="yellowSapphire">Gemstone Image</option>
+                <option value="crystalTree">Crystal Image</option>
+                <option value="tulsiMala">Mala / Bracelet Image</option>
+                <option value="shankh">Shankh Image</option>
+              </select>
+              <label className="flex items-center gap-2 font-body text-body-md">
+                <input type="checkbox" checked={newCatHomeTile} onChange={(e) => setNewCatHomeTile(e.target.checked)} />
+                <span>Feature as Homepage Tile</span>
+              </label>
+              <button type="submit" className="rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-label text-label-sm">
+                Create Category
+              </button>
+            </form>
+          )}
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {categories.map((cat) => (
+              <article key={cat.id} className="rounded-xl bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-3">
+                <div className="flex items-start justify-between gap-2">
+                  <div>
+                    <span className="font-mono text-mono-sm text-light-primary">
+                      Order #{cat.order} · /{cat.slug}{cat.isHomeTile ? ' · Home Tile' : ''}
+                    </span>
+                    <h3 className="font-title text-title-lg text-light-on-surface">{cat.label}</h3>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => toggleCategoryVisibility(cat.id)}
+                      className={`rounded-full px-3 py-1 font-label text-label-sm ${cat.visible ? 'bg-success/15 text-success' : 'bg-error/10 text-error'}`}
+                    >
+                      {cat.visible ? 'Visible' : 'Hidden'}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setEditingCat(cat)}
+                      className="font-label text-label-sm text-light-primary hover:underline"
+                    >
+                      Edit
+                    </button>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => toggleCategoryVisibility(cat.id)}
-                    className={`rounded-full px-3 py-1 font-label text-label-sm ${cat.visible ? 'bg-success/15 text-success' : 'bg-error/10 text-error'}`}
-                  >
-                    {cat.visible ? 'Visible' : 'Hidden'}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setEditingCat(cat)}
-                    className="font-label text-label-sm text-light-primary hover:underline"
-                  >
-                    Edit
-                  </button>
+                <p className="font-body text-body-md text-light-on-surface-variant">{cat.description}</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {cat.subcategories.map((sub) => (
+                    <span key={sub} className="rounded-full bg-light-surface-container-low border border-light-outline-variant px-2.5 py-0.5 font-mono text-mono-sm">
+                      {sub}
+                    </span>
+                  ))}
                 </div>
-              </div>
-              <p className="font-body text-body-md text-light-on-surface-variant">{cat.description}</p>
-              <div className="flex flex-wrap gap-1.5">
-                {cat.subcategories.map((sub) => (
-                  <span key={sub} className="rounded-full bg-light-surface-container-low border border-light-outline-variant px-2.5 py-0.5 font-mono text-mono-sm">
-                    {sub}
-                  </span>
-                ))}
-              </div>
-            </article>
-          ))}
+              </article>
+            ))}
+          </div>
         </section>
       )}
 
@@ -500,6 +657,160 @@ export const AdminProductsPage: React.FC = () => {
                 className="rounded-md border border-light-outline-variant px-3 py-2 font-body text-body-md"
               />
             </label>
+
+            {/* Variant Option Editor */}
+            <div className="border-t border-light-outline-variant pt-3 flex flex-col gap-2">
+              <div className="flex items-center justify-between">
+                <span className="font-title text-title-md">Variant Options ({editingProd.variants.length})</span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setEditingProd({
+                      ...editingProd,
+                      variants: [
+                        ...editingProd.variants,
+                        {
+                          id: `var-${Date.now()}`,
+                          sku: `${editingProd.sku}-V${editingProd.variants.length + 1}`,
+                          label: 'New Variant Option',
+                          mrp: editingProd.mrp,
+                          price: editingProd.price,
+                          stock: 5,
+                          imageKey: editingProd.imageKey,
+                          available: true,
+                        },
+                      ],
+                    })
+                  }
+                  className="font-label text-label-sm text-light-primary hover:underline"
+                >
+                  + Add Variant
+                </button>
+              </div>
+              {editingProd.variants.map((v, idx) => (
+                <div key={v.id} className="rounded-lg bg-light-surface-container-low p-2.5 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+                  <input
+                    type="text"
+                    value={v.label}
+                    onChange={(e) => {
+                      const next = [...editingProd.variants];
+                      next[idx] = { ...v, label: e.target.value };
+                      setEditingProd({ ...editingProd, variants: next });
+                    }}
+                    placeholder="Label"
+                    className="sm:col-span-4 rounded border border-light-outline-variant bg-light-surface px-2 py-1 font-body text-body-md"
+                  />
+                  <input
+                    type="text"
+                    value={v.sku}
+                    onChange={(e) => {
+                      const next = [...editingProd.variants];
+                      next[idx] = { ...v, sku: e.target.value };
+                      setEditingProd({ ...editingProd, variants: next });
+                    }}
+                    placeholder="SKU"
+                    className="sm:col-span-3 rounded border border-light-outline-variant bg-light-surface px-2 py-1 font-mono text-mono-sm"
+                  />
+                  <input
+                    type="number"
+                    value={v.price}
+                    onChange={(e) => {
+                      const next = [...editingProd.variants];
+                      next[idx] = { ...v, price: Number(e.target.value) || 0 };
+                      setEditingProd({ ...editingProd, variants: next });
+                    }}
+                    placeholder="Price"
+                    className="sm:col-span-2 rounded border border-light-outline-variant bg-light-surface px-2 py-1 font-mono text-mono-sm"
+                  />
+                  <input
+                    type="number"
+                    value={v.stock}
+                    onChange={(e) => {
+                      const stockVal = Math.max(0, Number(e.target.value) || 0);
+                      const next = [...editingProd.variants];
+                      next[idx] = { ...v, stock: stockVal, available: stockVal > 0 };
+                      setEditingProd({ ...editingProd, variants: next });
+                    }}
+                    placeholder="Stock"
+                    className="sm:col-span-2 rounded border border-light-outline-variant bg-light-surface px-2 py-1 font-mono text-mono-sm"
+                  />
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setEditingProd({
+                        ...editingProd,
+                        variants: editingProd.variants.filter((item) => item.id !== v.id),
+                      })
+                    }
+                    className="sm:col-span-1 font-label text-label-sm text-error text-center"
+                    aria-label={`Remove ${v.label}`}
+                  >
+                    &times;
+                  </button>
+                </div>
+              ))}
+            </div>
+
+            {/* Product FAQs Editor */}
+            <div className="border-t border-light-outline-variant pt-3 flex flex-col gap-2">
+              <div className="flex items-center justify-between">
+                <span className="font-title text-title-md">Product Q&amp;A / Care FAQs ({editingProd.faqs?.length ?? 0})</span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setEditingProd({
+                      ...editingProd,
+                      faqs: [
+                        ...(editingProd.faqs ?? []),
+                        { id: `pfaq-${Date.now()}`, question: 'Care & usage question', answer: 'Factual studio guidance' },
+                      ],
+                    })
+                  }
+                  className="font-label text-label-sm text-light-primary hover:underline"
+                >
+                  + Add Product FAQ
+                </button>
+              </div>
+              {(editingProd.faqs ?? []).map((fq, idx) => (
+                <div key={fq.id} className="rounded-lg bg-light-surface-container-low p-2.5 flex flex-col gap-1.5">
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={fq.question}
+                      onChange={(e) => {
+                        const next = [...(editingProd.faqs ?? [])];
+                        next[idx] = { ...fq, question: e.target.value };
+                        setEditingProd({ ...editingProd, faqs: next });
+                      }}
+                      className="flex-1 rounded border border-light-outline-variant bg-light-surface px-2 py-1 font-body text-body-md"
+                    />
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setEditingProd({
+                          ...editingProd,
+                          faqs: (editingProd.faqs ?? []).filter((item) => item.id !== fq.id),
+                        })
+                      }
+                      className="font-label text-label-sm text-error px-2"
+                    >
+                      Remove
+                    </button>
+                  </div>
+                  <input
+                    type="text"
+                    value={fq.answer}
+                    onChange={(e) => {
+                      const next = [...(editingProd.faqs ?? [])];
+                      next[idx] = { ...fq, answer: e.target.value };
+                      setEditingProd({ ...editingProd, faqs: next });
+                    }}
+                    className="rounded border border-light-outline-variant bg-light-surface px-2 py-1 font-body text-body-md"
+                  />
+                </div>
+              ))}
+            </div>
+
             <div className="flex justify-end gap-3 pt-2">
               <button type="button" onClick={() => setEditingProd(null)} className="rounded-full border border-light-outline-variant px-5 py-2 font-label text-label-sm">
                 Cancel
@@ -507,7 +818,15 @@ export const AdminProductsPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => {
-                  updateProduct(editingProd);
+                  const totalStock =
+                    editingProd.variants.length > 0
+                      ? editingProd.variants.reduce((s, v) => s + v.stock, 0)
+                      : editingProd.stock;
+                  updateProduct({
+                    ...editingProd,
+                    stock: totalStock,
+                    stockStatus: totalStock === 0 ? 'out_of_stock' : totalStock <= 4 ? 'limited_stock' : editingProd.stockStatus,
+                  });
                   setEditingProd(null);
                 }}
                 className="rounded-full bg-light-primary text-light-on-primary px-6 py-2 font-label text-label-sm"

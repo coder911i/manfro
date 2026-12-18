@@ -2,15 +2,19 @@ import React, { useState } from 'react';
 import { AdminLayout } from '../components/AdminLayout';
 import { useStore } from '../context/StoreContext';
 import { formatINR } from '../data/seedData';
-import { ConsultationBooking, ProductOnDemandRequest } from '../types/store';
+import { ConsultationBooking, ConsultationServiceType, CustomerRecord, ProductOnDemandRequest, SupportTicket } from '../types/store';
 
 export const AdminCustomersPage: React.FC = () => {
   const {
     customers,
+    updateCustomerRole,
     reviews,
     moderateReview,
     consultations,
     consultationServices,
+    consultants,
+    addConsultant,
+    deleteConsultant,
     blockedDates,
     updateConsultationService,
     toggleBlockedDate,
@@ -19,11 +23,17 @@ export const AdminCustomersPage: React.FC = () => {
     quotePodRequest,
     tickets,
     replySupportTicket,
+    updateSupportTicketStatus,
   } = useStore();
 
   const [view, setView] = useState<'customers' | 'reviews' | 'consultations' | 'pod_tickets'>('customers');
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
   const [newBlockedDate, setNewBlockedDate] = useState('2026-12-31');
+  const [consultFilter, setConsultFilter] = useState<'all' | 'custom'>('all');
+  const [newConsName, setNewConsName] = useState('');
+  const [newConsLangs, setNewConsLangs] = useState('Hindi, English');
+  const [newConsYears, setNewConsYears] = useState('12');
+  const [newConsExpertise, setNewConsExpertise] = useState<ConsultationServiceType>('Astrology');
   const [podQuoteDrafts, setPodQuoteDrafts] = useState<Record<string, { price: string; timeline: string; notes: string }>>({});
   const [ticketReplies, setTicketReplies] = useState<Record<string, string>>({});
 
@@ -95,6 +105,7 @@ export const AdminCustomersPage: React.FC = () => {
                   <th className="py-3 px-6">Orders</th>
                   <th className="py-3 px-6">Lifetime Value</th>
                   <th className="py-3 px-6">Tier</th>
+                  <th className="py-3 px-6">Access Role</th>
                 </tr>
               </thead>
               <tbody className="font-body text-body-md divide-y divide-light-outline-variant">
@@ -111,6 +122,18 @@ export const AdminCustomersPage: React.FC = () => {
                       <span className="rounded-full bg-light-primary-container text-light-on-primary-container px-3 py-1 font-label text-label-sm whitespace-nowrap">
                         {cust.tier}
                       </span>
+                    </td>
+                    <td className="py-3.5 px-6">
+                      <select
+                        value={cust.role}
+                        onChange={(e) => updateCustomerRole(cust.id, e.target.value as CustomerRecord['role'])}
+                        aria-label={`Role for ${cust.name}`}
+                        className="rounded border border-light-outline-variant bg-light-surface px-2.5 py-1 font-mono text-mono-sm"
+                      >
+                        <option value="CUSTOMER">CUSTOMER</option>
+                        <option value="SUPPORT">SUPPORT</option>
+                        <option value="ADMIN">ADMIN</option>
+                      </select>
                     </td>
                   </tr>
                 ))}
@@ -239,30 +262,129 @@ export const AdminCustomersPage: React.FC = () => {
             </div>
           </section>
 
-          <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {consultations.map((b) => (
-              <article key={b.id} className="rounded-xl bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-2">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-mono-sm text-light-primary">{b.id} · {b.service}</span>
-                  <select
-                    value={b.status}
-                    onChange={(e) => updateConsultationStatus(b.id, e.target.value as ConsultationBooking['status'])}
-                    className="rounded border border-light-outline-variant bg-light-surface px-2.5 py-1 font-label text-label-sm"
+          {/* Consultants Directory & Add Consultant */}
+          <section className="rounded-xl bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-title text-title-lg">Vaidik Vidhya Consultants ({consultants.length})</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+              {consultants.map((c) => (
+                <div key={c.id} className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5 flex justify-between items-start gap-2">
+                  <div>
+                    <p className="font-title text-title-md">{c.name}</p>
+                    <p className="font-mono text-mono-sm text-light-primary">
+                      {c.expertise.join(', ')} · {c.experienceYears} yrs
+                    </p>
+                    <p className="font-body text-body-md text-light-on-surface-variant">{c.languages.join(', ')}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => deleteConsultant(c.id)}
+                    className="font-label text-label-sm text-error hover:underline shrink-0"
                   >
-                    {(['Confirmed', 'Pending Admin Review', 'Rescheduled', 'Completed', 'Cancelled'] as const).map((s) => (
-                      <option key={s} value={s}>{s}</option>
-                    ))}
-                  </select>
+                    Remove
+                  </button>
                 </div>
-                <p className="font-title text-title-md">{b.customerName} ({b.customerPhone})</p>
-                <p className="font-mono text-mono-sm text-light-on-surface-variant">
-                  {b.date} · {b.slotLabel} · {b.mode} · {b.consultantName}
-                </p>
-                <p className="font-body text-body-md text-light-on-surface-variant">
-                  Birth: {b.birthDetails.birthDate} {b.birthDetails.birthTime} ({b.birthDetails.birthPlace}) — Query: “{b.birthDetails.question}”
-                </p>
-              </article>
-            ))}
+              ))}
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-5 gap-2 pt-2 border-t border-light-outline-variant">
+              <input
+                type="text"
+                value={newConsName}
+                onChange={(e) => setNewConsName(e.target.value)}
+                placeholder="Consultant Name"
+                className="sm:col-span-2 rounded-md border border-light-outline-variant px-3 py-1.5 font-body text-body-md"
+              />
+              <select
+                value={newConsExpertise}
+                onChange={(e) => setNewConsExpertise(e.target.value as ConsultationServiceType)}
+                className="rounded-md border border-light-outline-variant bg-light-surface px-2.5 py-1.5 font-body text-body-md"
+              >
+                <option value="Astrology">Astrology</option>
+                <option value="Numerology">Numerology</option>
+                <option value="Mobile Numerology">Mobile Numerology</option>
+                <option value="Vastu">Vastu</option>
+              </select>
+              <input
+                type="text"
+                value={newConsLangs}
+                onChange={(e) => setNewConsLangs(e.target.value)}
+                placeholder="Languages"
+                className="rounded-md border border-light-outline-variant px-3 py-1.5 font-body text-body-md"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  if (!newConsName.trim()) return;
+                  addConsultant({
+                    name: newConsName.trim(),
+                    expertise: [newConsExpertise],
+                    languages: newConsLangs.split(',').map((s) => s.trim()).filter(Boolean),
+                    experienceYears: Number(newConsYears) || 10,
+                    bio: `Studio-empanelled ${newConsExpertise} specialist.`,
+                    imageKey: 'heroNavagraha',
+                  });
+                  setNewConsName('');
+                  setNewConsYears('12');
+                }}
+                className="rounded-full bg-light-primary text-light-on-primary px-4 py-1.5 font-label text-label-sm"
+              >
+                + Add Consultant
+              </button>
+            </div>
+          </section>
+
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-title text-title-lg">Consultation Bookings &amp; Custom Requests</h2>
+            <div className="flex gap-2">
+              {(['all', 'custom'] as const).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => setConsultFilter(mode)}
+                  className={
+                    consultFilter === mode
+                      ? 'rounded-full bg-light-primary text-light-on-primary px-3.5 py-1 font-label text-label-sm'
+                      : 'rounded-full border border-light-outline-variant px-3.5 py-1 font-label text-label-sm'
+                  }
+                >
+                  {mode === 'all' ? 'All Bookings' : 'Custom Requests Only'}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {consultations
+              .filter((b) => (consultFilter === 'custom' ? Boolean(b.isCustomRequest) : true))
+              .map((b) => (
+                <article key={b.id} className="rounded-xl bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-mono-sm text-light-primary">
+                      {b.id} · {b.service} {b.isCustomRequest ? '· Custom Request' : ''}
+                    </span>
+                    <select
+                      value={b.status}
+                      onChange={(e) => updateConsultationStatus(b.id, e.target.value as ConsultationBooking['status'])}
+                      className="rounded border border-light-outline-variant bg-light-surface px-2.5 py-1 font-label text-label-sm"
+                    >
+                      {(['Confirmed', 'Pending Admin Review', 'Rescheduled', 'Completed', 'Cancelled'] as const).map((s) => (
+                        <option key={s} value={s}>{s}</option>
+                      ))}
+                    </select>
+                  </div>
+                  <p className="font-title text-title-md">{b.customerName} ({b.customerPhone})</p>
+                  <p className="font-mono text-mono-sm text-light-on-surface-variant">
+                    {b.date} · {b.slotLabel} · {b.mode} · {b.consultantName}
+                  </p>
+                  <p className="font-body text-body-md text-light-on-surface-variant">
+                    Birth: {b.birthDetails.birthDate} {b.birthDetails.birthTime} ({b.birthDetails.birthPlace}) — Query: “{b.birthDetails.question}”
+                  </p>
+                  {b.customNotes && (
+                    <p className="font-mono text-mono-sm text-light-primary">Custom Notes: {b.customNotes}</p>
+                  )}
+                </article>
+              ))}
           </section>
         </div>
       )}
@@ -337,9 +459,19 @@ export const AdminCustomersPage: React.FC = () => {
             ) : (
               tickets.map((t) => (
                 <article key={t.id} className="rounded-xl bg-light-surface border border-light-outline-variant p-5 flex flex-col gap-3">
-                  <div className="flex justify-between">
+                  <div className="flex flex-wrap justify-between items-center gap-2">
                     <span className="font-mono text-mono-sm text-light-primary">{t.id} · {t.name}</span>
-                    <span className="rounded-full bg-light-primary-container px-2.5 py-0.5 font-label text-label-sm">{t.status}</span>
+                    <select
+                      value={t.ticketStatus}
+                      onChange={(e) => updateSupportTicketStatus(t.id, e.target.value as SupportTicket['ticketStatus'])}
+                      aria-label={`Status for ticket ${t.id}`}
+                      className="rounded border border-light-outline-variant bg-light-surface px-2.5 py-1 font-label text-label-sm"
+                    >
+                      <option value="open">open</option>
+                      <option value="pending">pending</option>
+                      <option value="resolved">resolved</option>
+                      <option value="closed">closed</option>
+                    </select>
                   </div>
                   <p className="font-body text-body-md">{t.message}</p>
                   {t.replies.map((r, idx) => (

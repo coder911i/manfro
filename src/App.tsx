@@ -6,9 +6,12 @@ import { AdminCustomersPage } from './pages/AdminCustomersPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { AdminLoginPage } from './pages/AdminLoginPage';
 import { AdminOrdersPage } from './pages/AdminOrdersPage';
+import { AdminPaymentsPage } from './pages/AdminPaymentsPage';
 import { AdminProductsPage } from './pages/AdminProductsPage';
+import { AdminReportsPage } from './pages/AdminReportsPage';
 import { AdminSettingsPage } from './pages/AdminSettingsPage';
 import { ArticleDetailPage } from './pages/ArticleDetailPage';
+import { AuthPage } from './pages/AuthPage';
 import { CartCheckoutPage } from './pages/CartCheckoutPage';
 import { ConsultationPage } from './pages/ConsultationPage';
 import { ContactPage } from './pages/ContactPage';
@@ -17,8 +20,10 @@ import { HomePage } from './pages/HomePage';
 import { JournalListingPage } from './pages/JournalListingPage';
 import { LegalPage } from './pages/LegalPage';
 import { NavagrahaHubPage } from './pages/NavagrahaHubPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { NumerologyVastuPage } from './pages/NumerologyVastuPage';
 import { OrdersPage } from './pages/OrdersPage';
+import { PaymentStatusPage } from './pages/PaymentStatusPage';
 import { ProductDetailPage } from './pages/ProductDetailPage';
 import { ProductOnDemandPage } from './pages/ProductOnDemandPage';
 import { ProfilePage } from './pages/ProfilePage';
@@ -30,6 +35,12 @@ const AppRouter: React.FC = () => {
   const { route } = useStore();
 
   switch (route) {
+    case 'auth':
+      return <AuthPage />;
+    case 'payment-status':
+      return <PaymentStatusPage />;
+    case 'not-found':
+      return <NotFoundPage />;
     case 'home':
       return <HomePage />;
     case 'shop':
@@ -75,14 +86,18 @@ const AppRouter: React.FC = () => {
       return <AdminProductsPage />;
     case 'admin-orders':
       return <AdminOrdersPage />;
+    case 'admin-payments':
+      return <AdminPaymentsPage />;
     case 'admin-customers':
       return <AdminCustomersPage />;
     case 'admin-cms':
       return <AdminCmsPage />;
+    case 'admin-reports':
+      return <AdminReportsPage />;
     case 'admin-settings':
       return <AdminSettingsPage />;
     default:
-      return <HomePage />;
+      return <NotFoundPage />;
   }
 };
 

@@ -15,6 +15,7 @@ export const StorefrontLayout: React.FC<StorefrontLayoutProps> = ({ children, hi
     wishlist,
     products,
     categories,
+    announcements,
     searchQuery,
     setSearchQuery,
     profile,
@@ -107,8 +108,24 @@ export const StorefrontLayout: React.FC<StorefrontLayoutProps> = ({ children, hi
       active ? 'text-light-primary border-b-2 border-light-primary' : 'text-light-on-surface-variant hover:text-light-primary'
     }`;
 
+  const activeAnnouncement = announcements.find((a) => a.active);
+
   return (
     <div className="min-h-screen flex flex-col bg-light-surface text-light-on-surface">
+      {activeAnnouncement && (
+        <div className="bg-dark-surface text-dark-on-surface text-center px-4 py-2 font-label text-label-sm flex flex-wrap items-center justify-center gap-2 border-b border-dark-outline-variant">
+          <span>{activeAnnouncement.text}</span>
+          {activeAnnouncement.linkLabel && activeAnnouncement.linkRoute && (
+            <button
+              type="button"
+              onClick={() => navigate(activeAnnouncement.linkRoute!)}
+              className="text-solar-gold underline hover:text-aqua font-semibold"
+            >
+              {activeAnnouncement.linkLabel}
+            </button>
+          )}
+        </div>
+      )}
       {/* Sticky Header — Exact PRD Primary Navigation Order */}
       <header className="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
         <div className="max-w-[1320px] mx-auto px-gutter-md md:px-gutter-xl h-20 flex items-center justify-between gap-3">
@@ -147,12 +164,14 @@ export const StorefrontLayout: React.FC<StorefrontLayoutProps> = ({ children, hi
               </button>
 
               {shopMenuOpen && (
-                <div className="absolute left-0 mt-3 w-[680px] rounded-xl bg-light-surface border border-light-outline-variant shadow-xl p-5 z-50">
+                <div className="absolute left-0 mt-3 w-[760px] max-w-[92vw] rounded-xl bg-light-surface border border-light-outline-variant shadow-xl p-5 z-50 max-h-[75vh] overflow-y-auto">
                   <div className="flex items-center justify-between border-b border-light-outline-variant pb-3 mb-4">
                     <div>
-                      <span className="font-label text-label-sm text-light-primary uppercase">Six Certified Categories</span>
+                      <span className="font-label text-label-sm text-light-primary uppercase">
+                        All {visibleCategories.length} Certified Collections
+                      </span>
                       <p className="font-body text-body-md text-light-on-surface-variant text-xs">
-                        Browse lab-tested collections or request bespoke craftsmanship
+                        Browse lab-tested Rudraksh, Shivling, Shankh, Gemstones, Vastu &amp; bespoke items
                       </p>
                     </div>
                     <div className="flex items-center gap-3">
@@ -177,7 +196,7 @@ export const StorefrontLayout: React.FC<StorefrontLayoutProps> = ({ children, hi
                   </div>
                   <div className="grid grid-cols-3 gap-4">
                     {visibleCategories.map((cat) => (
-                      <div key={cat.id} className="flex flex-col gap-1.5">
+                      <div key={cat.id} className="flex flex-col gap-1">
                         <button
                           type="button"
                           onClick={() => goShopCategory(cat.id)}
@@ -185,7 +204,7 @@ export const StorefrontLayout: React.FC<StorefrontLayoutProps> = ({ children, hi
                         >
                           {cat.label}
                         </button>
-                        <ul className="flex flex-col gap-1">
+                        <ul className="flex flex-col gap-0.5">
                           {cat.subcategories.map((sub) => (
                             <li key={sub}>
                               <button
@@ -252,10 +271,20 @@ export const StorefrontLayout: React.FC<StorefrontLayoutProps> = ({ children, hi
 
               {accountOpen && (
                 <div className="absolute right-0 mt-3 w-64 rounded-xl bg-light-surface border border-light-outline-variant shadow-lg py-2 z-50">
-                  <div className="px-4 py-2 border-b border-light-outline-variant">
-                    <p className="font-label text-label-sm text-light-on-surface">
+                  <div className="px-4 py-2 border-b border-light-outline-variant flex items-center justify-between gap-2">
+                    <p className="font-label text-label-sm text-light-on-surface truncate">
                       {profile.isSignedIn ? `${profile.fullName} (${profile.authProvider})` : 'Guest Session'}
                     </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAccountOpen(false);
+                        navigate('auth');
+                      }}
+                      className="font-label text-label-sm text-light-primary hover:underline shrink-0"
+                    >
+                      {profile.isSignedIn ? 'Switch' : 'Sign In / OTP'}
+                    </button>
                   </div>
                   <button
                     type="button"

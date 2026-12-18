@@ -10,6 +10,8 @@ export const AdminSettingsPage: React.FC = () => {
     updateSettings,
     auditLog,
     lastBackupAt,
+    backupSchedule,
+    setBackupSchedule,
     exportBackupJson,
     restoreBackupJson,
     resetDemoData,
@@ -19,6 +21,7 @@ export const AdminSettingsPage: React.FC = () => {
   const [draft, setDraft] = useState<StudioSettings>(settings);
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
   const [restoreJsonText, setRestoreJsonText] = useState('');
+  const [auditQuery, setAuditQuery] = useState('');
 
   if (adminRole === 'Support Staff') {
     return (
@@ -208,10 +211,20 @@ export const AdminSettingsPage: React.FC = () => {
               <div>
                 <h2 className="font-title text-title-lg text-light-on-surface">Security, Backup &amp; Restore Procedure</h2>
                 <span className="font-mono text-mono-sm text-light-on-surface-variant">
-                  Last backup recorded: {lastBackupAt}
+                  Last backup recorded: {lastBackupAt} · Schedule: {backupSchedule}
                 </span>
               </div>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  value={backupSchedule}
+                  onChange={(e) => setBackupSchedule(e.target.value as 'Manual' | 'Daily 02:00 IST' | 'Weekly Sunday')}
+                  aria-label="Automated Backup Frequency"
+                  className="rounded-full border border-light-outline-variant bg-light-surface px-3 py-1.5 font-label text-label-sm"
+                >
+                  <option value="Manual">Manual Only</option>
+                  <option value="Daily 02:00 IST">Daily 02:00 IST</option>
+                  <option value="Weekly Sunday">Weekly Sunday</option>
+                </select>
                 <button
                   type="button"
                   onClick={handleDownloadBackup}
@@ -248,14 +261,28 @@ export const AdminSettingsPage: React.FC = () => {
         </div>
 
         <section className="xl:col-span-5 rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4">
-          <h2 className="font-title text-title-lg text-light-on-surface">Security &amp; Operations Audit Trail</h2>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h2 className="font-title text-title-lg text-light-on-surface">Security &amp; Operations Audit Trail</h2>
+            <input
+              type="search"
+              value={auditQuery}
+              onChange={(e) => setAuditQuery(e.target.value)}
+              placeholder="Filter actor or action..."
+              className="rounded-full border border-light-outline-variant px-3.5 py-1.5 font-body text-body-md w-48"
+            />
+          </div>
           <div className="flex flex-col gap-3 font-body text-body-md max-h-[600px] overflow-y-auto">
-            {auditLog.map((entry) => (
-              <div key={entry.id} className="rounded-lg bg-light-surface-container-low p-3.5 flex flex-col gap-1">
-                <span className="font-mono text-mono-sm text-light-primary">{entry.timestamp}</span>
-                <span className="text-light-on-surface-variant">{entry.action}</span>
-              </div>
-            ))}
+            {auditLog
+              .filter((entry) => {
+                const q = auditQuery.trim().toLowerCase();
+                return !q || entry.action.toLowerCase().includes(q) || entry.timestamp.toLowerCase().includes(q);
+              })
+              .map((entry) => (
+                <div key={entry.id} className="rounded-lg bg-light-surface-container-low p-3.5 flex flex-col gap-1">
+                  <span className="font-mono text-mono-sm text-light-primary">{entry.timestamp}</span>
+                  <span className="text-light-on-surface-variant">{entry.action}</span>
+                </div>
+              ))}
           </div>
         </section>
       </div>

@@ -24,9 +24,11 @@ export const AdminOrdersPage: React.FC = () => {
     settings,
     updateOrderStatus,
     bulkUpdateOrderStatus,
+    sendOrderNotificationLog,
     processRefund,
     resolveReturnRequest,
     updateShippingRules,
+    navigate,
   } = useStore();
 
   const [tab, setTab] = useState<'orders' | 'payments' | 'shipping'>('orders');
@@ -37,6 +39,9 @@ export const AdminOrdersPage: React.FC = () => {
 
   const [awbDraft, setAwbDraft] = useState('');
   const [notesDraft, setNotesDraft] = useState('');
+  const [reverseAwbDraft, setReverseAwbDraft] = useState('');
+  const [notifChannel, setNotifChannel] = useState<'Email' | 'WhatsApp' | 'SMS'>('WhatsApp');
+  const [notifSubject, setNotifSubject] = useState('Order Shipped & Tracking Link');
   const [refundAmountDraft, setRefundAmountDraft] = useState('');
   const [statusNotice, setStatusNotice] = useState<string | null>(null);
   const [printLabelOrder, setPrintLabelOrder] = useState<Order | null>(null);
@@ -64,9 +69,18 @@ export const AdminOrdersPage: React.FC = () => {
       title="Orders, Fulfillment, Payments & Shipping"
       subtitle="7-stage Shiprocket lifecycle, bulk status actions, GST labels, refunds & shipping rules"
       headerActions={
-        <span className="rounded-full bg-light-primary-container text-light-on-primary-container px-4 py-1.5 font-mono text-mono-sm tabular-nums whitespace-nowrap">
-          {orders.filter((o) => !['Delivered', 'Cancelled'].includes(o.status)).length} Active Orders
-        </span>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => navigate('admin-payments')}
+            className="rounded-full border border-light-outline-variant bg-light-surface px-4 py-1.5 font-label text-label-sm hover:bg-light-surface-container-low whitespace-nowrap"
+          >
+            Reconciliation &amp; Refunds &rarr;
+          </button>
+          <span className="rounded-full bg-light-primary-container text-light-on-primary-container px-4 py-1.5 font-mono text-mono-sm tabular-nums whitespace-nowrap">
+            {orders.filter((o) => !['Delivered', 'Cancelled'].includes(o.status)).length} Active Orders
+          </span>
+        </div>
       }
     >
       {/* Tabs */}
@@ -260,16 +274,77 @@ export const AdminOrdersPage: React.FC = () => {
                 />
               </label>
 
-              <button
-                type="button"
-                onClick={() => {
-                  updateOrderStatus(inspected.id, inspected.status === 'Order Placed' ? 'Order Confirmed' : inspected.status, awbDraft, notesDraft);
-                  setStatusNotice('AWB & fulfillment notes saved.');
-                }}
-                className="rounded-full bg-light-primary text-light-on-primary py-2.5 font-label text-label-lg"
-              >
-                Save Dispatch Details
-              </button>
+              <div className="flex flex-wrap gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    updateOrderStatus(inspected.id, inspected.status === 'Order Placed' ? 'Order Confirmed' : inspected.status, awbDraft, notesDraft);
+                    setStatusNotice('AWB & fulfillment notes saved.');
+                  }}
+                  className="flex-1 rounded-full bg-light-primary text-light-on-primary py-2.5 px-4 font-label text-label-sm"
+                >
+                  Save Dispatch Details
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const assignedAwb = awbDraft.startsWith('BD-') || awbDraft.startsWith('SR-')
+                      ? awbDraft
+                      : `SR-${Math.floor(774830000 + Math.random() * 90000)}`;
+                    setAwbDraft(assignedAwb);
+                    updateOrderStatus(inspected.id, 'Shipped', assignedAwb, notesDraft);
+                    sendOrderNotificationLog(inspected.id, 'WhatsApp', `Shiprocket AWB ${assignedAwb} Dispatched`);
+                    setStatusNotice(`Shiprocket pickup scheduled (${assignedAwb}) & WhatsApp alert logged.`);
+                  }}
+                  className="rounded-full border border-light-primary text-light-primary px-4 py-2.5 font-label text-label-sm hover:bg-light-primary-container"
+                >
+                  Schedule Shiprocket Pickup
+                </button>
+              </div>
+
+              {/* Order Notification / Email Logs */}
+              <div className="border-t border-light-outline-variant pt-3 flex flex-col gap-2">
+                <span className="font-label text-label-sm">Customer Notification Logs</span>
+                <div className="flex gap-2">
+                  <select
+                    value={notifChannel}
+                    onChange={(e) => setNotifChannel(e.target.value as 'Email' | 'WhatsApp' | 'SMS')}
+                    className="rounded-md border border-light-outline-variant bg-light-surface px-2.5 py-1.5 font-label text-label-sm"
+                  >
+                    <option value="WhatsApp">WhatsApp</option>
+                    <option value="Email">Email</option>
+                    <option value="SMS">SMS (DLT)</option>
+                  </select>
+                  <input
+                    type="text"
+                    value={notifSubject}
+                    onChange={(e) => setNotifSubject(e.target.value)}
+                    placeholder="Notification subject"
+                    className="flex-1 rounded-md border border-light-outline-variant px-2.5 py-1.5 font-body text-body-md min-w-0"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!notifSubject.trim()) return;
+                      sendOrderNotificationLog(inspected.id, notifChannel, notifSubject.trim());
+                      setStatusNotice(`${notifChannel} notification logged for ${inspected.id}.`);
+                    }}
+                    className="rounded-full border border-light-outline-variant px-3 py-1 font-label text-label-sm hover:bg-light-surface-container-low shrink-0"
+                  >
+                    Send Alert
+                  </button>
+                </div>
+                {(inspected.emailLogs ?? []).length > 0 && (
+                  <div className="flex flex-col gap-1 max-h-28 overflow-y-auto">
+                    {inspected.emailLogs!.map((log) => (
+                      <div key={log.id} className="rounded bg-light-surface-container-low px-2.5 py-1.5 font-mono text-mono-sm text-light-on-surface-variant flex justify-between gap-2">
+                        <span className="truncate">[{log.channel}] {log.subject}</span>
+                        <span className="shrink-0 text-success">{log.timestamp}</span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
 
               {inspected.returnRequest && (
                 <div className="rounded-lg border border-error/40 bg-error/5 p-3 flex flex-col gap-2">
@@ -277,6 +352,13 @@ export const AdminOrdersPage: React.FC = () => {
                     Customer {inspected.returnRequest.type}: {inspected.returnRequest.adminStatus}
                   </span>
                   <p className="font-body text-body-md">{inspected.returnRequest.reason}</p>
+                  <input
+                    type="text"
+                    value={reverseAwbDraft}
+                    onChange={(e) => setReverseAwbDraft(e.target.value)}
+                    placeholder="Reverse Pickup AWB (optional)"
+                    className="rounded-md border border-light-outline-variant bg-light-surface px-3 py-1.5 font-mono text-mono-sm"
+                  />
                   <div className="flex flex-wrap gap-1.5">
                     {(
                       [
@@ -288,7 +370,7 @@ export const AdminOrdersPage: React.FC = () => {
                       <button
                         key={dec}
                         type="button"
-                        onClick={() => resolveReturnRequest(inspected.id, dec)}
+                        onClick={() => resolveReturnRequest(inspected.id, dec, reverseAwbDraft || undefined)}
                         className="rounded-full border border-light-outline-variant bg-light-surface px-2.5 py-1 font-label text-label-sm"
                       >
                         {dec}

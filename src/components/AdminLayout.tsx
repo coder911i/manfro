@@ -14,11 +14,13 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ title, subtitle, heade
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
   const navItems: { route: PageRoute; icon: string; label: string; ownerOnly?: boolean }[] = [
-    { route: 'admin-dashboard', icon: 'dashboard', label: 'Dashboard & Reports' },
+    { route: 'admin-dashboard', icon: 'dashboard', label: 'Executive Dashboard' },
     { route: 'admin-products', icon: 'inventory_2', label: 'Products, Variants & Cats' },
-    { route: 'admin-orders', icon: 'local_shipping', label: 'Orders, Payments & Ship' },
+    { route: 'admin-orders', icon: 'local_shipping', label: 'Orders & Shiprocket' },
+    { route: 'admin-payments', icon: 'payments', label: 'Payments & Refunds' },
     { route: 'admin-customers', icon: 'group', label: 'Customers, Consult & PoD' },
     { route: 'admin-cms', icon: 'campaign', label: 'Coupons, CMS & SEO' },
+    { route: 'admin-reports', icon: 'analytics', label: 'Analytics & Reports' },
     { route: 'admin-settings', icon: 'settings', label: 'Settings & Backups', ownerOnly: true },
   ];
 

@@ -12,6 +12,7 @@ export const HomePage: React.FC = () => {
     categories,
     reviews,
     heroConfig,
+    banners,
     whyChooseUs,
     consultationServices,
     subscribeNewsletter,
@@ -31,6 +32,8 @@ export const HomePage: React.FC = () => {
 
   const publishedProducts = products.filter((p) => p.publishStatus === 'published');
   const visibleCategories = categories.filter((c) => c.visible).sort((a, b) => a.order - b.order);
+  const homeCategoryTiles = visibleCategories.filter((c) => c.isHomeTile !== false).slice(0, 6);
+  const activeBanner = banners.find((b) => b.active);
 
   const bestSellers = publishedProducts.filter((p) => p.isBestSeller).slice(0, 4);
   const newArrivals = publishedProducts.filter((p) => p.isNewArrival).slice(0, 4);
@@ -135,24 +138,33 @@ export const HomePage: React.FC = () => {
         </section>
       )}
 
-      {/* R03 Shop by Category — 6 Mandatory Tiles */}
+      {/* R03 Shop by Category — 6 PRD Home Tiles + Link to All 11 Production Collections */}
       <section className="max-w-[1280px] w-full mx-auto px-gutter-md md:px-gutter-xl py-12 flex flex-col gap-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
           <div>
-            <span className="font-label text-label-sm text-light-primary uppercase">Explore Six Collections</span>
+            <span className="font-label text-label-sm text-light-primary uppercase">Explore Six Core Collections</span>
             <h2 className="font-headline text-headline-lg text-light-on-surface mt-1">Shop by Category</h2>
           </div>
-          <button
-            type="button"
-            onClick={() => navigate('product-on-demand')}
-            className="font-label text-label-sm text-light-primary hover:underline self-start sm:self-auto"
-          >
-            Need a Custom Item? Product on Demand →
-          </button>
+          <div className="flex flex-wrap items-center gap-4 self-start sm:self-auto">
+            <button
+              type="button"
+              onClick={() => navigate('shop', { categoryFilter: 'All', subcategoryFilter: '' })}
+              className="font-label text-label-sm text-light-on-surface hover:text-light-primary underline"
+            >
+              View All {visibleCategories.length} Production Categories →
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('product-on-demand')}
+              className="font-label text-label-sm text-light-primary hover:underline"
+            >
+              Product on Demand →
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-          {visibleCategories.map((cat) => {
+          {homeCategoryTiles.map((cat) => {
             const count = publishedProducts.filter((p) => p.category === cat.id).length;
             return (
               <button
@@ -180,6 +192,23 @@ export const HomePage: React.FC = () => {
             );
           })}
         </div>
+
+        {activeBanner && (
+          <div className="rounded-xl bg-light-primary-container border border-light-outline-variant p-5 flex flex-wrap items-center justify-between gap-4">
+            <div className="flex flex-col gap-1">
+              <span className="font-label text-label-sm text-light-primary uppercase">Scheduled Studio Spotlight</span>
+              <h3 className="font-title text-title-lg text-light-on-primary-container">{activeBanner.title}</h3>
+              <p className="font-body text-body-md text-light-on-primary-container/90">{activeBanner.subtitle}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate(activeBanner.ctaRoute)}
+              className="rounded-full bg-light-primary text-light-on-primary px-5 py-2.5 font-label text-label-sm whitespace-nowrap shrink-0"
+            >
+              {activeBanner.ctaLabel}
+            </button>
+          </div>
+        )}
       </section>
 
       {/* R04 Best Sellers — Ratings ONLY from real approved reviews; variant items link cleanly */}

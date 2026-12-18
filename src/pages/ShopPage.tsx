@@ -143,7 +143,7 @@ export const ShopPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Six Category Chips */}
+        {/* All Preserved Catalogue Category Chips */}
         <div className="flex flex-wrap items-center gap-2">
           {categoryOptions.map((cat) => {
             const active = selectedCategoryFilter === cat;

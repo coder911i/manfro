@@ -4,21 +4,30 @@ import { useStore } from '../context/StoreContext';
 import { SupportTicket } from '../types/store';
 
 export const ContactPage: React.FC = () => {
-  const { settings, profile, submitSupportTicket, tickets } = useStore();
+  const { settings, profile, submitSupportTicket, submitContactForm, customerReplySupportTicket, tickets } = useStore();
   const [name, setName] = useState(profile.fullName);
   const [email, setEmail] = useState(profile.email);
   const [orderId, setOrderId] = useState('');
   const [message, setMessage] = useState('');
+  const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
   const [submittedTicket, setSubmittedTicket] = useState<SupportTicket | null>(null);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !email.trim()) return;
+    const msg = message.trim() || 'Lab certification / order dispatch inquiry';
+    submitContactForm({
+      name: name.trim(),
+      email: email.trim(),
+      phone: profile.phone,
+      subject: orderId.trim() ? `Order Inquiry (${orderId.trim()})` : 'General Storefront Inquiry',
+      message: msg,
+    });
     const ticket = submitSupportTicket({
       name: name.trim(),
       email: email.trim(),
       orderId: orderId.trim() || undefined,
-      message: message.trim() || 'Lab certification / order dispatch inquiry',
+      message: msg,
     });
     setSubmittedTicket(ticket);
     setMessage('');
@@ -45,14 +54,40 @@ export const ContactPage: React.FC = () => {
 
           {tickets.length > 0 && (
             <div className="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-3">
-              <h2 className="font-title text-title-md text-light-on-surface">Recent Tickets</h2>
+              <h2 className="font-title text-title-md text-light-on-surface">My Support Tickets</h2>
               {tickets.map((t) => (
-                <div key={t.id} className="rounded-lg bg-light-surface-container-low p-3 flex flex-col gap-1">
+                <div key={t.id} className="rounded-lg bg-light-surface-container-low p-3 flex flex-col gap-2">
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-mono-md text-light-primary">{t.id}</span>
                     <span className="font-label text-label-sm text-success">{t.status}</span>
                   </div>
-                  <p className="font-body text-body-md text-light-on-surface-variant line-clamp-2">{t.message}</p>
+                  <p className="font-body text-body-md text-light-on-surface-variant">{t.message}</p>
+                  {t.replies.map((r, i) => (
+                    <div key={i} className="rounded bg-light-surface px-2.5 py-1.5 text-xs border border-light-outline-variant">
+                      <strong>{r.sender}:</strong> {r.message}
+                    </div>
+                  ))}
+                  <div className="flex gap-2">
+                    <input
+                      type="text"
+                      value={replyDrafts[t.id] ?? ''}
+                      onChange={(e) => setReplyDrafts((prev) => ({ ...prev, [t.id]: e.target.value }))}
+                      placeholder="Reply to thread..."
+                      className="flex-1 rounded-md border border-light-outline-variant bg-light-surface px-2.5 py-1.5 text-xs"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const txt = (replyDrafts[t.id] ?? '').trim();
+                        if (!txt) return;
+                        customerReplySupportTicket(t.id, txt);
+                        setReplyDrafts((prev) => ({ ...prev, [t.id]: '' }));
+                      }}
+                      className="rounded-full bg-light-primary text-light-on-primary px-3 py-1 font-label text-xs"
+                    >
+                      Reply
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>

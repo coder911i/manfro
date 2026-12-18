@@ -388,6 +388,13 @@ export const CartCheckoutPage: React.FC = () => {
               </button>
               <button
                 type="button"
+                onClick={() => navigate('payment-status', { orderId: confirmedOrder.id })}
+                className="rounded-full border border-light-outline-variant px-6 py-2.5 font-label text-label-lg hover:bg-light-surface-container-low"
+              >
+                Payment Receipt View
+              </button>
+              <button
+                type="button"
                 onClick={() => navigate('orders')}
                 className="rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 font-label text-label-lg hover:bg-light-secondary"
               >

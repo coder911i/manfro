@@ -7,6 +7,10 @@ import { Address } from '../types/store';
 export const ProfilePage: React.FC = () => {
   const {
     profile,
+    orders,
+    wishlist,
+    tickets,
+    customerReplySupportTicket,
     updateProfile,
     signInWithGoogle,
     signInWithOtp,
@@ -52,6 +56,7 @@ export const ProfilePage: React.FC = () => {
   const [feedbackBookingId, setFeedbackBookingId] = useState<string | null>(null);
   const [feedbackRating, setFeedbackRating] = useState(5);
   const [feedbackComment, setFeedbackComment] = useState('');
+  const [ticketReplyDrafts, setTicketReplyDrafts] = useState<Record<string, string>>({});
 
   const handleSaveProfile = () => {
     updateProfile({ ...profile, fullName, phone, email, emailUpdates });
@@ -151,6 +156,25 @@ export const ProfilePage: React.FC = () => {
               Product on Demand
             </button>
           </div>
+        </section>
+
+        <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {[
+            { label: 'Active Orders', val: orders.filter((o) => o.status !== 'Delivered' && o.status !== 'Cancelled').length, route: 'orders' as const },
+            { label: 'Consultations', val: consultations.length, route: 'astrology' as const },
+            { label: 'Open Tickets', val: tickets.filter((t) => t.ticketStatus !== 'closed').length, route: 'contact' as const },
+            { label: 'Saved Wishlist', val: wishlist.length, route: 'wishlist' as const },
+          ].map((stat) => (
+            <button
+              key={stat.label}
+              type="button"
+              onClick={() => navigate(stat.route)}
+              className="rounded-xl bg-light-surface border border-light-outline-variant p-4 text-left hover:border-light-primary transition-colors"
+            >
+              <span className="font-label text-label-sm text-light-on-surface-variant">{stat.label}</span>
+              <div className="font-headline text-headline-md text-light-on-surface mt-1 tabular-nums">{stat.val}</div>
+            </button>
+          ))}
         </section>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
@@ -612,6 +636,64 @@ export const ProfilePage: React.FC = () => {
                   )}
                 </div>
               ))}
+            </section>
+
+            <section className="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-3">
+              <div className="flex items-center justify-between">
+                <h2 className="font-headline text-headline-md text-light-on-surface">
+                  My Support Tickets ({tickets.length})
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => navigate('contact')}
+                  className="font-label text-label-sm text-light-primary hover:underline"
+                >
+                  + Raise Ticket
+                </button>
+              </div>
+              {tickets.length === 0 ? (
+                <p className="font-body text-body-md text-light-on-surface-variant">No open support tickets.</p>
+              ) : (
+                tickets.map((t) => (
+                  <div key={t.id} className="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5 flex flex-col gap-2">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-mono-sm text-light-primary">
+                        {t.id} {t.orderId ? `· ${t.orderId}` : ''}
+                      </span>
+                      <span className="rounded-full bg-light-surface px-2.5 py-0.5 font-label text-[11px] border border-light-outline-variant">
+                        {t.status}
+                      </span>
+                    </div>
+                    <p className="font-body text-body-sm text-light-on-surface">{t.message}</p>
+                    {t.replies.map((rep, idx) => (
+                      <div key={idx} className="rounded bg-light-surface px-2.5 py-1.5 text-xs border border-light-outline-variant">
+                        <strong>{rep.sender}:</strong> {rep.message}
+                      </div>
+                    ))}
+                    <div className="flex gap-2 pt-1">
+                      <input
+                        type="text"
+                        value={ticketReplyDrafts[t.id] ?? ''}
+                        onChange={(e) => setTicketReplyDrafts((prev) => ({ ...prev, [t.id]: e.target.value }))}
+                        placeholder="Add reply to studio support..."
+                        className="flex-1 rounded-md border border-light-outline-variant bg-light-surface px-2.5 py-1.5 font-body text-xs"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const msg = (ticketReplyDrafts[t.id] ?? '').trim();
+                          if (!msg) return;
+                          customerReplySupportTicket(t.id, msg);
+                          setTicketReplyDrafts((prev) => ({ ...prev, [t.id]: '' }));
+                        }}
+                        className="rounded-full bg-light-primary text-light-on-primary px-3.5 py-1 font-label text-xs"
+                      >
+                        Send
+                      </button>
+                    </div>
+                  </div>
+                ))
+              )}
             </section>
           </aside>
         </div>

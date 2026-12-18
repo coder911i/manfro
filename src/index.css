@@ -1,0 +1,100 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-white: #FFFFFF;
+  --color-soft-bg: #F7FAFB;
+  --color-aqua: #00C9D8;
+  --color-deep-aqua: #008F9E;
+  --color-pale-aqua: #EAFBFC;
+  --color-dark-text: #172126;
+  --color-secondary-text: #68777D;
+  --color-space-black: #03030A;
+  --color-midnight-navy: #080D20;
+  --color-solar-gold: #FFD66B;
+  --color-antique-gold: #D8B45B;
+  --color-cosmic-violet: #7654C8;
+  --color-nebula-blue: #3D8BFF;
+  --color-success: #0D7A5F;
+  --color-warning: #B25E00;
+  --color-error: #BA1A1A;
+
+  --color-light-primary: #006874;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #EAFBFC;
+  --color-light-on-primary-container: #00363D;
+  --color-light-secondary: #008391;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-surface: #FFFFFF;
+  --color-light-surface-container-low: #F7FAFB;
+  --color-light-surface-container: #E8F2F9;
+  --color-light-surface-container-high: #D9E4EB;
+  --color-light-on-surface: #172126;
+  --color-light-on-surface-variant: #556066;
+  --color-light-outline: #889299;
+  --color-light-outline-variant: #D9E4EB;
+
+  --color-dark-primary: #FFD66B;
+  --color-dark-on-primary: #241A00;
+  --color-dark-primary-container: #3E2E00;
+  --color-dark-on-primary-container: #FFEFD0;
+  --color-dark-secondary: #6CD5E5;
+  --color-dark-on-secondary: #002023;
+  --color-dark-surface: #03030A;
+  --color-dark-surface-container-low: #080D20;
+  --color-dark-surface-container: #131D22;
+  --color-dark-surface-container-high: #283237;
+  --color-dark-on-surface: #F6FEFF;
+  --color-dark-on-surface-variant: #BDC8CF;
+  --color-dark-outline: #6E797F;
+  --color-dark-outline-variant: #283237;
+
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-headline: "Playfair Display", Georgia, serif;
+  --font-title: "Raleway", system-ui, sans-serif;
+  --font-body: "Raleway", system-ui, sans-serif;
+  --font-label: "Raleway", system-ui, sans-serif;
+  --font-mono: "Source Code Pro", ui-monospace, monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 64px;
+  --spacing-page-margin: 24px;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+.text-display-lg { font-size: 56px; line-height: 64px; letter-spacing: -0.75px; font-weight: 600; }
+.text-display-lg-mobile { font-size: 32px; line-height: 38px; letter-spacing: -0.5px; font-weight: 600; }
+.text-display-md { font-size: 40px; line-height: 48px; letter-spacing: -0.5px; font-weight: 600; }
+.text-display-md-mobile { font-size: 28px; line-height: 34px; letter-spacing: -0.25px; font-weight: 600; }
+.text-headline-lg { font-size: 32px; line-height: 40px; letter-spacing: -0.25px; font-weight: 600; }
+.text-headline-md { font-size: 24px; line-height: 32px; letter-spacing: -0.2px; font-weight: 600; }
+.text-title-lg { font-size: 20px; line-height: 28px; letter-spacing: 0px; font-weight: 600; }
+.text-title-md { font-size: 16px; line-height: 24px; letter-spacing: 0px; font-weight: 600; }
+.text-body-lg { font-size: 16px; line-height: 26px; letter-spacing: 0.1px; font-weight: 400; }
+.text-body-md { font-size: 14px; line-height: 22px; letter-spacing: 0.1px; font-weight: 400; }
+.text-label-lg { font-size: 14px; line-height: 20px; letter-spacing: 0.2px; font-weight: 600; }
+.text-label-sm { font-size: 12px; line-height: 16px; letter-spacing: 0.5px; font-weight: 600; }
+.text-mono-md { font-size: 13px; line-height: 18px; letter-spacing: 0.2px; font-weight: 500; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

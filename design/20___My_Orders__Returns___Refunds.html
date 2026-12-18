@@ -1,0 +1,246 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders, Returns &amp; Refunds — Astro Logical™ Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6333b04b5ec59ddc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'white': '#FFFFFF',
+        'soft-bg': '#F7FAFB',
+        'aqua': '#00C9D8',
+        'deep-aqua': '#008F9E',
+        'pale-aqua': '#EAFBFC',
+        'dark-text': '#172126',
+        'secondary-text': '#68777D',
+        'space-black': '#03030A',
+        'midnight-navy': '#080D20',
+        'solar-gold': '#FFD66B',
+        'antique-gold': '#D8B45B',
+        'cosmic-violet': '#7654C8',
+        'nebula-blue': '#3D8BFF',
+        'success': '#0D7A5F',
+        'warning': '#B25E00',
+        'error': '#BA1A1A',
+        'light-primary': '#006874',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EAFBFC',
+        'light-on-primary-container': '#00363D',
+        'light-secondary': '#008391',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F7FAFB',
+        'light-surface-container': '#E8F2F9',
+        'light-surface-container-high': '#D9E4EB',
+        'light-on-surface': '#172126',
+        'light-on-surface-variant': '#556066',
+        'light-outline': '#889299',
+        'light-outline-variant': '#D9E4EB',
+        'dark-primary': '#FFD66B',
+        'dark-on-primary': '#241A00',
+        'dark-primary-container': '#3E2E00',
+        'dark-on-primary-container': '#FFEFD0',
+        'dark-secondary': '#6CD5E5',
+        'dark-on-secondary': '#002023',
+        'dark-surface': '#03030A',
+        'dark-surface-container-low': '#080D20',
+        'dark-surface-container': '#131D22',
+        'dark-surface-container-high': '#283237',
+        'dark-on-surface': '#F6FEFF',
+        'dark-on-surface-variant': '#BDC8CF',
+        'dark-outline': '#6E797F',
+        'dark-outline-variant': '#283237',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '250ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+    <!-- Shared Storefront Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl h-20 flex items-center justify-between gap-2">
+        <a href="../02-homepage/Homepage.html" class="flex items-center gap-2 shrink-0">
+          <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-light-primary-container flex items-center justify-center text-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">wb_sunny</span>
+          </span>
+          <span class="font-headline text-title-md sm:text-title-lg text-light-on-surface" data-design-text-token="title-md">Astro Logical™</span>
+        </a>
+        <nav class="hidden lg:flex items-center gap-5" aria-label="Primary Navigation">
+          <a href="../02-homepage/Homepage.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">Home</a>
+          <a href="../03-shop-category/ShopAndCategory.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">Shop</a>
+          <a href="../10-all-categories/AllCategories.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">Categories</a>
+          <a href="../07-consultation-info/ConsultationInfo.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">About Us</a>
+        </nav>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <a href="../08-search-overlay/SearchOverlay.html" aria-label="Search" class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+          </a>
+          <a href="../17-wishlist-compare/WishlistAndRecentlyViewed.html" aria-label="Wishlist" class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+          </a>
+          <a href="../06-customer-account/CustomerAccount.html" aria-label="Account" class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-light-primary bg-light-primary-container text-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_outline</span>
+          </a>
+          <a href="../05-cart-checkout/CartAndCheckout.html" aria-label="Cart with 2 items" class="relative inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute top-0 right-0 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">2</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-md md:px-gutter-xl py-10 flex flex-col gap-8">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-light-outline-variant pb-5">
+        <div>
+          <span class="font-label text-label-sm text-light-primary uppercase">Customer Orders</span>
+          <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface mt-1">My Orders &amp; Returns</h1>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button id="ord-list-btn" type="button" class="rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-sm">Order Details</button>
+          <button id="ord-cancel-btn" type="button" class="rounded-full border border-light-outline-variant px-4 py-2 font-label text-label-sm hover:bg-light-primary-container">Cancel / Return</button>
+          <button id="ord-empty-btn" type="button" class="rounded-full border border-light-outline-variant px-4 py-2 font-label text-label-sm hover:bg-light-primary-container">Empty History</button>
+        </div>
+      </div>
+
+      <!-- Order Detail + Refund Status -->
+      <section id="ord-list-sec" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+        <div class="lg:col-span-8 flex flex-col gap-4">
+          <article class="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-light-outline-variant pb-3">
+              <span class="font-mono text-mono-md text-light-primary">Order #ALS-8942 · Placed 17 Dec 2026</span>
+              <span class="rounded-full bg-light-primary-container text-light-on-primary-container px-3 py-1 font-label text-label-sm">In Transit</span>
+            </div>
+            <div class="flex items-center gap-4">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBAKF0JfTTRjSTf7qj6Cg5IB8RrR18KbY2Wwj48JxeL0cy5vELhjTukMn9ZIiO2OAYZHPYIwLvGU1oYQ9-g87tDrN1YCjBRA7GbihkgLkd1qIQvXeK5EhfcggkFXz7AqvXVNoP6F41MVt2YxL0Hu0QZHrRm3WDVK1YWhhsG_6dIRXsZUdctb3imu8KhTl7Fj6Z8qINl6re90ASSk3zO3j5IRxc5k05qJni7yWhJDqd0niO2iWsx7vgjExh60i1y" alt="Nepal 1 Mukhi Rudraksha" class="w-16 h-16 rounded-md object-cover" data-stitch-original-src="7765ff988113b97a===../../images/prod_rudraksha_1mukhi.jpg">
+              <div class="flex-1"><h2 class="font-title text-title-md">Nepal 1 Mukhi Rudraksha (22K Gold Cap)</h2><p class="font-body text-body-md text-light-on-surface-variant">Qty: 1 · Lab Cert #LC-9921</p></div>
+              <span class="font-mono tabular-nums">₹4,950</span>
+            </div>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="../16-order-confirmation/OrderConfirmationAndReceipt.html" class="rounded-full border border-light-outline-variant px-4 py-2 font-label text-label-sm hover:bg-light-primary-container">View Receipt</a>
+              <button type="button" class="rounded-full border border-error/40 text-error px-4 py-2 font-label text-label-sm hover:bg-error/10">Request Cancellation</button>
+            </div>
+          </article>
+        </div>
+
+        <aside class="lg:col-span-4 rounded-xl bg-light-surface-container-low border border-light-outline-variant p-6 flex flex-col gap-3">
+          <h2 class="font-headline text-headline-md text-light-on-surface">Refund Status</h2>
+          <div class="rounded-lg bg-light-surface border border-light-outline-variant p-4 flex flex-col gap-1.5">
+            <span class="font-mono text-mono-md text-light-primary">Return #RET-3041</span>
+            <p class="font-body text-body-md text-light-on-surface">Vrindavan Tulsi Mala · ₹950</p>
+            <span class="font-label text-label-sm text-success">Refund Credited to UPI</span>
+          </div>
+        </aside>
+      </section>
+
+      <!-- Cancel / Return Confirmation -->
+      <section id="ord-cancel-sec" hidden class="max-w-lg mx-auto rounded-xl bg-light-surface border border-light-outline-variant p-8 flex flex-col gap-4 text-center">
+        <span class="w-12 h-12 mx-auto rounded-full bg-error/10 text-error flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">cancel</span>
+        </span>
+        <h2 class="font-headline text-headline-md text-light-on-surface">Cancel Order #ALS-8942?</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant">Since this order has not yet left our Muzaffarnagar studio, a full refund of ₹4,950 will be initiated to your UPI ID.</p>
+        <div class="flex gap-3 justify-center pt-2">
+          <button type="button" class="rounded-full bg-error text-light-on-primary px-6 py-2.5 font-label text-label-lg">Confirm Cancellation</button>
+          <button type="button" class="rounded-full border border-light-outline-variant px-6 py-2.5 font-label text-label-lg">Keep Order</button>
+        </div>
+      </section>
+
+      <!-- Empty Order History -->
+      <section id="ord-empty-sec" hidden class="rounded-xl bg-light-surface-container-low border border-light-outline-variant p-12 flex flex-col items-center text-center gap-4">
+        <span class="w-14 h-14 rounded-full bg-light-primary-container text-light-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">receipt_long</span>
+        </span>
+        <h2 class="font-headline text-headline-md text-light-on-surface">No Orders Placed Yet</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant max-w-md">Once you order a certified Rudraksha, gemstone, or Vastu piece, live tracking and certificates appear here.</p>
+        <a href="../03-shop-category/ShopAndCategory.html" class="rounded-full bg-light-primary text-light-on-primary px-6 py-3 font-label text-label-lg hover:bg-light-secondary">Start Shopping</a>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var b1 = document.getElementById("ord-list-btn"), b2 = document.getElementById("ord-cancel-btn"), b3 = document.getElementById("ord-empty-btn");
+      var s1 = document.getElementById("ord-list-sec"), s2 = document.getElementById("ord-cancel-sec"), s3 = document.getElementById("ord-empty-sec");
+      function show(n) {
+        s1.hidden = n !== 1; s2.hidden = n !== 2; s3.hidden = n !== 3;
+        var act = "rounded-full bg-light-primary text-light-on-primary px-4 py-2 font-label text-label-sm";
+        var idle = "rounded-full border border-light-outline-variant px-4 py-2 font-label text-label-sm hover:bg-light-primary-container";
+        b1.className = n === 1 ? act : idle; b2.className = n === 2 ? act : idle; b3.className = n === 3 ? act : idle;
+      }
+      b1.addEventListener("click", function () { show(1); });
+      b2.addEventListener("click", function () { show(2); });
+      b3.addEventListener("click", function () { show(3); });
+    })();
+  </script>
+
+
+</body></html>

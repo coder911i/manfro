@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Portal Sign In — Astro Logical™ Control Centre</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6333b04b5ec59ddc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'white': '#FFFFFF',
+        'soft-bg': '#F7FAFB',
+        'aqua': '#00C9D8',
+        'deep-aqua': '#008F9E',
+        'pale-aqua': '#EAFBFC',
+        'dark-text': '#172126',
+        'secondary-text': '#68777D',
+        'space-black': '#03030A',
+        'midnight-navy': '#080D20',
+        'solar-gold': '#FFD66B',
+        'antique-gold': '#D8B45B',
+        'cosmic-violet': '#7654C8',
+        'nebula-blue': '#3D8BFF',
+        'success': '#0D7A5F',
+        'warning': '#B25E00',
+        'error': '#BA1A1A',
+        'light-primary': '#006874',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EAFBFC',
+        'light-on-primary-container': '#00363D',
+        'light-secondary': '#008391',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F7FAFB',
+        'light-surface-container': '#E8F2F9',
+        'light-surface-container-high': '#D9E4EB',
+        'light-on-surface': '#172126',
+        'light-on-surface-variant': '#556066',
+        'light-outline': '#889299',
+        'light-outline-variant': '#D9E4EB',
+        'dark-primary': '#FFD66B',
+        'dark-on-primary': '#241A00',
+        'dark-primary-container': '#3E2E00',
+        'dark-on-primary-container': '#FFEFD0',
+        'dark-secondary': '#6CD5E5',
+        'dark-on-secondary': '#002023',
+        'dark-surface': '#03030A',
+        'dark-surface-container-low': '#080D20',
+        'dark-surface-container': '#131D22',
+        'dark-surface-container-high': '#283237',
+        'dark-on-surface': '#F6FEFF',
+        'dark-on-surface-variant': '#BDC8CF',
+        'dark-outline': '#6E797F',
+        'dark-outline-variant': '#283237',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '250ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex items-center justify-center p-6">
+    <div class="w-full max-w-4xl rounded-xl border border-light-outline-variant bg-light-surface overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <!-- Left Cosmic Brand Panel -->
+      <div class="lg:col-span-5 bg-dark-surface text-dark-on-surface p-8 flex flex-col justify-between gap-8">
+        <div class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-full bg-dark-primary-container flex items-center justify-center text-solar-gold">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">wb_sunny</span>
+          </span>
+          <span class="font-headline text-title-lg text-dark-on-surface">Astro Logical™</span>
+        </div>
+        <div class="flex flex-col gap-3">
+          <span class="font-label text-label-sm text-solar-gold uppercase">Enterprise Operations</span>
+          <h1 class="font-display text-display-md-mobile text-dark-on-surface">Studio Control Centre</h1>
+          <p class="font-body text-body-md text-dark-on-surface-variant">Manage ISO 9001 lab certificates, Navagraha product inventory, Pan-India dispatch, and Vedic Journal publishing.</p>
+        </div>
+        <div class="rounded-lg bg-dark-surface-container-low border border-dark-outline-variant p-4 flex items-center gap-3">
+          <span class="material-symbols-outlined text-title-md text-solar-gold" aria-hidden="true">verified_user</span>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-dark-on-surface">Muzaffarnagar HQ</span>
+            <span class="font-mono text-mono-md text-dark-on-surface-variant">2FA Hardware-Ready</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Auth Form -->
+      <div class="lg:col-span-7 p-8 md:p-10 flex flex-col justify-center gap-6">
+        <div id="step-creds" class="flex flex-col gap-5">
+          <div>
+            <span class="font-label text-label-sm text-light-primary uppercase">Admin Access</span>
+            <h2 class="font-headline text-headline-md text-light-on-surface mt-1">Sign in to Dashboard</h2>
+          </div>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-light-on-surface">Studio Email</span>
+            <input type="email" value="maniesh@astrologicalsolutions.in" class="rounded-md border border-light-outline-variant px-4 py-2.5 font-body text-body-md focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          </label>
+          <label class="flex flex-col gap-1.5">
+            <span class="font-label text-label-sm text-light-on-surface">Password</span>
+            <input type="password" value="••••••••••••" class="rounded-md border border-light-outline-variant px-4 py-2.5 font-body text-body-md focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          </label>
+          <button id="btn-next-2fa" type="button" class="rounded-full bg-light-primary text-light-on-primary py-3 font-label text-label-lg hover:bg-light-secondary">Continue to 2FA Verification</button>
+        </div>
+
+        <div id="step-2fa" hidden class="flex flex-col gap-5">
+          <div>
+            <span class="font-label text-label-sm text-light-primary uppercase">Two-Factor Security</span>
+            <h2 class="font-headline text-headline-md text-light-on-surface mt-1">Enter 6-Digit Authenticator Code</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-1">Verify session for <span class="font-mono text-mono-md">maniesh@astrologicalsolutions.in</span></p>
+          </div>
+          <div class="grid grid-cols-6 gap-2">
+            <input type="text" maxlength="1" value="4" aria-label="Digit 1" class="text-center rounded-md border border-light-outline-variant py-3 font-mono text-title-lg focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <input type="text" maxlength="1" value="8" aria-label="Digit 2" class="text-center rounded-md border border-light-outline-variant py-3 font-mono text-title-lg focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <input type="text" maxlength="1" value="2" aria-label="Digit 3" class="text-center rounded-md border border-light-outline-variant py-3 font-mono text-title-lg focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <input type="text" maxlength="1" value="9" aria-label="Digit 4" class="text-center rounded-md border border-light-outline-variant py-3 font-mono text-title-lg focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <input type="text" maxlength="1" value="1" aria-label="Digit 5" class="text-center rounded-md border border-light-outline-variant py-3 font-mono text-title-lg focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <input type="text" maxlength="1" value="7" aria-label="Digit 6" class="text-center rounded-md border border-light-outline-variant py-3 font-mono text-title-lg focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          </div>
+          <a href="../29-admin-dashboard/AdminDashboard.html" class="text-center rounded-full bg-light-primary text-light-on-primary py-3 font-label text-label-lg hover:bg-light-secondary">Verify &amp; Open Control Centre</a>
+          <button id="btn-back-creds" type="button" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">Back to Credentials</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      document.getElementById("btn-next-2fa").addEventListener("click", function () {
+        document.getElementById("step-creds").hidden = true;
+        document.getElementById("step-2fa").hidden = false;
+      });
+      document.getElementById("btn-back-creds").addEventListener("click", function () {
+        document.getElementById("step-2fa").hidden = true;
+        document.getElementById("step-creds").hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

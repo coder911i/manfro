@@ -1,0 +1,319 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Navagraha Knowledge Hub — Astro Logical™ Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6333b04b5ec59ddc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'white': '#FFFFFF',
+        'soft-bg': '#F7FAFB',
+        'aqua': '#00C9D8',
+        'deep-aqua': '#008F9E',
+        'pale-aqua': '#EAFBFC',
+        'dark-text': '#172126',
+        'secondary-text': '#68777D',
+        'space-black': '#03030A',
+        'midnight-navy': '#080D20',
+        'solar-gold': '#FFD66B',
+        'antique-gold': '#D8B45B',
+        'cosmic-violet': '#7654C8',
+        'nebula-blue': '#3D8BFF',
+        'success': '#0D7A5F',
+        'warning': '#B25E00',
+        'error': '#BA1A1A',
+        'light-primary': '#006874',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EAFBFC',
+        'light-on-primary-container': '#00363D',
+        'light-secondary': '#008391',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F7FAFB',
+        'light-surface-container': '#E8F2F9',
+        'light-surface-container-high': '#D9E4EB',
+        'light-on-surface': '#172126',
+        'light-on-surface-variant': '#556066',
+        'light-outline': '#889299',
+        'light-outline-variant': '#D9E4EB',
+        'dark-primary': '#FFD66B',
+        'dark-on-primary': '#241A00',
+        'dark-primary-container': '#3E2E00',
+        'dark-on-primary-container': '#FFEFD0',
+        'dark-secondary': '#6CD5E5',
+        'dark-on-secondary': '#002023',
+        'dark-surface': '#03030A',
+        'dark-surface-container-low': '#080D20',
+        'dark-surface-container': '#131D22',
+        'dark-surface-container-high': '#283237',
+        'dark-on-surface': '#F6FEFF',
+        'dark-on-surface-variant': '#BDC8CF',
+        'dark-outline': '#6E797F',
+        'dark-outline-variant': '#283237',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '250ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+    <!-- Shared Storefront Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl h-20 flex items-center justify-between gap-2">
+        <a href="../02-homepage/Homepage.html" class="flex items-center gap-2 shrink-0">
+          <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-light-primary-container flex items-center justify-center text-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">wb_sunny</span>
+          </span>
+          <span class="font-headline text-title-md sm:text-title-lg text-light-on-surface" data-design-text-token="title-md">Astro Logical™</span>
+        </a>
+        <nav class="hidden lg:flex items-center gap-5" aria-label="Primary Navigation">
+          <a href="../02-homepage/Homepage.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">Home</a>
+          <a href="../03-shop-category/ShopAndCategory.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">Shop</a>
+          <a href="NavagrahaKnowledgeHub.html" class="font-label text-label-sm text-light-primary border-b-2 border-light-primary py-1">Astrology</a>
+          <a href="../25-numerology-vastu/NumerologyAndVastuGuide.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">Numerology &amp; Vastu</a>
+          <a href="../26-blog-listing/VedicBlogListing.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">Journal</a>
+        </nav>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <a href="../08-search-overlay/SearchOverlay.html" aria-label="Search" class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+          </a>
+          <a href="../06-customer-account/CustomerAccount.html" aria-label="Account" class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_outline</span>
+          </a>
+          <a href="../05-cart-checkout/CartAndCheckout.html" aria-label="Cart with 2 items" class="relative inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute top-0 right-0 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">2</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Cosmic Black & Gold Interactive Navagraha Stage -->
+    <section class="bg-dark-surface text-dark-on-surface py-12 border-b border-dark-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl flex flex-col gap-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="font-label text-label-sm text-solar-gold uppercase">Lahiri Ayanamsa • Jyotish Shastra</span>
+            <h1 class="font-display text-display-md-mobile md:text-display-md text-dark-on-surface mt-1">The Nine Navagraha</h1>
+            <p class="font-body text-body-md text-dark-on-surface-variant mt-2 max-w-2xl">Explore each celestial graha, its Beej mantra, ruling day, and recommended authentic Vedic Ratna or Rudraksha.</p>
+          </div>
+          <a href="../01-cosmic-entry/CosmicSolarSystemEntry.html" class="self-start rounded-full border border-solar-gold text-solar-gold px-5 py-2.5 font-label text-label-lg hover:bg-dark-primary-container">Launch 3D Solar System</a>
+        </div>
+
+        <!-- 9 Graha Selector Pills -->
+        <div class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2.5" role="tablist" aria-label="Select a Navagraha">
+          <button type="button" data-graha="surya" class="graha-btn rounded-lg border border-solar-gold bg-dark-primary-container px-3 py-3 text-center flex flex-col items-center gap-1">
+            <span class="w-3.5 h-3.5 rounded-full bg-solar-gold"></span>
+            <span class="font-label text-label-sm text-solar-gold">Surya</span>
+          </button>
+          <button type="button" data-graha="chandra" class="graha-btn rounded-lg border border-dark-outline-variant bg-dark-surface-container-low px-3 py-3 text-center flex flex-col items-center gap-1 hover:border-solar-gold">
+            <span class="w-3.5 h-3.5 rounded-full bg-pale-aqua"></span>
+            <span class="font-label text-label-sm text-dark-on-surface">Chandra</span>
+          </button>
+          <button type="button" data-graha="mangal" class="graha-btn rounded-lg border border-dark-outline-variant bg-dark-surface-container-low px-3 py-3 text-center flex flex-col items-center gap-1 hover:border-solar-gold">
+            <span class="w-3.5 h-3.5 rounded-full bg-error"></span>
+            <span class="font-label text-label-sm text-dark-on-surface">Mangal</span>
+          </button>
+          <button type="button" data-graha="budh" class="graha-btn rounded-lg border border-dark-outline-variant bg-dark-surface-container-low px-3 py-3 text-center flex flex-col items-center gap-1 hover:border-solar-gold">
+            <span class="w-3.5 h-3.5 rounded-full bg-success"></span>
+            <span class="font-label text-label-sm text-dark-on-surface">Budh</span>
+          </button>
+          <button type="button" data-graha="guru" class="graha-btn rounded-lg border border-dark-outline-variant bg-dark-surface-container-low px-3 py-3 text-center flex flex-col items-center gap-1 hover:border-solar-gold">
+            <span class="w-3.5 h-3.5 rounded-full bg-antique-gold"></span>
+            <span class="font-label text-label-sm text-dark-on-surface">Guru</span>
+          </button>
+          <button type="button" data-graha="shukra" class="graha-btn rounded-lg border border-dark-outline-variant bg-dark-surface-container-low px-3 py-3 text-center flex flex-col items-center gap-1 hover:border-solar-gold">
+            <span class="w-3.5 h-3.5 rounded-full bg-aqua"></span>
+            <span class="font-label text-label-sm text-dark-on-surface">Shukra</span>
+          </button>
+          <button type="button" data-graha="shani" class="graha-btn rounded-lg border border-dark-outline-variant bg-dark-surface-container-low px-3 py-3 text-center flex flex-col items-center gap-1 hover:border-solar-gold">
+            <span class="w-3.5 h-3.5 rounded-full bg-nebula-blue"></span>
+            <span class="font-label text-label-sm text-dark-on-surface">Shani</span>
+          </button>
+          <button type="button" data-graha="rahu" class="graha-btn rounded-lg border border-dark-outline-variant bg-dark-surface-container-low px-3 py-3 text-center flex flex-col items-center gap-1 hover:border-solar-gold">
+            <span class="w-3.5 h-3.5 rounded-full bg-cosmic-violet"></span>
+            <span class="font-label text-label-sm text-dark-on-surface">Rahu</span>
+          </button>
+          <button type="button" data-graha="ketu" class="graha-btn rounded-lg border border-dark-outline-variant bg-dark-surface-container-low px-3 py-3 text-center flex flex-col items-center gap-1 hover:border-solar-gold">
+            <span class="w-3.5 h-3.5 rounded-full bg-dark-outline"></span>
+            <span class="font-label text-label-sm text-dark-on-surface">Ketu</span>
+          </button>
+        </div>
+
+        <!-- Active Graha Detail Card -->
+        <div class="rounded-xl bg-dark-surface-container-low border border-dark-outline-variant p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 flex flex-col gap-4">
+            <div class="flex items-center gap-3">
+              <span id="graha-tag" class="rounded-full bg-dark-primary-container text-solar-gold px-3 py-1 font-label text-label-sm">Sunday • Leo (Simha)</span>
+              <span id="graha-metal" class="font-mono text-mono-md text-dark-on-surface-variant">Metal: Gold / Copper</span>
+            </div>
+            <h2 id="graha-title" class="font-display text-display-md-mobile md:text-display-md text-dark-on-surface">Surya — The Solar Sovereign</h2>
+            <p id="graha-desc" class="font-body text-body-lg text-dark-on-surface-variant">Governs vitality, leadership, soul purpose, and fatherly grace. Strengthened through authentic 1 Mukhi Rudraksha and natural Manik (Ruby).</p>
+            <div class="rounded-lg bg-dark-surface-container p-4 border border-dark-outline-variant">
+              <span class="font-label text-label-sm text-solar-gold uppercase">Vedic Beej Mantra</span>
+              <p id="graha-mantra" class="font-mono text-mono-md text-dark-on-surface mt-1">Om Hraam Hreem Hraum Sah Suryaya Namah</p>
+            </div>
+          </div>
+          <div class="lg:col-span-5 rounded-xl bg-light-surface text-light-on-surface p-5 flex items-center gap-4">
+            <img id="graha-img" src="https://lh3.googleusercontent.com/aida/ALJJyrBAKF0JfTTRjSTf7qj6Cg5IB8RrR18KbY2Wwj48JxeL0cy5vELhjTukMn9ZIiO2OAYZHPYIwLvGU1oYQ9-g87tDrN1YCjBRA7GbihkgLkd1qIQvXeK5EhfcggkFXz7AqvXVNoP6F41MVt2YxL0Hu0QZHrRm3WDVK1YWhhsG_6dIRXsZUdctb3imu8KhTl7Fj6Z8qINl6re90ASSk3zO3j5IRxc5k05qJni7yWhJDqd0niO2iWsx7vgjExh60i1y" alt="Recommended Vedic Remedy" class="w-24 h-24 rounded-lg object-cover shrink-0" data-stitch-original-src="7765ff988113b97a===../../images/prod_rudraksha_1mukhi.jpg">
+            <div class="flex flex-col gap-1.5">
+              <span class="font-label text-label-sm text-light-primary uppercase">Aligned Product</span>
+              <h3 id="graha-prod-name" class="font-title text-title-md text-light-on-surface">Original 1 Mukhi Rudraksha</h3>
+              <span id="graha-prod-price" class="font-mono text-mono-md text-light-on-surface-variant">₹14,900 • Lab Certified</span>
+              <a href="../04-product-detail/ProductDetail.html" class="mt-1 inline-flex items-center gap-1 font-label text-label-sm text-light-primary hover:underline">View Product <span class="material-symbols-outlined text-label-sm" aria-hidden="true">arrow_forward</span></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- White & Aqua Complementary Remedies Grid -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-md md:px-gutter-xl py-12 flex flex-col gap-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="font-label text-label-sm text-light-primary uppercase">Curated By Graha</span>
+          <h2 class="font-headline text-headline-lg text-light-on-surface mt-1">Essential Planetary Artifacts</h2>
+        </div>
+        <a href="../03-shop-category/ShopAndCategory.html" class="font-label text-label-lg text-light-primary hover:underline">Browse Full Catalog</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="rounded-xl border border-light-outline-variant bg-light-surface overflow-hidden flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDe_mMHqDgnasLj8mZ9RbRBXNKjItpI5Fq4E-JxIgL_4ALYWtV8ZkHikT7K9hlRwXoA3c-fPPxquvgPMV8S9EzVNjH0EQA93STvQI5ha3EH3kGmmEV4hBl158ToD7grLaYHKb9lXQzOS_--eV1Grs0BO7dgiUfjg9W0CZgDU7qRQl_Vmb1ukV1lUNZuH4TKAHwVv4sBt2od-gCuiscTN0pVtYPsFPddDX6dahexJTJTBKsGNqURWDtI3El6Oxs-" alt="Ceylon Yellow Sapphire for Guru" class="w-full h-52 object-cover" data-stitch-original-src="e1587bf334ecd42e===../../images/prod_yellow_sapphire.jpg">
+          <div class="p-5 flex flex-col gap-2">
+            <span class="font-label text-label-sm text-light-primary">Guru (Jupiter)</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">Ceylon Yellow Sapphire</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">Enhances wisdom, dharma, and auspicious fortune.</p>
+            <a href="../04-product-detail/ProductDetail.html" class="mt-2 font-label text-label-lg text-light-primary hover:underline">Explore Pukhraj</a>
+          </div>
+        </article>
+        <article class="rounded-xl border border-light-outline-variant bg-light-surface overflow-hidden flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAawtUgjirnZAgXbvr-TmLc-EBL7K-0L2DPOjK660aTQy1sDjjqsXwuMc8eiRBtQ39HWPrNdJQD1rjPIZDgbiOHV2fDIa7BmC7R3n_e3dHTVP8t9BaOzEbiaUUJ1qzWfzooQs_sDVMswoYnp8nTU7lRyDeB1NfajRSHxFKdCbZovFiDZ05k9aG0HQiyWiX4EqBLKDJc4-Z9NG52wh6z-sumSuEmFmS5XB21UiTua1I-CdKNEiJlUxZMmYyfow" alt="Natural Blue Sapphire for Shani" class="w-full h-52 object-cover" data-stitch-original-src="6481588f4ba6c8f8===../../images/prod_blue_sapphire.jpg">
+          <div class="p-5 flex flex-col gap-2">
+            <span class="font-label text-label-sm text-light-primary">Shani (Saturn)</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">Natural Blue Sapphire</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">Supports discipline, clarity, and karmic balance.</p>
+            <a href="../04-product-detail/ProductDetail.html" class="mt-2 font-label text-label-lg text-light-primary hover:underline">Explore Neelam</a>
+          </div>
+        </article>
+        <article class="rounded-xl border border-light-outline-variant bg-light-surface overflow-hidden flex flex-col">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6163gCYjegrGiww-g8vFTm-fCkLA3UOYap-h2aNg4n6WCysnVoKowgCiJKroT0Pq0WMOVAi-8KXGSnGlLVQN0xHjW6tsAJMYkvAbA0p4T03OYv9lRnBiTt6qjZf0Jv_Gr5YFp3CyWNaXSOXPQ3kYPzZdsbmXwHojg61V078_-jZDpF2c7riDPgYufnARIgGVEcSbab-mZYFcZAcTTH8nBw1OxlK5w5yVqEyRJ0qoOycPtlcnkPjU8v9Q" alt="Copper Shri Yantra for Shukra" class="w-full h-52 object-cover" data-stitch-original-src="375f72766161ad02===../../images/prod_shri_yantra.jpg">
+          <div class="p-5 flex flex-col gap-2">
+            <span class="font-label text-label-sm text-light-primary">Shukra (Venus)</span>
+            <h3 class="font-title text-title-lg text-light-on-surface">Panchdhatu Shri Yantra</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant">Sacred geometry for harmony and abundance.</p>
+            <a href="../04-product-detail/ProductDetail.html" class="mt-2 font-label text-label-lg text-light-primary hover:underline">Explore Yantra</a>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <script data-stitch-original-script="7765ff988113b97a===../../images/prod_rudraksha_1mukhi.jpg|||d5d6bd23fb441b50===../../images/prod_shankh.jpg|||375f72766161ad02===../../images/prod_shri_yantra.jpg|||5d3ddf6aa8fe3def===../../images/prod_tulsi_mala.jpg|||e1587bf334ecd42e===../../images/prod_yellow_sapphire.jpg|||96760f9ab3ed9795===../../images/prod_crystal_tree.jpg|||6481588f4ba6c8f8===../../images/prod_blue_sapphire.jpg|||7765ff988113b97a===../../images/prod_rudraksha_1mukhi.jpg|||5d3ddf6aa8fe3def===../../images/prod_tulsi_mala.jpg">
+    (function () {
+      var data = {
+        surya: { tag: "Sunday • Leo (Simha)", metal: "Metal: Gold / Copper", title: "Surya — The Solar Sovereign", desc: "Governs vitality, leadership, soul purpose, and fatherly grace. Strengthened through authentic 1 Mukhi Rudraksha and natural Manik (Ruby).", mantra: "Om Hraam Hreem Hraum Sah Suryaya Namah", prod: "Original 1 Mukhi Rudraksha", price: "₹14,900 • Lab Certified", img: "https://lh3.googleusercontent.com/aida/ALJJyrBAKF0JfTTRjSTf7qj6Cg5IB8RrR18KbY2Wwj48JxeL0cy5vELhjTukMn9ZIiO2OAYZHPYIwLvGU1oYQ9-g87tDrN1YCjBRA7GbihkgLkd1qIQvXeK5EhfcggkFXz7AqvXVNoP6F41MVt2YxL0Hu0QZHrRm3WDVK1YWhhsG_6dIRXsZUdctb3imu8KhTl7Fj6Z8qINl6re90ASSk3zO3j5IRxc5k05qJni7yWhJDqd0niO2iWsx7vgjExh60i1y" },
+        chandra: { tag: "Monday • Cancer (Karka)", metal: "Metal: 925 Silver", title: "Chandra — Lunar Serenity", desc: "Governs emotional calm, intuition, and mental clarity. Harmonized with natural Moti and Dakshinavarti Shankh.", mantra: "Om Shraam Shreem Shraum Sah Chandraya Namah", prod: "Dakshinavarti Shankh", price: "₹3,800 • Natural Shell", img: "https://lh3.googleusercontent.com/aida/ALJJyrD-B7PU1Bf_RfhC6jW-TgHSglOJL5qonG4v2eopC8q56qB655yzmnjx9L_ASIfjwUkGzHc2mirGmGeA2sik5PJuPAnmn6N2X3MPNhBrXAJ54q-d-6Jj-EUKXCrryxFMbcbgz2NVHxibd9hAqVohCXH7gN5gfBXClU0bU5jWx1fAUbKWpTtVenpni1RALIqKId5ZdU27dScxA17nXV1lG-v5D4oTaab_5knA2UBM1DtbixxDFA" },
+        mangal: { tag: "Tuesday • Aries & Scorpio", metal: "Metal: Copper / Gold", title: "Mangal — Courage & Action", desc: "Governs drive, vitality, and protection. Balanced with Red Coral and sacred Copper Yantras.", mantra: "Om Kraam Kreem Kraum Sah Bhaumaya Namah", prod: "Energized Shri Yantra", price: "₹4,500 • Consecrated", img: "https://lh3.googleusercontent.com/aida/ALJJyrB6163gCYjegrGiww-g8vFTm-fCkLA3UOYap-h2aNg4n6WCysnVoKowgCiJKroT0Pq0WMOVAi-8KXGSnGlLVQN0xHjW6tsAJMYkvAbA0p4T03OYv9lRnBiTt6qjZf0Jv_Gr5YFp3CyWNaXSOXPQ3kYPzZdsbmXwHojg61V078_-jZDpF2c7riDPgYufnARIgGVEcSbab-mZYFcZAcTTH8nBw1OxlK5w5yVqEyRJ0qoOycPtlcnkPjU8v9Q" },
+        budh: { tag: "Wednesday • Gemini & Virgo", metal: "Metal: Gold / Panchdhatu", title: "Budh — Intellect & Speech", desc: "Governs analytical clarity, trade, and communication. Supported by Emerald and sacred Tulsi Mala.", mantra: "Om Braam Breem Braum Sah Budhaya Namah", prod: "Sacred Vrindavan Tulsi Mala", price: "₹1,250 • 108 Beads", img: "https://lh3.googleusercontent.com/aida/ALJJyrDzeRAVXZLgBnbf5ZYCjm0prVhQEyN3ss-Vnh2d5-n5h8-in_0lQ1RJ0KZXHzOyAKhFXBWVa2QVEfINznuGlN2APC3JxcRPSw4dbbd83qoeT-1-DPGW8PSYb4KOTfVxwmmgaFC26TnGWZbuMD7qVc8BO0XtEINl7CT2y0GvpbjogdL4QInYPNOB8O01xakuoaPl8yXZ28fxtP_4PI0L29q8I2UsIx02OYQAOQUkDFdgzuMiNXwsOl7OoA" },
+        guru: { tag: "Thursday • Sagittarius & Pisces", metal: "Metal: Gold", title: "Guru — Wisdom & Dharma", desc: "Governs higher knowledge, prosperity, and teachers. Strengthened by unheated Ceylon Yellow Sapphire.", mantra: "Om Graam Greem Graum Sah Gurave Namah", prod: "Ceylon Yellow Sapphire", price: "₹42,500 • ISO Certified", img: "https://lh3.googleusercontent.com/aida/ALJJyrDe_mMHqDgnasLj8mZ9RbRBXNKjItpI5Fq4E-JxIgL_4ALYWtV8ZkHikT7K9hlRwXoA3c-fPPxquvgPMV8S9EzVNjH0EQA93STvQI5ha3EH3kGmmEV4hBl158ToD7grLaYHKb9lXQzOS_--eV1Grs0BO7dgiUfjg9W0CZgDU7qRQl_Vmb1ukV1lUNZuH4TKAHwVv4sBt2od-gCuiscTN0pVtYPsFPddDX6dahexJTJTBKsGNqURWDtI3El6Oxs-" },
+        shukra: { tag: "Friday • Taurus & Libra", metal: "Metal: Silver / Platinum", title: "Shukra — Harmony & Grace", desc: "Governs creativity, refinement, and relationships. Supported by Shri Yantra and Rose Quartz.", mantra: "Om Draam Dreem Draum Sah Shukraya Namah", prod: "Crystal Prosperity Tree", price: "₹2,900 • Handcrafted", img: "https://lh3.googleusercontent.com/aida/ALJJyrBWw-O2NHJ1PoD6gPrAlAfPotHeowvzhBKRpIFz7wo9u-MWlUBllp8U0U8T8mjy5qiyTTYWBnOWNQ4xqNbdNMqBYjk4l6Z4T3qpR025a_WOSKMiTXP1gf7DwsGi54Gez8ae5RYaYKe9t2Cm0sZ7HDeAu4V-t6fj1kM_RkFLTL2bVXf0GbIoGibMD87aTQraATZR9ARxkXWyzS3uhqqVHsJzqe9vTByhy10fMUwS4XRlR5UMrKvYffnHGG36" },
+        shani: { tag: "Saturday • Capricorn & Aquarius", metal: "Metal: Panchdhatu / Iron", title: "Shani — Karmic Justice", desc: "Governs endurance, patience, and long-term mastery. Harmonized with certified Natural Blue Sapphire.", mantra: "Om Praam Preem Praum Sah Shanaischaraya Namah", prod: "Natural Blue Sapphire", price: "₹38,000 • Lab Certified", img: "https://lh3.googleusercontent.com/aida/ALJJyrAawtUgjirnZAgXbvr-TmLc-EBL7K-0L2DPOjK660aTQy1sDjjqsXwuMc8eiRBtQ39HWPrNdJQD1rjPIZDgbiOHV2fDIa7BmC7R3n_e3dHTVP8t9BaOzEbiaUUJ1qzWfzooQs_sDVMswoYnp8nTU7lRyDeB1NfajRSHxFKdCbZovFiDZ05k9aG0HQiyWiX4EqBLKDJc4-Z9NG52wh6z-sumSuEmFmS5XB21UiTua1I-CdKNEiJlUxZMmYyfow" },
+        rahu: { tag: "Shadow Graha • North Node", metal: "Metal: Ashtadhatu", title: "Rahu — Cosmic Ambition", desc: "Governs innovation, sudden breakthroughs, and worldly vision. Balanced with Hessonite (Gomed) and Rudraksha.", mantra: "Om Bhraam Bhreem Bhraum Sah Rahave Namah", prod: "Original 1 Mukhi Rudraksha", price: "₹14,900 • Lab Certified", img: "https://lh3.googleusercontent.com/aida/ALJJyrBAKF0JfTTRjSTf7qj6Cg5IB8RrR18KbY2Wwj48JxeL0cy5vELhjTukMn9ZIiO2OAYZHPYIwLvGU1oYQ9-g87tDrN1YCjBRA7GbihkgLkd1qIQvXeK5EhfcggkFXz7AqvXVNoP6F41MVt2YxL0Hu0QZHrRm3WDVK1YWhhsG_6dIRXsZUdctb3imu8KhTl7Fj6Z8qINl6re90ASSk3zO3j5IRxc5k05qJni7yWhJDqd0niO2iWsx7vgjExh60i1y" },
+        ketu: { tag: "Shadow Graha • South Node", metal: "Metal: Panchdhatu", title: "Ketu — Spiritual Liberation", desc: "Governs moksha, deep meditation, and ancestral wisdom. Supported by Cat's Eye and Tulsi Mala.", mantra: "Om Sraam Sreem Sraum Sah Ketave Namah", prod: "Sacred Vrindavan Tulsi Mala", price: "₹1,250 • 108 Beads", img: "https://lh3.googleusercontent.com/aida/ALJJyrDzeRAVXZLgBnbf5ZYCjm0prVhQEyN3ss-Vnh2d5-n5h8-in_0lQ1RJ0KZXHzOyAKhFXBWVa2QVEfINznuGlN2APC3JxcRPSw4dbbd83qoeT-1-DPGW8PSYb4KOTfVxwmmgaFC26TnGWZbuMD7qVc8BO0XtEINl7CT2y0GvpbjogdL4QInYPNOB8O01xakuoaPl8yXZ28fxtP_4PI0L29q8I2UsIx02OYQAOQUkDFdgzuMiNXwsOl7OoA" }
+      };
+      var btns = document.querySelectorAll(".graha-btn");
+      btns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-graha");
+          var item = data[key];
+          if (!item) return;
+          btns.forEach(function (b) {
+            var active = b === btn;
+            b.className = active
+              ? "graha-btn rounded-lg border border-solar-gold bg-dark-primary-container px-3 py-3 text-center flex flex-col items-center gap-1"
+              : "graha-btn rounded-lg border border-dark-outline-variant bg-dark-surface-container-low px-3 py-3 text-center flex flex-col items-center gap-1 hover:border-solar-gold";
+          });
+          document.getElementById("graha-tag").textContent = item.tag;
+          document.getElementById("graha-metal").textContent = item.metal;
+          document.getElementById("graha-title").textContent = item.title;
+          document.getElementById("graha-desc").textContent = item.desc;
+          document.getElementById("graha-mantra").textContent = item.mantra;
+          document.getElementById("graha-prod-name").textContent = item.prod;
+          document.getElementById("graha-prod-price").textContent = item.price;
+          document.getElementById("graha-img").src = item.img;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

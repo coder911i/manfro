@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products &amp; Inventory — Astro Logical™ Control Centre</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6333b04b5ec59ddc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'white': '#FFFFFF',
+        'soft-bg': '#F7FAFB',
+        'aqua': '#00C9D8',
+        'deep-aqua': '#008F9E',
+        'pale-aqua': '#EAFBFC',
+        'dark-text': '#172126',
+        'secondary-text': '#68777D',
+        'space-black': '#03030A',
+        'midnight-navy': '#080D20',
+        'solar-gold': '#FFD66B',
+        'antique-gold': '#D8B45B',
+        'cosmic-violet': '#7654C8',
+        'nebula-blue': '#3D8BFF',
+        'success': '#0D7A5F',
+        'warning': '#B25E00',
+        'error': '#BA1A1A',
+        'light-primary': '#006874',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EAFBFC',
+        'light-on-primary-container': '#00363D',
+        'light-secondary': '#008391',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F7FAFB',
+        'light-surface-container': '#E8F2F9',
+        'light-surface-container-high': '#D9E4EB',
+        'light-on-surface': '#172126',
+        'light-on-surface-variant': '#556066',
+        'light-outline': '#889299',
+        'light-outline-variant': '#D9E4EB',
+        'dark-primary': '#FFD66B',
+        'dark-on-primary': '#241A00',
+        'dark-primary-container': '#3E2E00',
+        'dark-on-primary-container': '#FFEFD0',
+        'dark-secondary': '#6CD5E5',
+        'dark-on-secondary': '#002023',
+        'dark-surface': '#03030A',
+        'dark-surface-container-low': '#080D20',
+        'dark-surface-container': '#131D22',
+        'dark-surface-container-high': '#283237',
+        'dark-on-surface': '#F6FEFF',
+        'dark-on-surface-variant': '#BDC8CF',
+        'dark-outline': '#6E797F',
+        'dark-outline-variant': '#283237',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '250ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface-container-low text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex bg-light-surface-container-low">
+    <!-- Persistent Admin Sidebar -->
+    <aside class="w-64 shrink-0 min-h-screen bg-light-surface border-r border-light-outline-variant p-5 flex flex-col justify-between gap-6">
+      <div class="flex flex-col gap-6">
+        <a href="../29-admin-dashboard/AdminDashboard.html" class="flex items-center gap-2.5">
+          <span class="w-9 h-9 rounded-full bg-light-primary-container flex items-center justify-center text-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">wb_sunny</span>
+          </span>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface">Astro Logical™</span>
+            <span class="font-label text-label-sm text-light-primary">Studio Admin</span>
+          </div>
+        </a>
+        <nav class="flex flex-col gap-1" aria-label="Admin Navigation">
+          <a href="../29-admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low px-3.5 py-2.5 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span> Dashboard
+          </a>
+          <a href="AdminProductsAndInventory.html" class="flex items-center gap-3 rounded-lg bg-light-primary-container text-light-on-primary-container px-3.5 py-2.5 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span> Products &amp; Stock
+          </a>
+          <a href="../31-admin-orders/AdminOrdersAndFulfillment.html" class="flex items-center gap-3 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low px-3.5 py-2.5 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">local_shipping</span> Orders &amp; Dispatch
+          </a>
+          <a href="../32-admin-customers/AdminCustomersAndReviews.html" class="flex items-center gap-3 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low px-3.5 py-2.5 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span> Customers &amp; Reviews
+          </a>
+          <a href="../33-admin-marketing/AdminCouponsAndContentCMS.html" class="flex items-center gap-3 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low px-3.5 py-2.5 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">campaign</span> Coupons &amp; CMS
+          </a>
+          <a href="../34-admin-settings/AdminSettingsAndAudit.html" class="flex items-center gap-3 rounded-lg text-light-on-surface-variant hover:bg-light-surface-container-low px-3.5 py-2.5 font-label text-label-lg">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span> Settings &amp; Audit
+          </a>
+        </nav>
+      </div>
+      <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant p-3.5 flex items-center justify-between gap-2">
+        <div class="flex flex-col">
+          <span class="font-label text-label-sm text-light-on-surface">Maniesh RK</span>
+          <span class="font-mono text-mono-md text-light-on-surface-variant">Founder</span>
+        </div>
+        <a href="../28-admin-auth/AdminAuth.html" aria-label="Sign out" class="text-light-on-surface-variant hover:text-error">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="h-20 bg-light-surface border-b border-light-outline-variant px-8 flex items-center justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-md text-light-on-surface">Products &amp; Inventory</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant">86 active SKUs • ISO 9001 lab certificate tracking</p>
+        </div>
+        <button id="toggle-add-product" type="button" class="rounded-full bg-light-primary text-light-on-primary px-5 py-2.5 font-label text-label-lg hover:bg-light-secondary">+ Add Product</button>
+      </header>
+
+      <main class="p-8 flex flex-col gap-6">
+        <!-- Quick Add Product Panel -->
+        <section id="add-product-panel" hidden class="rounded-xl bg-light-surface border border-light-primary p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-title text-title-lg text-light-on-surface">New Catalog SKU</h2>
+            <button id="close-add-product" type="button" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">Close</button>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <input type="text" placeholder="Product Title (e.g. 5 Mukhi Mala)" class="rounded-md border border-light-outline-variant px-3.5 py-2 font-body text-body-md focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <input type="text" placeholder="SKU (e.g. ALS-RUD-05)" class="rounded-md border border-light-outline-variant px-3.5 py-2 font-mono text-mono-md focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <input type="number" placeholder="Price (INR)" class="rounded-md border border-light-outline-variant px-3.5 py-2 font-mono text-mono-md focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <button type="button" class="rounded-full bg-light-primary text-light-on-primary px-5 py-2 font-label text-label-lg hover:bg-light-secondary">Save Draft SKU</button>
+          </div>
+        </section>
+
+        <!-- Inventory Table -->
+        <section class="rounded-xl bg-light-surface border border-light-outline-variant overflow-hidden">
+          <div class="px-6 py-4 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center gap-2">
+              <span class="rounded-full bg-light-primary text-light-on-primary px-4 py-1.5 font-label text-label-sm">All SKUs</span>
+              <span class="rounded-full border border-light-outline-variant px-4 py-1.5 font-label text-label-sm text-light-on-surface-variant">Rudraksha</span>
+              <span class="rounded-full border border-light-outline-variant px-4 py-1.5 font-label text-label-sm text-light-on-surface-variant">Gemstones</span>
+              <span class="rounded-full border border-light-outline-variant px-4 py-1.5 font-label text-label-sm text-light-on-surface-variant">Low Stock</span>
+            </div>
+            <input type="search" placeholder="Filter by SKU or name..." class="w-64 rounded-full border border-light-outline-variant px-4 py-2 font-body text-body-md focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">
+                  <th class="py-3 px-6">Product</th>
+                  <th class="py-3 px-6">SKU</th>
+                  <th class="py-3 px-6">Category</th>
+                  <th class="py-3 px-6">Price</th>
+                  <th class="py-3 px-6">Stock</th>
+                  <th class="py-3 px-6">Lab Standard</th>
+                </tr>
+              </thead>
+              <tbody class="font-body text-body-md divide-y divide-light-outline-variant">
+                <tr>
+                  <td class="py-3.5 px-6 flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrBAKF0JfTTRjSTf7qj6Cg5IB8RrR18KbY2Wwj48JxeL0cy5vELhjTukMn9ZIiO2OAYZHPYIwLvGU1oYQ9-g87tDrN1YCjBRA7GbihkgLkd1qIQvXeK5EhfcggkFXz7AqvXVNoP6F41MVt2YxL0Hu0QZHrRm3WDVK1YWhhsG_6dIRXsZUdctb3imu8KhTl7Fj6Z8qINl6re90ASSk3zO3j5IRxc5k05qJni7yWhJDqd0niO2iWsx7vgjExh60i1y" alt="1 Mukhi Rudraksha" class="w-10 h-10 rounded-md object-cover" data-stitch-original-src="7765ff988113b97a===../../images/prod_rudraksha_1mukhi.jpg">
+                    <span class="font-title text-title-md">Original 1 Mukhi Rudraksha</span>
+                  </td>
+                  <td class="py-3.5 px-6 font-mono text-mono-md">ALS-RUD-01</td>
+                  <td class="py-3.5 px-6">Rudraksha</td>
+                  <td class="py-3.5 px-6 font-mono text-mono-md">₹14,900</td>
+                  <td class="py-3.5 px-6 font-mono text-mono-md text-error">3 left</td>
+                  <td class="py-3.5 px-6"><span class="rounded-full bg-light-primary-container text-light-on-primary-container px-3 py-1 font-label text-label-sm">X-Ray ISO</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-6 flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrDe_mMHqDgnasLj8mZ9RbRBXNKjItpI5Fq4E-JxIgL_4ALYWtV8ZkHikT7K9hlRwXoA3c-fPPxquvgPMV8S9EzVNjH0EQA93STvQI5ha3EH3kGmmEV4hBl158ToD7grLaYHKb9lXQzOS_--eV1Grs0BO7dgiUfjg9W0CZgDU7qRQl_Vmb1ukV1lUNZuH4TKAHwVv4sBt2od-gCuiscTN0pVtYPsFPddDX6dahexJTJTBKsGNqURWDtI3El6Oxs-" alt="Ceylon Yellow Sapphire" class="w-10 h-10 rounded-md object-cover" data-stitch-original-src="e1587bf334ecd42e===../../images/prod_yellow_sapphire.jpg">
+                    <span class="font-title text-title-md">Ceylon Yellow Sapphire</span>
+                  </td>
+                  <td class="py-3.5 px-6 font-mono text-mono-md">ALS-GEM-04</td>
+                  <td class="py-3.5 px-6">Gemstones</td>
+                  <td class="py-3.5 px-6 font-mono text-mono-md">₹42,500</td>
+                  <td class="py-3.5 px-6 font-mono text-mono-md text-error">2 left</td>
+                  <td class="py-3.5 px-6"><span class="rounded-full bg-light-primary-container text-light-on-primary-container px-3 py-1 font-label text-label-sm">Unheated ISO</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-6 flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrAawtUgjirnZAgXbvr-TmLc-EBL7K-0L2DPOjK660aTQy1sDjjqsXwuMc8eiRBtQ39HWPrNdJQD1rjPIZDgbiOHV2fDIa7BmC7R3n_e3dHTVP8t9BaOzEbiaUUJ1qzWfzooQs_sDVMswoYnp8nTU7lRyDeB1NfajRSHxFKdCbZovFiDZ05k9aG0HQiyWiX4EqBLKDJc4-Z9NG52wh6z-sumSuEmFmS5XB21UiTua1I-CdKNEiJlUxZMmYyfow" alt="Natural Blue Sapphire" class="w-10 h-10 rounded-md object-cover" data-stitch-original-src="6481588f4ba6c8f8===../../images/prod_blue_sapphire.jpg">
+                    <span class="font-title text-title-md">Natural Blue Sapphire</span>
+                  </td>
+                  <td class="py-3.5 px-6 font-mono text-mono-md">ALS-GEM-07</td>
+                  <td class="py-3.5 px-6">Gemstones</td>
+                  <td class="py-3.5 px-6 font-mono text-mono-md">₹38,000</td>
+                  <td class="py-3.5 px-6 font-mono text-mono-md text-success">11 in stock</td>
+                  <td class="py-3.5 px-6"><span class="rounded-full bg-light-primary-container text-light-on-primary-container px-3 py-1 font-label text-label-sm">Unheated ISO</span></td>
+                </tr>
+                <tr>
+                  <td class="py-3.5 px-6 flex items-center gap-3">
+                    <img src="https://lh3.googleusercontent.com/aida/ALJJyrB6163gCYjegrGiww-g8vFTm-fCkLA3UOYap-h2aNg4n6WCysnVoKowgCiJKroT0Pq0WMOVAi-8KXGSnGlLVQN0xHjW6tsAJMYkvAbA0p4T03OYv9lRnBiTt6qjZf0Jv_Gr5YFp3CyWNaXSOXPQ3kYPzZdsbmXwHojg61V078_-jZDpF2c7riDPgYufnARIgGVEcSbab-mZYFcZAcTTH8nBw1OxlK5w5yVqEyRJ0qoOycPtlcnkPjU8v9Q" alt="Panchdhatu Shri Yantra" class="w-10 h-10 rounded-md object-cover" data-stitch-original-src="375f72766161ad02===../../images/prod_shri_yantra.jpg">
+                    <span class="font-title text-title-md">Panchdhatu Shri Yantra</span>
+                  </td>
+                  <td class="py-3.5 px-6 font-mono text-mono-md">ALS-YAN-02</td>
+                  <td class="py-3.5 px-6">Yantras</td>
+                  <td class="py-3.5 px-6 font-mono text-mono-md">₹4,500</td>
+                  <td class="py-3.5 px-6 font-mono text-mono-md text-success">24 in stock</td>
+                  <td class="py-3.5 px-6"><span class="rounded-full bg-light-surface-container-low border border-light-outline-variant px-3 py-1 font-label text-label-sm">Energized</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var panel = document.getElementById("add-product-panel");
+      document.getElementById("toggle-add-product").addEventListener("click", function () {
+        panel.hidden = !panel.hidden;
+      });
+      document.getElementById("close-add-product").addEventListener("click", function () {
+        panel.hidden = true;
+      });
+    })();
+  </script>
+
+
+</body></html>

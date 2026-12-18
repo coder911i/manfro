@@ -1,0 +1,8 @@
+{
+  "name": "Astro Logical™ Solutions",
+  "description": "Authentic Vedic Rudraksha, certified Jyotish gemstones, Navagraha knowledge hub, and Studio Admin Control Centre.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile, Address Book &amp; Security — Astro Logical™ Solutions</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6333b04b5ec59ddc===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'white': '#FFFFFF',
+        'soft-bg': '#F7FAFB',
+        'aqua': '#00C9D8',
+        'deep-aqua': '#008F9E',
+        'pale-aqua': '#EAFBFC',
+        'dark-text': '#172126',
+        'secondary-text': '#68777D',
+        'space-black': '#03030A',
+        'midnight-navy': '#080D20',
+        'solar-gold': '#FFD66B',
+        'antique-gold': '#D8B45B',
+        'cosmic-violet': '#7654C8',
+        'nebula-blue': '#3D8BFF',
+        'success': '#0D7A5F',
+        'warning': '#B25E00',
+        'error': '#BA1A1A',
+        'light-primary': '#006874',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EAFBFC',
+        'light-on-primary-container': '#00363D',
+        'light-secondary': '#008391',
+        'light-on-secondary': '#FFFFFF',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#F7FAFB',
+        'light-surface-container': '#E8F2F9',
+        'light-surface-container-high': '#D9E4EB',
+        'light-on-surface': '#172126',
+        'light-on-surface-variant': '#556066',
+        'light-outline': '#889299',
+        'light-outline-variant': '#D9E4EB',
+        'dark-primary': '#FFD66B',
+        'dark-on-primary': '#241A00',
+        'dark-primary-container': '#3E2E00',
+        'dark-on-primary-container': '#FFEFD0',
+        'dark-secondary': '#6CD5E5',
+        'dark-on-secondary': '#002023',
+        'dark-surface': '#03030A',
+        'dark-surface-container-low': '#080D20',
+        'dark-surface-container': '#131D22',
+        'dark-surface-container-high': '#283237',
+        'dark-on-surface': '#F6FEFF',
+        'dark-on-surface-variant': '#BDC8CF',
+        'dark-outline': '#6E797F',
+        'dark-outline-variant': '#283237',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair Display"', 'sans-serif'],
+        'headline': ['"Playfair Display"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '250ms',
+        'surface-enter': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface">
+    <!-- Shared Storefront Header -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-md md:px-gutter-xl h-20 flex items-center justify-between gap-2">
+        <a href="../02-homepage/Homepage.html" class="flex items-center gap-2 shrink-0">
+          <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-light-primary-container flex items-center justify-center text-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">wb_sunny</span>
+          </span>
+          <span class="font-headline text-title-md sm:text-title-lg text-light-on-surface" data-design-text-token="title-md">Astro Logical™</span>
+        </a>
+        <nav class="hidden lg:flex items-center gap-5" aria-label="Primary Navigation">
+          <a href="../02-homepage/Homepage.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">Home</a>
+          <a href="../03-shop-category/ShopAndCategory.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">Shop</a>
+          <a href="../10-all-categories/AllCategories.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">Categories</a>
+          <a href="../07-consultation-info/ConsultationInfo.html" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">About Us</a>
+        </nav>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <a href="../08-search-overlay/SearchOverlay.html" aria-label="Search" class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">search</span>
+          </a>
+          <a href="../06-customer-account/CustomerAccount.html" aria-label="Account" class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-light-primary bg-light-primary-container text-light-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_outline</span>
+          </a>
+          <a href="../05-cart-checkout/CartAndCheckout.html" aria-label="Cart with 2 items" class="relative inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-primary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">shopping_bag</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute top-0 right-0 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">2</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-md md:px-gutter-xl py-10 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
+      <!-- Personal Info & Change Password -->
+      <section class="lg:col-span-7 flex flex-col gap-6">
+        <div class="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4">
+          <h1 class="font-headline text-headline-md text-light-on-surface">Personal Information</h1>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5"><span class="font-label text-label-sm">Full Name</span><input type="text" value="Aarav Sharma" class="rounded-md border border-light-outline-variant px-4 py-2.5 font-body text-body-md focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"></label>
+            <label class="flex flex-col gap-1.5"><span class="font-label text-label-sm">Phone Number</span><input type="tel" value="+91 98100 44210" class="rounded-md border border-light-outline-variant px-4 py-2.5 font-mono text-mono-md focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"></label>
+            <label class="flex flex-col gap-1.5 sm:col-span-2"><span class="font-label text-label-sm">Email Address</span><input type="email" value="aarav.sharma@example.in" class="rounded-md border border-light-outline-variant px-4 py-2.5 font-body text-body-md focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"></label>
+          </div>
+          <button type="button" class="self-start rounded-full bg-light-primary text-light-on-primary px-6 py-2.5 font-label text-label-lg hover:bg-light-secondary">Save Profile</button>
+        </div>
+
+        <div class="rounded-xl bg-light-surface border border-light-outline-variant p-6 flex flex-col gap-4">
+          <h2 class="font-headline text-headline-md text-light-on-surface">Change Password &amp; Preferences</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="flex flex-col gap-1.5"><span class="font-label text-label-sm">Current Password</span><input type="password" value="••••••••" class="rounded-md border border-light-outline-variant px-4 py-2.5 font-body text-body-md focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"></label>
+            <label class="flex flex-col gap-1.5"><span class="font-label text-label-sm">New Password</span><input type="password" placeholder="Minimum 8 chars" class="rounded-md border border-light-outline-variant px-4 py-2.5 font-body text-body-md focus:border-light-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-primary"></label>
+          </div>
+          <label class="flex items-center gap-2.5 font-body text-body-md text-light-on-surface-variant">
+            <input type="checkbox" checked class="rounded border-light-outline text-light-primary focus:ring-light-primary">
+            <span>Receive order dispatch &amp; Panchang release updates via email</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Address Book -->
+      <section class="lg:col-span-5 rounded-xl bg-light-surface-container-low border border-light-outline-variant p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-headline-md text-light-on-surface">Address Book</h2>
+          <button type="button" class="rounded-full bg-light-primary text-light-on-primary px-4 py-1.5 font-label text-label-sm">+ Add Address</button>
+        </div>
+        <article class="rounded-lg bg-light-surface border border-light-outline-variant p-4 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between"><span class="font-title text-title-md">Home (Default)</span><button type="button" class="font-label text-label-sm text-light-primary">Edit</button></div>
+          <p class="font-body text-body-md text-light-on-surface-variant">42 Shanti Niketan, Civil Lines, New Delhi 110054</p>
+        </article>
+        <article class="rounded-lg bg-light-surface border border-light-outline-variant p-4 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between"><span class="font-title text-title-md">Studio</span><button type="button" class="font-label text-label-sm text-light-primary">Edit</button></div>
+          <p class="font-body text-body-md text-light-on-surface-variant">Suite 14, Connaught Place, New Delhi 110001</p>
+        </article>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>
